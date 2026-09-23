@@ -42,12 +42,12 @@ tasks:
       - go build ./cmd/kakiko
   clean:
     cmds:
-      - go run ./cmd/rm kakiko
-      - go run ./cmd/rm kakiko.exe
-      - go run ./cmd/rm cmd/kakiko/skk-edic-joyo.txt
-      - go run ./cmd/rm cmd/kakiko/skk-edic-overlay.txt
-      - go run ./cmd/rm skk-edic/skk-edic-kihon.txt
-      - go run ./cmd/rm skk-edic/handcopy/skk-edic-handcopy.txt
+      - rm -f kakiko
+      - rm -f kakiko.exe
+      - rm -f cmd/kakiko/skk-edic-joyo.txt
+      - rm -f cmd/kakiko/skk-edic-overlay.txt
+      - rm -f skk-edic/skk-edic-kihon.txt
+      - rm -f skk-edic/handcopy/skk-edic-handcopy.txt
   test:
     cmds:
       - go test ./...
