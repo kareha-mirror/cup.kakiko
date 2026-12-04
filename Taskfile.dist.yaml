@@ -77,6 +77,6 @@ tasks:
       - go build -o kakiko.exe ./cmd/kakiko
   kk:
     cmds:
-      - go run ./cmd/mkdir config
+      - mkdir -p config
       - go run ./cmd/kakiko -joyo -d config
-      - go run ./cmd/rm config
+      - rm -r config
