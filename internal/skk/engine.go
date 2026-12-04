@@ -7,6 +7,7 @@ import (
 	"tea.kareha.org/cup/termi/rbuf"
 
 	"tea.kareha.org/cup/kakiko/internal/fep"
+	"tea.kareha.org/cup/kakiko/internal/romaji"
 	"tea.kareha.org/cup/kakiko/internal/skkdic"
 )
 
@@ -207,6 +208,10 @@ func (en *Engine) flushPartial() {
 	en.writeString(s.String())
 }
 
+func (en *Engine) hiraStem() string {
+	return romaji.KataToHira(en.conv.stem.String())
+}
+
 func (en *Engine) flush() {
 	s := strings.Builder{}
 	s.WriteString(en.conv.out.String())
@@ -214,7 +219,7 @@ func (en *Engine) flush() {
 	if en.conv.hasCands() {
 		if en.conv.stem.RuneCount() > 0 {
 			s.WriteString(en.conv.cand())
-			en.dics.Add(en.conv.stem.String(), en.conv.cand())
+			en.dics.Add(en.hiraStem(), en.conv.cand())
 		}
 	} else {
 		s.WriteString(en.conv.stemBody())

@@ -48,7 +48,7 @@ func (en *Engine) handleBackspace(r rune) (string, fep.Cmd) {
 
 	if en.conv.mode != convNone {
 		if en.conv.hasCands() {
-			en.dics.Add(en.conv.stem.String(), en.conv.cand())
+			en.dics.Add(en.hiraStem(), en.conv.cand())
 
 			if en.conv.mode == convOkuri {
 				en.conv.okuri.RemoveTail()
@@ -253,8 +253,8 @@ func (en *Engine) handleEnter(r rune) (string, fep.Cmd) {
 
 		en.conv.out.WriteString(word)
 		if word != "" {
-			en.dics.Add(en.conv.stem.String(), word)
-			en.dics.AddDiff(en.conv.stem.String(), word)
+			en.dics.Add(en.hiraStem(), word)
+			en.dics.AddDiff(en.hiraStem(), word)
 		}
 
 		en.conv.out.WriteString(en.conv.okuri.String())

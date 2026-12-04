@@ -48,8 +48,8 @@ func (en *Engine) handleConvEnter() (string, fep.Cmd) {
 
 		en.conv.out.WriteString(word)
 		if word != "" {
-			en.dics.Add(en.conv.stem.String(), word)
-			en.dics.AddDiff(en.conv.stem.String(), word)
+			en.dics.Add(en.hiraStem(), word)
+			en.dics.AddDiff(en.hiraStem(), word)
 		}
 
 		en.conv.out.WriteString(en.conv.okuri.String())

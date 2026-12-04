@@ -186,7 +186,7 @@ func (en *Engine) Process(key termi.Key) (string, fep.Cmd) {
 	if en.conv.hasCands() {
 		tail, ok := en.conv.okuri.Tail()
 		if en.conv.mode != convOkuri || ok && tail != 'っ' && tail != 'ッ' {
-			en.dics.Add(en.conv.stem.String(), en.conv.cand())
+			en.dics.Add(en.hiraStem(), en.conv.cand())
 
 			en.writeString(en.conv.cand())
 			en.writeString(en.conv.okuri.String())
