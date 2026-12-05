@@ -35,12 +35,16 @@ type FEP struct {
 	cfg   *Config
 	color termi.ColorPair
 
-	p        *pity.Pity
-	en       Engine
+	p  *pity.Pity
+	en Engine
+
 	listener termi.EscapeListener
 	esc      bool
-	outCh    chan []byte
-	done     chan struct{}
+	escCh    chan struct{}
+
+	outCh  chan []byte
+	done   chan struct{}
+	finish chan struct{}
 }
 
 func (fep *FEP) updateSize() error {
@@ -95,12 +99,16 @@ func Init(dir string, en Engine, cmd string, args ...string) (*FEP, error) {
 		cfg:   cfg,
 		color: color,
 
-		p:        p,
-		en:       en,
+		p:  p,
+		en: en,
+
 		listener: nil,
 		esc:      false,
-		outCh:    make(chan []byte, 128),
-		done:     make(chan struct{}),
+		escCh:    make(chan struct{}),
+
+		outCh:  make(chan []byte, 128),
+		done:   make(chan struct{}),
+		finish: make(chan struct{}),
 	}
 
 	winch(fep)
@@ -136,27 +144,38 @@ func Init(dir string, en Engine, cmd string, args ...string) (*FEP, error) {
 	fep.draw()
 
 	go func() {
+		defer close(fep.finish)
+
 		for {
-			key := <-termi.Keys()
-			if key.Kind == termi.KeyResized {
-				err := fep.updateSize()
-				if err != nil {
+			select {
+			case key, ok := <-termi.Keys():
+				if !ok {
 					return
 				}
-			}
-			processed, cmd := en.Process(key)
-			if processed != "" {
-				err = writeStringAll(p, processed)
-				if err != nil {
-					return
+				if key.Kind == termi.KeyResized {
+					err := fep.updateSize()
+					if err != nil {
+						return
+					}
 				}
-			}
-			switch cmd {
-			case CmdDraw:
+				processed, cmd := en.Process(key)
+				if processed != "" {
+					err = writeStringAll(p, processed)
+					if err != nil {
+						return
+					}
+				}
+				switch cmd {
+				case CmdDraw:
+					fep.draw()
+				case CmdSync:
+					fep.sync()
+					fep.draw()
+				}
+			case <-fep.escCh:
 				fep.draw()
-			case CmdSync:
-				fep.sync()
-				fep.draw()
+			case <-fep.done:
+				return
 			}
 		}
 	}()
@@ -164,12 +183,11 @@ func Init(dir string, en Engine, cmd string, args ...string) (*FEP, error) {
 	go func() {
 		p.Wait()
 		close(fep.done)
-		close(fep.outCh)
 	}()
 
 	listener := func(esc bool) {
 		fep.esc = esc
-		fep.draw()
+		fep.escCh <- struct{}{}
 	}
 	fep.listener = termi.EscapeListener(&listener)
 	termi.SetEscapeListener(fep.listener)
@@ -189,6 +207,7 @@ func reset() {
 func (fep *FEP) Finish() error {
 	err := lock.Lock(fep.dir)
 	if err == nil {
+		<-fep.finish
 		err = fep.en.Finish()
 		lock.Unlock(fep.dir)
 	}
