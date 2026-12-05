@@ -31,7 +31,7 @@ If you want to use larger dictionary, run `kakiko -download` which downloads [sk
 ## Line editing mode
 
 When you type `Ctrl-L` kakiko enters line editing mode.
-In line editing mode, typed characters are buffered and not send dicrectry.
+In line editing mode, typed characters are buffered and not send directly.
 
 By typing `Ctrl-L` again and kakiko exits line editing mode.
 
