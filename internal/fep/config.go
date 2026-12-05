@@ -11,7 +11,7 @@ import (
 type Config struct {
 	Color string `yaml:"color"`
 
-	EscapeTimeout int `yaml:"escapce-timeout"`
+	EscapeTimeout int `yaml:"escape-timeout"`
 }
 
 func DefaultConfig() *Config {
@@ -28,12 +28,12 @@ func LoadConfig(path string) *Config {
 		log.Fatalf("failed to load config: %v", err)
 	}
 
-	var cfg Config
-	if err := yaml.Unmarshal(data, &cfg); err != nil {
+	cfg := DefaultConfig()
+	if err := yaml.Unmarshal(data, cfg); err != nil {
 		log.Fatalf("failed to parse config: %v", err)
 	}
 
-	return &cfg
+	return cfg
 }
 
 func SaveConfig(path string, cfg *Config) error {

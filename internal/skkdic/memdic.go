@@ -97,8 +97,8 @@ func (d *MemDic) Finish(save bool) error {
 				for _, mycand := range mycands {
 					if cand == mycand {
 						found = true
+						break
 					}
-					break
 				}
 				if !found {
 					_, ok := d.removed[reading+" "+cand]

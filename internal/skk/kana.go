@@ -221,6 +221,7 @@ func (en *Engine) enterASCIIMode() (string, fep.Cmd) {
 }
 
 func vowelOf(kana string) (string, bool) {
+	kana = romaji.KataToHira(kana)
 	switch kana {
 	case "あ":
 		return "a", true

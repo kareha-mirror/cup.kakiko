@@ -1,8 +1,7 @@
 package skkdic
 
 type StrDic struct {
-	table  map[string]string
-	loaded bool
+	table map[string]string
 }
 
 func NewStrDic(data string) *StrDic {
@@ -10,8 +9,7 @@ func NewStrDic(data string) *StrDic {
 	// TODO error
 	LoadStr(data, table)
 	return &StrDic{
-		table:  table,
-		loaded: false,
+		table: table,
 	}
 }
 

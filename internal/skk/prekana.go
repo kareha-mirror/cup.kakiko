@@ -25,8 +25,8 @@ func (en *Engine) handleDeleteCand(key termi.Key) (string, fep.Cmd) {
 		return "", fep.CmdDraw
 	}
 	if key.Rune == 'y' {
-		en.dics.Remove(en.conv.stem.String(), en.conv.cand())
-		en.dics.RemoveDiff(en.conv.stem.String(), en.conv.cand())
+		en.dics.Remove(en.hiraStem(), en.conv.cand())
+		en.dics.RemoveDiff(en.hiraStem(), en.conv.cand())
 		en.resetConv()
 
 		en.deleteMode = false
