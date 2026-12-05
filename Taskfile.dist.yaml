@@ -23,6 +23,7 @@ tasks:
         science/config/skk-edic-diff.txt
         world/config/skk-edic-diff.txt
         philosophy/config/skk-edic-diff.txt
+        random/config/skk-edic-diff.txt
         > skk-edic-handcopy.txt
   skk-edic-overlay:
     deps:
