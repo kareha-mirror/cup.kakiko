@@ -53,11 +53,16 @@ func (d *MemDic) ensureLoaded() error {
 
 func (d *MemDic) loadOld() (map[string]string, error) {
 	info, err := os.Stat(d.path)
+	if errors.Is(err, fs.ErrNotExist) {
+		// does not exist
+		return map[string]string{}, nil
+	}
 	if err != nil {
 		return nil, err
 	}
 	if !info.ModTime().After(d.date) {
-		return nil, fmt.Errorf("not modified")
+		// not modified
+		return map[string]string{}, nil
 	}
 
 	r, err := os.Open(d.path)
@@ -84,27 +89,28 @@ func (d *MemDic) Finish(save bool) error {
 	}
 
 	table, err := d.loadOld()
-	if err == nil {
-		for reading, seq := range table {
-			cands := parseSeq(seq)
-			mycands, err := d.Lookup(reading)
-			if err != nil {
-				mycands = []string{}
-			}
-			for i := len(cands) - 1; i >= 0; i-- {
-				cand := cands[i]
-				found := false
-				for _, mycand := range mycands {
-					if cand == mycand {
-						found = true
-						break
-					}
+	if err != nil {
+		return err
+	}
+	for reading, seq := range table {
+		cands := parseSeq(seq)
+		mycands, err := d.Lookup(reading)
+		if err != nil {
+			mycands = []string{}
+		}
+		for i := len(cands) - 1; i >= 0; i-- {
+			cand := cands[i]
+			found := false
+			for _, mycand := range mycands {
+				if cand == mycand {
+					found = true
+					break
 				}
-				if !found {
-					_, ok := d.removed[reading+" "+cand]
-					if !ok {
-						d.Add(reading, cand)
-					}
+			}
+			if !found {
+				_, ok := d.removed[reading+" "+cand]
+				if !ok {
+					d.Add(reading, cand)
 				}
 			}
 		}
@@ -119,7 +125,9 @@ func (d *MemDic) Finish(save bool) error {
 	if err != nil {
 		return err
 	}
-	w.Close()
+	if err = w.Close(); err != nil {
+		return err
+	}
 	return os.Rename(temp, d.path)
 }
 
