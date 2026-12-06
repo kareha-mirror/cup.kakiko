@@ -188,10 +188,11 @@ func (en *Engine) handleLineMode(r rune) (string, fep.Cmd) {
 	}
 
 	if en.lineMode {
-		en.lineMode = false
 		en.flush()
 		en.out.WriteString(en.lineBuf.String())
 		en.lineBuf.Reset()
+		en.lineMode = false
+		en.resetConv()
 	} else {
 		en.lineMode = true
 	}
