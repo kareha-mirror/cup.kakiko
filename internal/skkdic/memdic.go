@@ -1,7 +1,9 @@
 package skkdic
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"strings"
 	"time"
@@ -29,14 +31,12 @@ func (d *MemDic) ensureLoaded() error {
 		return nil
 	}
 
-	_, err := os.Stat(d.path)
-	if err != nil {
+	r, err := os.Open(d.path)
+	if errors.Is(err, fs.ErrNotExist) {
 		// does not exist
 		d.loaded = true
 		return nil
 	}
-
-	r, err := os.Open(d.path)
 	if err != nil {
 		return err
 	}
