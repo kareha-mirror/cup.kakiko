@@ -18,7 +18,11 @@ func (d *CDBDic) Finish(save bool) error {
 	if d.db == nil {
 		return nil
 	}
-	return d.db.Close()
+	if err := d.db.Close(); err != nil {
+		return err
+	}
+	d.db = nil
+	return nil
 }
 
 func (d *CDBDic) getDb() (*cdb.CDB, error) {

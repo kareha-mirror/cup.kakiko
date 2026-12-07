@@ -1,6 +1,9 @@
 package skk
 
 import (
+	"errors"
+	"io/fs"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -108,8 +111,15 @@ func getSKKDiffDicPath(dir string) string {
 
 func (en *Engine) Init(dir string) error {
 	dicPath := getSKKDicPath(dir)
-	mainDic := skkdic.NewCDBDic(dicPath)
-	en.AddDic(mainDic)
+	_, err := os.Stat(dicPath)
+	if err != nil {
+		if !errors.Is(err, fs.ErrNotExist) {
+			return err
+		}
+	} else {
+		mainDic := skkdic.NewCDBDic(dicPath)
+		en.AddDic(mainDic)
+	}
 
 	userDicPath := getSKKUserDicPath(dir)
 	userDic := skkdic.NewMemDic(userDicPath)

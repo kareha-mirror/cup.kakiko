@@ -1,5 +1,7 @@
 package skkdic
 
+import "errors"
+
 type Dic interface {
 	Finish(save bool) error
 	Lookup(reading string) ([]string, error)
@@ -81,20 +83,23 @@ func (dics *Dics) RemoveDiff(reading, word string) error {
 }
 
 func (dics *Dics) Finish(save bool) error {
-	var uerr, derr error
+	var totalErr error
 	if dics.ud != nil {
-		uerr = dics.ud.Finish(save)
+		if err := dics.ud.Finish(save); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
 	}
 	if dics.diff != nil {
-		derr = dics.diff.Finish(save)
+		if err := dics.diff.Finish(save); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
 	}
-	if uerr != nil {
-		return uerr
+	for _, d := range dics.d {
+		if err := d.Finish(save); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
 	}
-	if derr != nil {
-		return derr
-	}
-	return nil
+	return totalErr
 }
 
 func (dics *Dics) Sync() error {
