@@ -1,7 +1,6 @@
 package fep
 
 import (
-	"log"
 	"os"
 	"path/filepath"
 
@@ -22,18 +21,18 @@ func DefaultConfig() *Config {
 	}
 }
 
-func LoadConfig(path string) *Config {
+func LoadConfig(path string) (*Config, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		log.Fatalf("failed to load config: %v", err)
+		return nil, err
 	}
 
 	cfg := DefaultConfig()
 	if err := yaml.Unmarshal(data, cfg); err != nil {
-		log.Fatalf("failed to parse config: %v", err)
+		return nil, err
 	}
 
-	return cfg
+	return cfg, nil
 }
 
 func SaveConfig(path string, cfg *Config) error {

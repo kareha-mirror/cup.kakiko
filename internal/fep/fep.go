@@ -1,7 +1,9 @@
 package fep
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -71,14 +73,15 @@ func getConfigPath(dir string) string {
 }
 
 func Init(dir string, en Engine, cmd string, args ...string) (*FEP, error) {
-	var cfg *Config
 	cfgPath := getConfigPath(dir)
-	_, err := os.Stat(cfgPath)
-	if err != nil {
+	cfg, err := LoadConfig(cfgPath)
+	if errors.Is(err, fs.ErrNotExist) {
 		cfg = DefaultConfig()
-		SaveConfig(cfgPath, cfg)
-	} else {
-		cfg = LoadConfig(cfgPath)
+		if err = SaveConfig(cfgPath, cfg); err != nil {
+			return nil, err
+		}
+	} else if err != nil {
+		return nil, err
 	}
 
 	color, err := termi.ParseColorPair(cfg.Color)
