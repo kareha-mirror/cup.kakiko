@@ -22,29 +22,31 @@ func (dics *Dics) Lookup(reading string) ([]string, error) {
 	total := make([]string, 0)
 	m := map[string]bool{}
 	if dics.ud != nil {
-		cands, e := dics.ud.Lookup(reading)
-		if e == nil {
-			for _, c := range cands {
-				_, ok := m[c]
-				if ok {
-					continue
-				}
-				total = append(total, c)
-				m[c] = true
+		cands, err := dics.ud.Lookup(reading)
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range cands {
+			_, ok := m[c]
+			if ok {
+				continue
 			}
+			total = append(total, c)
+			m[c] = true
 		}
 	}
 	for _, d := range dics.d {
-		cands, e := d.Lookup(reading)
-		if e == nil {
-			for _, c := range cands {
-				_, ok := m[c]
-				if ok {
-					continue
-				}
-				total = append(total, c)
-				m[c] = true
+		cands, err := d.Lookup(reading)
+		if err != nil {
+			return nil, err
+		}
+		for _, c := range cands {
+			_, ok := m[c]
+			if ok {
+				continue
 			}
+			total = append(total, c)
+			m[c] = true
 		}
 	}
 	return total, nil
