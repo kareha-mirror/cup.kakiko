@@ -83,8 +83,11 @@ func reverseSortedReadings(table map[string]string) []string {
 	return readings
 }
 
-func sortSeq(seq string) string {
-	cands := parseSeq(seq)
+func sortSeq(seq string) (string, error) {
+	cands, err := parseSeq(seq)
+	if err != nil {
+		return "", err
+	}
 	m := map[string]bool{}
 	for _, cand := range cands {
 		m[cand] = true
@@ -103,7 +106,7 @@ func sortSeq(seq string) string {
 		}
 		buf.WriteRune('/')
 	}
-	return buf.String()
+	return buf.String(), nil
 }
 
 func save(w io.Writer, table map[string]string, sort bool) error {
@@ -129,7 +132,10 @@ func save(w io.Writer, table map[string]string, sort bool) error {
 	for _, reading := range okuriReadings {
 		seq := okuri[reading]
 		if sort {
-			seq = sortSeq(seq)
+			seq, err = sortSeq(seq)
+			if err != nil {
+				return err
+			}
 		}
 		_, err = fmt.Fprintf(w, "%s %s\n", reading, seq)
 		if err != nil {
@@ -150,7 +156,10 @@ func save(w io.Writer, table map[string]string, sort bool) error {
 	for _, reading := range kanjiReadings {
 		seq := kanji[reading]
 		if sort {
-			seq = sortSeq(seq)
+			seq, err = sortSeq(seq)
+			if err != nil {
+				return err
+			}
 		}
 		_, err = fmt.Fprintf(w, "%s %s\n", reading, seq)
 		if err != nil {

@@ -93,10 +93,13 @@ func (d *MemDic) Finish(save bool) error {
 		return err
 	}
 	for reading, seq := range table {
-		cands := parseSeq(seq)
+		cands, err := parseSeq(seq)
+		if err != nil {
+			cands = nil
+		}
 		mycands, err := d.Lookup(reading)
 		if err != nil {
-			mycands = []string{}
+			mycands = nil
 		}
 		for i := len(cands) - 1; i >= 0; i-- {
 			cand := cands[i]
@@ -141,8 +144,7 @@ func (d *MemDic) Lookup(reading string) ([]string, error) {
 	if !ok {
 		return []string{}, nil
 	}
-	cands := parseSeq(string(seq))
-	return cands, nil
+	return parseSeq(string(seq))
 }
 
 func removeElem(list []string, elem string) []string {

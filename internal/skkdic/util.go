@@ -1,8 +1,11 @@
 package skkdic
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
-func parseSeq(seq string) []string {
+func parseSeq(seq string) ([]string, error) {
 	cands := make([]string, 0)
 	buf := strings.Builder{}
 	esc := false
@@ -18,6 +21,8 @@ func parseSeq(seq string) []string {
 		if esc {
 			if r == '\\' || r == '/' {
 				buf.WriteRune(r)
+			} else {
+				return nil, fmt.Errorf("invalid escape")
 			}
 			esc = false
 		} else if r == '\\' {
@@ -32,7 +37,7 @@ func parseSeq(seq string) []string {
 	}
 	flush()
 
-	return cands
+	return cands, nil
 }
 
 func escape(s string) string {
