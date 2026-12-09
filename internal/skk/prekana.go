@@ -86,7 +86,10 @@ func (en *Engine) handleBackspace(r rune) (string, fep.Cmd) {
 			return en.output(true)
 		}
 
-		if en.conv.out.RemoveTail() {
+		if en.conv.out.RuneCount() > 0 {
+			en.regBuf.WriteString(en.conv.out.String())
+			en.conv.out.Reset()
+			en.regBuf.RemoveTail()
 			return en.output(true)
 		}
 
