@@ -14,11 +14,16 @@ tasks:
     dir: dict
     cmds:
       - go run ../cmd/kakiko-merge okuri/*.txt > SKK-JISYO.okuri
+  SKK-JISYO.gairai:
+    dir: dict
+    cmds:
+      - go run ../cmd/kakiko-merge gairai/*.txt > SKK-JISYO.gairai
   SKK-JISYO.kakiko-base:
     deps:
       - SKK-JISYO.kakiko-special
       - SKK-JISYO.joyo
       - SKK-JISYO.okuri
+      - SKK-JISYO.gairai
     dir: dict
     cmds:
       - >
@@ -26,6 +31,7 @@ tasks:
         SKK-JISYO.kakiko-special
         SKK-JISYO.joyo
         SKK-JISYO.okuri
+        SKK-JISYO.gairai
         > ../cmd/kakiko/SKK-JISYO.kakiko-base
   handcopy:
     dir: dict/kakiko-handcopy
