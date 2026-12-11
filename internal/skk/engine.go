@@ -11,7 +11,7 @@ import (
 
 	"tea.kareha.org/cup/kakiko/internal/fep"
 	"tea.kareha.org/cup/kakiko/internal/romaji"
-	"tea.kareha.org/cup/kakiko/internal/skkdic"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 type inputMode int
@@ -24,7 +24,7 @@ const (
 )
 
 type Engine struct {
-	dics skkdic.Dics
+	dics dict.Dics
 	save bool
 
 	inputMode inputMode
@@ -50,12 +50,12 @@ type Engine struct {
 }
 
 func NewEngine(dics []string) *Engine {
-	d := skkdic.Dics{}
+	d := dict.Dics{}
 	for _, dic := range dics {
 		if dic == "" {
 			continue
 		}
-		d.AddDic(skkdic.NewStrDic(dic))
+		d.AddDic(dict.NewStrDic(dic))
 	}
 
 	return &Engine{
@@ -85,28 +85,28 @@ func NewEngine(dics []string) *Engine {
 	}
 }
 
-func (en *Engine) AddDic(dic skkdic.Dic) {
+func (en *Engine) AddDic(dic dict.Dic) {
 	en.dics.AddDic(dic)
 }
 
-func (en *Engine) SetUserDic(dic skkdic.UserDic) {
+func (en *Engine) SetUserDic(dic dict.UserDic) {
 	en.dics.SetUserDic(dic)
 }
 
-func (en *Engine) SetDiffDic(dic skkdic.UserDic) {
+func (en *Engine) SetDiffDic(dic dict.UserDic) {
 	en.dics.SetDiffDic(dic)
 }
 
 func getSKKDicPath(dir string) string {
-	return filepath.Join(dir, "skk-edic-legacy-large.cdb")
+	return filepath.Join(dir, "kakiko-dict-legacy-large.cdb")
 }
 
 func getSKKUserDicPath(dir string) string {
-	return filepath.Join(dir, "skk-edic-user.txt")
+	return filepath.Join(dir, "kakiko-dict-user.txt")
 }
 
 func getSKKDiffDicPath(dir string) string {
-	return filepath.Join(dir, "skk-edic-diff.txt")
+	return filepath.Join(dir, "kakiko-dict-diff.txt")
 }
 
 func (en *Engine) Init(dir string) error {
@@ -117,16 +117,16 @@ func (en *Engine) Init(dir string) error {
 			return err
 		}
 	} else {
-		mainDic := skkdic.NewCDBDic(dicPath)
+		mainDic := dict.NewCDBDic(dicPath)
 		en.AddDic(mainDic)
 	}
 
 	userDicPath := getSKKUserDicPath(dir)
-	userDic := skkdic.NewMemDic(userDicPath)
+	userDic := dict.NewMemDic(userDicPath)
 	en.SetUserDic(userDic)
 
 	diffDicPath := getSKKDiffDicPath(dir)
-	diffDic := skkdic.NewMemDic(diffDicPath)
+	diffDic := dict.NewMemDic(diffDicPath)
 	en.SetDiffDic(diffDic)
 
 	return nil

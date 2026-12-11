@@ -17,11 +17,11 @@ import (
 const appName = "kakiko"
 
 var (
-	//go:embed skk-edic-joyo.txt
-	skkdicJoyo string
+	//go:embed SKK-JISYO.kakiko-base
+	dictBase string
 
-	//go:embed skk-edic-overlay.txt
-	skkdicOverlay string
+	//go:embed SKK-JISYO.kakiko-extended
+	dictExtended string
 )
 
 func fatal(a ...any) {
@@ -39,7 +39,7 @@ func getConfigDir() string {
 
 func main() {
 	configDir := flag.String("d", "", "config directory")
-	joyo := flag.Bool("joyo", false, "joyo mode")
+	base := flag.Bool("base", false, "use only base dictionary")
 	unlock := flag.Bool("unlock", false, "unlock")
 	download := flag.Bool("download", false, "download dictionary")
 	flag.Parse()
@@ -85,10 +85,10 @@ func main() {
 	}
 
 	dics := []string{}
-	if !*joyo {
-		dics = append(dics, skkdicOverlay)
+	if !*base {
+		dics = append(dics, dictExtended)
 	}
-	dics = append(dics, skkdicJoyo)
+	dics = append(dics, dictBase)
 	en := skk.NewEngine(dics)
 
 	f, err := fep.Init(*configDir, en, command, arguments...)

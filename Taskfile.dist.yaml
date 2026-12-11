@@ -2,57 +2,65 @@ version: "3"
 env:
   CGO_ENABLED: 0
 tasks:
-  skk-edic-joyo:
-    dir: skk-edic
+  SKK-JISYO.kakiko-special:
+    dir: dict
     cmds:
-      - >
-        go run ../cmd/skk-edic-merge joyo/*.txt
-        > ../cmd/kakiko/skk-edic-joyo.txt
-  okuri:
-    dir: skk-edic
+      - go run ../cmd/kakiko-merge kakiko-special/*.txt > SKK-JISYO.kakiko-special
+  SKK-JISYO.joyo:
+    dir: dict
     cmds:
-      - go run ../cmd/skk-edic-merge okuri/*.txt > skk-edic-okuri.txt
-  kihon:
-    dir: skk-edic
+      - go run ../cmd/kakiko-merge joyo/*.txt > SKK-JISYO.joyo
+  SKK-JISYO.okuri:
+    dir: dict
     cmds:
-      - go run ../cmd/skk-edic-merge kihon/*.txt > skk-edic-kihon.txt
-  handcopy:
-    dir: skk-edic/handcopy
-    cmds:
-      - >
-        go run ../../cmd/skk-edic-merge
-        station/config/skk-edic-diff.txt
-        computer/config/skk-edic-diff.txt
-        diary/config/skk-edic-diff.txt
-        science/config/skk-edic-diff.txt
-        world/config/skk-edic-diff.txt
-        philosophy/config/skk-edic-diff.txt
-        random/config/skk-edic-diff.txt
-        > skk-edic-handcopy.txt
-  skk-edic-overlay:
+      - go run ../cmd/kakiko-merge okuri/*.txt > SKK-JISYO.okuri
+  SKK-JISYO.kakiko-base:
     deps:
-      - kihon
-      - handcopy
-    dir: skk-edic
+      - SKK-JISYO.kakiko-special
+      - SKK-JISYO.joyo
+      - SKK-JISYO.okuri
+    dir: dict
     cmds:
       - >
-        go run ../cmd/skk-edic-merge skk-edic-kihon.txt
-        handcopy/skk-edic-handcopy.txt
-        > ../cmd/kakiko/skk-edic-overlay.txt
+        go run ../cmd/kakiko-merge
+        SKK-JISYO.kakiko-special
+        SKK-JISYO.joyo
+        SKK-JISYO.okuri
+        > ../cmd/kakiko/SKK-JISYO.kakiko-base
+  handcopy:
+    dir: dict/kakiko-handcopy
+    cmds:
+      - >
+        go run ../../cmd/kakiko-merge
+        station/config/kakiko-dict-diff.txt
+        computer/config/kakiko-dict-diff.txt
+        diary/config/kakiko-dict-diff.txt
+        science/config/kakiko-dict-diff.txt
+        world/config/kakiko-dict-diff.txt
+        philosophy/config/kakiko-dict-diff.txt
+        random/config/kakiko-dict-diff.txt
+        > ../SKK-JISYO.kakiko-handcopy
+  SKK-JISYO.kakiko-extended:
+    deps:
+      - handcopy
+    dir: dict
+    cmds:
+      - >
+        go run ../cmd/kakiko-merge
+        SKK-JISYO.kakiko-handcopy
+        > ../cmd/kakiko/SKK-JISYO.kakiko-extended
   default:
     deps:
-      - skk-edic-joyo
-      - skk-edic-overlay
+      - SKK-JISYO.kakiko-base
+      - SKK-JISYO.kakiko-extended
     cmds:
       - go build ./cmd/kakiko
   clean:
     cmds:
       - rm -f kakiko
       - rm -f kakiko.exe
-      - rm -f cmd/kakiko/skk-edic-joyo.txt
-      - rm -f cmd/kakiko/skk-edic-overlay.txt
-      - rm -f skk-edic/skk-edic-kihon.txt
-      - rm -f skk-edic/handcopy/skk-edic-handcopy.txt
+      - rm -f kakiko-merge
+      - rm -f kakiko-merge.exe
   test:
     cmds:
       - go test ./...
@@ -83,5 +91,5 @@ tasks:
   kk:
     cmds:
       - mkdir -p config
-      - go run ./cmd/kakiko -joyo -d config
+      - go run ./cmd/kakiko -base -d config
       - rm -r config
