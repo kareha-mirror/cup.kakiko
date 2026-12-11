@@ -8,6 +8,10 @@ tasks:
       - >
         go run ../cmd/skk-edic-merge joyo/*.txt
         > ../cmd/kakiko/skk-edic-joyo.txt
+  okuri:
+    dir: skk-edic
+    cmds:
+      - go run ../cmd/skk-edic-merge okuri/*.txt > skk-edic-okuri.txt
   kihon:
     dir: skk-edic
     cmds:
