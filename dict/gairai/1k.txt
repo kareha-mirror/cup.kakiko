@@ -1,71 +1,145 @@
-;ガーゼ
+;ガーゼ : Gaze (ドイツ)
+Gaze /ガーゼ/
 ;カーテン
+curtain /カーテン/
 ;カード
+card /カード/
 ;カーブ
+curve /カーブ/
 ;カクテル
-;ガス
+cocktail /カクテル/
+;ガス : gas (オランダ)
+gas /ガス/
 ;ガソリン
+gasoline /ガソリン/
+gas /ガソリン/
 ;カタログ
+catalog /カタログ/
+catalogue /カタログ/
 ;カット
+cut /カット/
 ;カップ
+cup /カップ/
 ;カバー
+cover /カバー/
 ;カムチャツカ（地）
+Kamchatka /カムチャツカ/
 ;カメラ
-;ガラス
+camera /カメラ/
+;ガラス : glas (オランダ)
+glas /ガラス/
+glass /ガラス/
 ;カリフォルニア（地）
-;カルシウム
-;カルテット
+California /カリフォルニア/
+;カルシウム : calcium (オランダ)
+calcium /カルシウム/
+;カルテット : quartetto (イタリア)
+quartetto /カルテット/
 ;カレンダー
+calendar /カレンダー/
 ;カロリー
+calorie /カロリー/
 ;ガンジー（人）
-;カンツォーネ
+Gandhi /ガンジー/
+;カンツォーネ : canzone (イタリア)
+canzone /カンツォーネ/
 
 ;ギター
-;キムチ
+guitar /ギター/
+;キムチ : gim-chi (朝鮮)
+gimchi /キムチ/
+kimchi /キムチ/
+kimchee /キムチ/
 ;キャベツ
+cabbage /キャベツ/
 ;キャンデー
+candy /キャンデー/
 ;キャンプ
+camp /キャンプ/
 ;キュリー（人）
-;ギリシャ／ギリシア（地）
+Curie /キュリー/
+;ギリシャ／ギリシア（地） : Grécia (ポルトガル)
+Grecia /ギリシャ/ギリシア/
 ;キリマンジャロ（地）
+Kilimanjaro /キリマンジャロ/
 ;キルティング
+quilting /キルティング/
 
 ;グアテマラ／グァテマラ（地）
+Guatemala /グアテマラ/グァテマラ/
 ;クイーン
+queen /クイーン/
 ;クイズ
-;クインテット
-;クーデター
-;クーポン
-;クエスチョンマーク
+quiz /クイズ/
+;クインテット : quintetto (イタリア)
+quintetto /クインテット/
+;クーデター : coup d'État (フランス)
+coupdetat /クーデター/
+;クーポン : coupon (フランス)
+coupon /クーポン/
+;クエスチョンマーク : question mark
+questionmark /クエスチョンマーク/
 ;クオータリー／クォータリー
+quarterly /クオータリー/クォータリー/
 ;グラビア
+gravure /グラビア/
 ;クラブ
-;グランドキャニオン（地）
-;クリスマスツリー
+club /クラブ/
+;グランドキャニオン（地） : Grand Canyon
+GrandCanyon /グランドキャニオン/
+;クリスマスツリー : Christmas tree
+Christmastree /クリスマスツリー/
 ;グリニッジ（地）
+Greenwich /グリニッジ/
 ;グループ
-;グレゴリウス（人）
+group /グループ/
+;グレゴリウス（人） : Gregorius (ラテン)
+Gregorius /グレゴリウス/
 ;クレジット
-;クレヨン
+credit /クレジット/
+;クレヨン : crayon (フランス)
+crayon /クレヨン/
 
 ;ケインズ（人）
+Keynes /ケインズ/
 ;ゲーテ（人）
-;ケープタウン（地）
-;ケーブルカー
+Goethe /ゲーテ/
+;ケープタウン（地） : Cape Town, Capetown
+CapeTown /ケープタウン/
+Capetown /ケープタウン/
+;ケーブルカー : cable car
+cablecar /ケーブルカー/
 ;ゲーム
+game /ゲーム/
 ;ケンタッキー（地）
+Kentucky /ケンタッキー/
 ;ケンブリッジ（地）
+Cambridge /ケンブリッジ/
 
-;コーヒー
-;コールタール
+;コーヒー : coffee, koffie (オランダ)
+coffee /コーヒー/
+koffie /コーヒー/
+;コールタール : coal tar
+coaltar /コールタール/
 ;コスチューム
-;コップ
+costume /コスチューム/
+;コップ : kop (オランダ)
+kop /コップ/
 ;コピー
+copy /コピー/
 ;コペルニクス（人）
+Copernicus /コペルニクス/
 ;コミュニケーション
+communication /コミュニケーション/
 ;コロンブス（人）
-;コンクール
+Columbus /コロンブス/
+;コンクール : concours (フランス)
+concours /コンクール/
 ;コンクリート
-;コンツェルン
+concrete /コンクリート/
+;コンツェルン : Konzern (ドイツ)
+Konzern /コンツェルン/
 ;コンピューター／コンピュータ
+computer /コンピューター/コンピュータ/
 ;コンマ
+comma /コンマ/

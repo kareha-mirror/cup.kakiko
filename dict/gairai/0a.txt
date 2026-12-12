@@ -1,69 +1,139 @@
 ;アーケード
-;アイスクリーム
+arcade /アーケード/
+;アイスクリーム : ice cream
+icecream /アイスクリーム/
 ;アイロン
+iron /アイロン/
 ;アインシュタイン（人）
+Einstein /アインシュタイン/
 ;アカデミー
+academy /アカデミー/
 ;アクセサリー
+accessory /アクセサリー/
 ;アジア（地）
+Asia /アジア/
 ;アスファルト
-;アトランティックシティー（地）
+asphalt /アスファルト/
+;アトランティックシティー（地） : Atlantic City
+AtlanticCity /アトランティックシティー/
 ;アナウンサー
-;アパート
+announcer /アナウンサー/
+;アパート : apartment house
+apartmenthouse /アパート/
 ;アフリカ（地）
+Africa /アフリカ/
 ;アメリカ（地）
+America /アメリカ/
 ;アラビア（地）
+Arabia /アラビア/
 ;アルジェリア（地）
+Algeria /アルジェリア/
 ;アルバム
+album /アルバム/
 ;アルファベット
+alphabet /アルファベット/
 ;アルミニウム
-;アンケート
+aluminium /アルミニウム/
+;アンケート : enquête (フランス)
+enquete /アンケート/
 
 ;イエーツ／イェーツ（人）
+Yeats /イエーツ/イェーツ/
 ;イェスペルセン（人）
+Jespersen /イェスペルセン/
 ;イエナ（地）
+Jena /イエナ/
 ;イエローストン（地）
-;イギリス（地）
+Yellowstone /イエローストン/
+;イギリス（地） : Inglez (ポルトガル)
+Inglez /イギリス/
 ;イコール
+equal /イコール/
 ;イスタンブール（地）
+Istanbul /イスタンブール/
 ;イタリア（地）
+Italy /イタリア/
 ;イニング
+inning /イニング/
 ;インタビュー／インタヴュー
+interview /インタビュー/インタヴュー/
 ;インド（地）
+India /インド/
 ;インドネシア（地）
+Indonesia /インドネシア/
 ;インフレーション
+inflation /インフレーション/
 
 ;ウイークデー
-;ウィーン（地）
+weekday /ウイークデー/
+;ウィーン（地） : Vienna, Wien (ドイツ)
+Vienna /ウィーン/
+Wien /ウィーン/
 ;ウイスキー／ウィスキー
+whisky /ウイスキー/ウィスキー/
+whiskey /ウイスキー/ウィスキー/
 ;ウイット
+wit /ウイット/
 ;ウィルソン（人）
+Wilson /ウィルソン/
 ;ウェールズ（地）
+Wales /ウェールズ/
 ;ウエスト waist
-;ウエディングケーキ／ウェディングケーキ
+waist /ウエスト/
+;ウエディングケーキ／ウェディングケーキ : wedding cake
+weddingcake /ウエディングケーキ/ウェディングケーキ/
 ;ウエハース
+wafer /ウエハース/
 ;ウェブスター（人）
+Webster /ウェブスター/
 ;ウォルポール（人）
+Walpole /ウォルポール/
 ;ウラニウム
+uranium /ウラニウム/
 
 ;エイト
-;エキス
+eight /エイト/
+;エキス : extract (オランダ)
+extract /エキス/
 ;エキストラ
+extra /エキストラ/
 ;エジソン（人）
+Edison /エジソン/
 ;エジプト（地）
-;エチケット
+Egypt /エジプト/
+;エチケット : étiquette (フランス)
+etiquette /エチケット/
 ;エッフェル（人）
-;エネルギー
+Eiffel /エッフェル/
+;エネルギー : energy, Energie (ドイツ)
+energy /エネルギー/
+Energie /エネルギー/
 ;エプロン
-;エルサレム／イェルサレム（地）
+apron /エプロン/
+;エルサレム／イェルサレム（地） : Jerusalem, Al-Quds (アラビア), Yurushalayim (ヘブライ)
+Jerusalem /エルサレム/イェルサレム/
+AlQuds /エルサレム/イェルサレム/
+Yurushalayim /エルサレム/イェルサレム/
 ;エレベーター／エレベータ
+elevator /エレベーター/エレベータ/
 
 ;オーエン（人）
+Owen /オーエン/
 ;オーストラリア（地）
-;オートバイ
+Australia /オーストラリア/
+;オートバイ : auto bicycle (和製)
+autobicycle /オートバイ/
 ;オーバーコート
+overcoat /オーバーコート/
 ;オックスフォード（地）
+Oxford /オックスフォード/
 ;オフィス
+office /オフィス/
 ;オホーツク（地）
+Okhotsk /オホーツク/
 ;オリンピック
+Olympic /オリンピック/
 ;オルガン
+organ /オルガン/
 ;オレンジ
+orange /オレンジ/

@@ -1,83 +1,167 @@
 ;サーカス
+circus /サーカス/
 ;サービス
+service /サービス/
 ;サナトリウム
+sanatorium /サナトリウム/
 ;サハラ（地）
+Sahara /サハラ/
 ;サファイア
-;サマータイム
-;サラダボウル
+sapphire /サファイア/
+;サマータイム : summer time
+summertime /サマータイム/
+;サラダボウル : salad bowl
+saladbowl /サラダボウル/
 ;サラブレッド
+thoroughbred /サラブレッド/
 ;サンドイッチ
-;サンパウロ（地）
+sandwich /サンドイッチ/
+;サンパウロ（地） : São Paulo
+SaoPaulo /サンパウロ/
 
 ;シーボルト（人）
+Siebold /シーボルト/
 ;シェーカー
+shaker /シェーカー/
 ;シェークスピア（人）
+Shakespeare /シェークスピア/
 ;シェード
-;ジェットエンジン
+shade /シェード/
+;ジェットエンジン : jet engine
+jetengine /ジェットエンジン/
 ;シェフィールド（地）
+Sheffield /シェフィールド/
 ;ジェンナー（人）
+Jenner /ジェンナー/
 ;シドニー（地）
+Sydney /シドニー/
 ;ジブラルタル（地）
+Gibraltar /ジブラルタル/
 ;ジャカルタ（地）
+Jakarta /ジャカルタ/
+Djakarta /ジャカルタ/
 ;シャツ
+shirt /シャツ/
 ;シャッター
+shutter /シャッター/
 ;シャベル
-;シャンソン
-;シャンツェ
-;シュークリーム
+shovel /シャベル/
+;シャンソン : chanson (フランス)
+chanson /シャンソン/
+;シャンツェ : Schanze (ドイツ)
+Schanze /シャンツェ/
+;シュークリーム : chou à la crème (フランス)
+choualacreme /シュークリーム/
 ;ジュース juice，deuce
+juice /ジュース/
+deuce /ジュース/
 ;シューベルト（人）
+Schubert /シューベルト/
 ;ジュラルミン
+duralumin /ジュラルミン/
 ;ショー
+show /ショー/
 ;ショパン（人）
+Chopin /ショパン/
 ;シラー（人）
+Schiller /シラー/
 ;シンフォニー
+symphony /シンフォニー/
 ;シンポジウム
+symposium /シンポジウム/
 
-;スイートピー
+;スイートピー : sweet pea
+sweetpea /スイートピー/
 ;スイッチ
+switch /スイッチ/
 ;スイング
+swing /スイング/
 ;スウェーデン（地）
+Sweden /スウェーデン/
 ;スーツケース
+suitcase /スーツケース/
 ;スープ
+soup /スープ/
 ;スカート
+skirt /スカート/
 ;スキー
+ski /スキー/
 ;スケート
+skate /スケート/
 ;スケール
+scale /スケール/
 ;スコール
-;スコップ
+squall /スコール/
+;スコップ : schop (オランダ)
+schop /スコップ/
 ;スター
+star /スター/
 ;スタジアム
+stadium /スタジアム/
 ;スタジオ
+studio /スタジオ/
 ;スタンダール（人）
+Stendhal /スタンダール/
 ;スチーム
+steam /スチーム/
 ;スチュワーデス
+stewardess /スチュワーデス/
 ;ステージ
+stage /ステージ/
 ;ステッキ
+stick /ステッキ/
 ;ステレオ
-;ステンドグラス
+stereo /ステレオ/
+;ステンドグラス : stained glass
+stainedglass /ステンドグラス/
 ;ステンレス
+stainless /ステンレス/
 ;ストーブ
+stove /ストーブ/
 ;ストックホルム（地）
+Stockholm /ストックホルム/
 ;ストップウオッチ／ストップウォッチ
+stopwatch /ストップウオッチ/ストップウォッチ/
 ;スプーン
+spoon /スプーン/
 ;スペイン（地）
+Spain /スペイン/
 ;スペース
+space /スペース/
 ;スポーツ
-;ズボン
+sports /スポーツ/
+sport /スポーツ/
+;ズボン : (jupon (フランス))
+jupon /ズボン/
 ;スリッパ
+slippers /スリッパ/
 
 ;セーター
+sweater /セーター/
 ;セーラー 〔～服〕
+sailor /セーラー/
 ;セメント
+cement /セメント/
 ;ゼラチン
+gelatin /ゼラチン/
+gelatine /ゼラチン/
 ;ゼリー
+jelly /ゼリー/
 ;セルバンテス（人）
-;セロハン
+Cervantes /セルバンテス/
+;セロハン : cellophane (フランス)
+cellophane /セロハン/
 ;センター
-;セントローレンス（地）
+center /センター/
+centre /センター/
+;セントローレンス（地） : Saint Lawrence
+SaintLawrence /セントローレンス/
 
 ;ソウル（地）
+Seoul /ソウル/
 ;ソーセージ
+sausage /ソーセージ/
 ;ソファー
+sofa /ソファー/
 ;ソルジェニーツィン（人）
+Solzhenitsyn /ソルジェニーツィン/

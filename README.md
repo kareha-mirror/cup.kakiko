@@ -24,7 +24,7 @@ If you want to use larger dictionary, run `kakiko -download` which downloads [sk
 ## Options
 
 * `-d` specifies config directory.
-* `-joyo` uses joyo dictionary exclusively for testing.
+* `-base` uses base dictionaries exclusively for testing.
 * `-unlock` force deletes lock.
 * `-download` downloads and places larger dictionary.
 

@@ -1,43 +1,85 @@
-;マージャン
+;マージャン : mahjong, mahjongg, mah-jong, mah-jongg
+mahjong /マージャン/
+mahjongg /マージャン/
 ;マイクロホン
+microphone /マイクロホン/
 ;マカオ（地）
-;マッターホーン（地）
+Macao /マカオ/
+;マッターホーン（地） : Matterhorn (ドイツ)
+Matterhorn /マッターホーン/
 ;マドリード（地）
+Madrid /マドリード/
 ;マニラ（地）
+Manila /マニラ/
 ;マフラー
+muffler /マフラー/
 ;マラソン
+marathon /マラソン/
 ;マンション
+mansion /マンション/
 ;マンスフィールド（人）
+Mansfield /マンスフィールド/
 ;マンチェスター（地）
+Manchester /マンチェスター/
 ;マンモス
+mammoth /マンモス/
 
-;ミイラ
+;ミイラ : mirra (ポルトガル)
+mirra /ミイラ/
 ;ミキサー
+mixer /ミキサー/
 ;ミケランジェロ（人）
+Michelangelo /ミケランジェロ/
 ;ミシシッピ（地）
-;ミシン
+Mississippi /ミシシッピ/
+;ミシン : sewing machine
+sewingmachine /ミシン/
 ;ミッドウェー（地）
+Midway /ミッドウェー/
 ;ミネアポリス（地）
-;ミュンヘン（地）
+Minneapolis /ミネアポリス/
+;ミュンヘン（地） : München
+Munchen /ミュンヘン/
+Muenchen /ミュンヘン/
 ;ミルウォーキー（地）
-;ミルクセーキ
+Milwaukee /ミルウォーキー/
+;ミルクセーキ : milk shake
+milkshake /ミルクセーキ/
 
 ;メーカー
+maker /メーカー/
 ;メーキャップ
-;メーデー
+makeup /メーキャップ/
+;メーデー : May Day
+MayDay /メーデー/
 ;メガホン
+megaphone /メガホン/
 ;メッセージ
+message /メッセージ/
 ;メロディー
+melody /メロディー/
 ;メロン
+melon /メロン/
 ;メンデル（人）
+Mendel /メンデル/
 ;メンデルスゾーン（人）
+Mendelssohn /メンデルスゾーン/
 ;メンバー
+member /メンバー/
 
 ;モーター
+motor /モーター/
 ;モーツァルト（人）
+Mozart /モーツァルト/
 ;モスクワ（地）
+Moskva /モスクワ/
 ;モデル
-;モリエール（人）
-;モルヒネ
+model /モデル/
+;モリエール（人） : Molière
+Moliere /モリエール/
+;モルヒネ : morfine (オランダ)
+morfine /モルヒネ/
 ;モンテーニュ（人）
+Montaigne /モンテーニュ/
 ;モントリオール（地）
+Montreal /モントリオール/

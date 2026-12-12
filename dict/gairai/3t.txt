@@ -1,74 +1,149 @@
 ;ダーウィン（人）
+Darwin /ダーウィン/
 ;ターナー（人）
+Turner /ターナー/
 ;ダイジェスト
+digest /ダイジェスト/
 ;タイヤ
+tire /タイヤ/
+tyre /タイヤ/
 ;ダイヤモンド
+diamond /ダイヤモンド/
 ;ダイヤル
+dial /ダイヤル/
 ;タオル
+towel /タオル/
 ;タキシード
+tuxedo /タキシード/
 ;タクシー
+taxi /タクシー/
 ;タヒチ（地）
+Tahiti /タヒチ/
 ;ダンス
+dance /ダンス/
 
 ;チーズ
+cheese /チーズ/
 ;チーム
+team /チーム/
 ;チェーホフ（人）
+Chekhov /チェーホフ/
 ;チェーン
+chain /チェーン/
 ;チェス
+chess /チェス/
 ;チェック
+check /チェック/
 ;チケット
+ticket /チケット/
 ;チップ
-;チフス
+chip /チップ/
+tip /チップ/
+;チフス : Typhus (ドイツ)
+Typhus /チフス/
 ;チャイコフスキー（人）
+Chaikovskii /チャイコフスキー/
 ;チューバ／テューバ
+tuba /チューバ/テューバ/
 ;チューブ
+tube /チューブ/
 ;チューリップ
+tulip /チューリップ/
 ;チュニジア／テュニジア（地）
+Tunisia /チュニジア/テュニジア/
 ;チョコレート
+chocolate /チョコレート/
 ;チロル（地）
+Tirol /チロル/
 
 ;ツアー tour
-;ツーピース
+tour /ツアー/
+;ツーピース : two-piece
+twopiece /ツーピース/
 ;ツールーズ／トゥールーズ（地）
+Toulouse /ツールーズ/トゥールーズ/
 ;ツェッペリン（人）
-;ツンドラ
+Zeppelin /ツェッペリン/
+;ツンドラ : tundra (ロシア)
+tundra /ツンドラ/
 
 ;ティー
-;ディーゼルエンジン
+tea /ティー/
+;ディーゼルエンジン : diesel engine
+dieselengine /ディーゼルエンジン/
 ;ディズニー（人）
+Disney /ディズニー/
 ;ティチアーノ／ティツィアーノ（人）
+Tiziano /ティチアーノ/ティツィアーノ/
 ;ディドロ（人）
+Diderot /ディドロ/
 ;テープ
+tape /テープ/
 ;テーブル
+table /テーブル/
 ;デカルト（人）
+Descartes /デカルト/
 ;テキサス（地）
+Texas /テキサス/
 ;テキスト
+text /テキスト/
 ;デザイン
+design /デザイン/
 ;テスト
+test /テスト/
 ;テニス
+tennis /テニス/
 ;テネシー（地）
-;デパート
+Tennessee /テネシー/
+;デパート : department store
+departmentstore /デパート/
 ;デューイ（人）
-;デューラー（人）
-;デュエット
-;デュッセルドルフ（地）
+Dewey /デューイ/
+;デューラー（人） : Dürer
+Durer /デューラー/
+;デュエット : duetto (イタリア)
+duetto /デュエット/
+;デュッセルドルフ（地） : Düsseldorf
+Dusseldorf /デュッセルドルフ/
 ;テレビジョン
+television /テレビジョン/
 ;テント
-;テンポ
+tent /テント/
+;テンポ : tempo (イタリア)
+tempo /テンポ/
 
 ;ドア
+door /ドア/
 ;ドーナツ
+doughnut /ドーナツ/
+donut /ドーナツ/
 ;ドストエフスキー（人）
+Dostoevskii /ドストエフスキー/
 ;ドニゼッティ（人）
+Donizetti /ドニゼッティ/
 ;ドビュッシー（人）
+Debussy /ドビュッシー/
 ;トマト
+tomato /トマト/
 ;ドライブ
-;ドライヤー
+drive /ドライブ/
+;ドライヤー : dryer, drier
+dryer /ドライヤー/
+drier /ドライヤー/
 ;トラック
+track /トラック/
+truck /トラック/
 ;ドラマ
+drama /ドラマ/
 ;トランク
+trunk /トランク/
 ;トルストイ（人）
+Tolstoi /トルストイ/
 ;ドレス
+dress /ドレス/
 ;ドレフュス（人）
+Dreyfus /ドレフュス/
 ;トロフィー
+trophy /トロフィー/
 ;トンネル
+tunnel /トンネル/

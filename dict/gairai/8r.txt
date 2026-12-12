@@ -1,42 +1,85 @@
 ;ライバル
+rival /ライバル/
 ;ライプチヒ（地）
+Leipzig /ライプチヒ/
 ;ラジウム
+radium /ラジウム/
 ;ラジオ
+radio /ラジオ/
 ;ラファエロ（人）
+Raffaello /ラファエロ/
 ;ランニング
+running /ランニング/
 ;ランプ
+lamp /ランプ/
+ramp /ランプ/
+rump /ランプ/
 
-;リオデジャネイロ（地）
+;リオデジャネイロ（地） : Rio de Janeiro
+RiodeJaneiro /リオデジャネイロ/
 ;リズム
+rhythm /リズム/
 ;リノリウム
+linoleum /リノリウム/
 ;リボン
-;リュックサック
+ribbon /リボン/
+;リュックサック : Rucksack (ドイツ)
+Rucksack /リュックサック/
 ;リレー
+relay /リレー/
 ;リンカーン（人）
+Lincoln /リンカーン/
 
 ;ルーベンス（人）
+Rubens /ルーベンス/
 ;ルーマニア（地）
-;ルクス lux
+Rumania /ルーマニア/
+Romania /ルーマニア/
+;ルクス lux : lux (フランス)
+lux /ルクス/
 ;ルソー（人）
+Rousseau /ルソー/
 
 ;レイアウト
+layout /レイアウト/
 ;レール
+rail /レール/
 ;レギュラー
+regular /レギュラー/
 ;レコード
+record /レコード/
 ;レスリング
+wrestling /レスリング/
 ;レニングラード（地）
-;レビュー／レヴュー
+Leningrad /レニングラード/
+;レビュー／レヴュー : review | revue (フランス)
+review /レビュー/レヴュー/
+revue /レビュー/レヴュー/
 ;レフェリー
+referee /レフェリー/
 ;レベル
-;レモンスカッシュ
+level /レベル/
+;レモンスカッシュ : lemon squash
+lemonsquash /レモンスカッシュ/
 ;レンズ
+lens /レンズ/
 ;レンブラント（人）
+Rembrandt /レンブラント/
 
 ;ローマ（地）
+Roma /ローマ/
 ;ロケット
+locket /ロケット/
+rocket /ロケット/
 ;ロシア（地）
+Rossiya /ロシア/
 ;ロダン（人）
+Rodin /ロダン/
 ;ロッテルダム（地）
+Rotterdam /ロッテルダム/
 ;ロマンス
+romance /ロマンス/
 ;ロマンチック
+romantic /ロマンチック/
 ;ロンドン（地）
+London /ロンドン/
