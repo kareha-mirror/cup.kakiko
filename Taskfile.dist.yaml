@@ -47,6 +47,7 @@ tasks:
         world/config/kakiko-dict-diff.txt
         philosophy/config/kakiko-dict-diff.txt
         random/config/kakiko-dict-diff.txt
+        random2/config/kakiko-dict-diff.txt
         > ../SKK-JISYO.kakiko-handcopy
   SKK-JISYO.kakiko-extended:
     deps:
