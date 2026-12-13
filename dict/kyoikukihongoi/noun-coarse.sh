@@ -7,7 +7,7 @@ nkf kyoikukihongoi_2009A.csv \
 | grep -v '^[^,]*,[^,]*,[^,]*,,名,' \
 | grep -vE '・|〔' \
 | sed 's/^[^,]*,[^,]*,\([^,]*\),\([^,]*\),.*$/\1 \/\2\//' \
-| sed 's/×\|△\|〈\|〉\|《\|》//g' \
+| sed -e 's/×//g' -e 's/△//g' -e 's/〈//g' -e 's/〉//g' -e 's/《//g' -e 's/》//g' \
 > noun-coarse-a.txt
 
 nkf kyoikukihongoi_2009B.csv \
@@ -15,7 +15,7 @@ nkf kyoikukihongoi_2009B.csv \
 | grep -v '^[^,]*,[^,]*,[^,]*,,名,' \
 | grep -vE '・|〔' \
 | sed 's/^[^,]*,[^,]*,\([^,]*\),\([^,]*\),.*$/\1 \/\2\//' \
-| sed 's/×\|△\|〈\|〉\|《\|》//g' \
+| sed -e 's/×//g' -e 's/△//g' -e 's/〈//g' -e 's/〉//g' -e 's/《//g' -e 's/》//g' \
 > noun-coarse-b.txt
 
 nkf rokusyutaisyo.csv \
@@ -23,5 +23,5 @@ nkf rokusyutaisyo.csv \
 | grep -v '^[^,]*,[^,]*,,名,' \
 | grep -vE '・|〔' \
 | sed 's/^[^,]*,\([^,]*\),\([^,]*\),.*$/\1 \/\2\//' \
-| sed 's/×\|△\|〈\|〉\|《\|》//g' \
+| sed -e 's/×//g' -e 's/△//g' -e 's/〈//g' -e 's/〉//g' -e 's/《//g' -e 's/》//g' \
 > noun-coarse-r.txt
