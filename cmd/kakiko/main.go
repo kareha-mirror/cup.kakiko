@@ -47,6 +47,7 @@ func main() {
 	base := flag.Bool("base", false, "use only base dictionary")
 	unlock := flag.Bool("unlock", false, "unlock")
 	download := flag.Bool("download", false, "download dictionary")
+	noDict := flag.Bool("no-dict", false, "load none of built-in dictionaries")
 	flag.Parse()
 
 	if *configDir == "" {
@@ -105,10 +106,12 @@ See kakiko -license for details.
 	}
 
 	dics := []string{}
-	if !*base {
-		dics = append(dics, dictExtended)
+	if !*noDict {
+		if !*base {
+			dics = append(dics, dictExtended)
+		}
+		dics = append(dics, dictBase)
 	}
-	dics = append(dics, dictBase)
 	en := skk.NewEngine(dics)
 
 	f, err := fep.Init(*configDir, en, command, arguments...)
