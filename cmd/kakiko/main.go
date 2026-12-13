@@ -17,6 +17,9 @@ import (
 const appName = "kakiko"
 
 var (
+	//go:embed LICENSES.txt
+	licenses string
+
 	//go:embed SKK-JISYO.kakiko-base
 	dictBase string
 
@@ -39,6 +42,8 @@ func getConfigDir() string {
 
 func main() {
 	configDir := flag.String("d", "", "config directory")
+	version := flag.Bool("version", false, "show version info")
+	license := flag.Bool("license", false, "show license info")
 	base := flag.Bool("base", false, "use only base dictionary")
 	unlock := flag.Bool("unlock", false, "unlock")
 	download := flag.Bool("download", false, "download dictionary")
@@ -46,6 +51,21 @@ func main() {
 
 	if *configDir == "" {
 		*configDir = getConfigDir()
+	}
+
+	if *version {
+		fmt.Print(`
+kakiko 0.0.0 (development version)
+Licensed under the MIT License.
+Contains third-party dictionary data.
+See kakiko -license for details.
+`)
+		return
+	}
+
+	if *license {
+		fmt.Print(licenses)
+		return
 	}
 
 	if *unlock {

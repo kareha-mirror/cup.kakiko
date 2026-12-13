@@ -32,6 +32,8 @@ tasks:
         SKK-JISYO.joyo
         SKK-JISYO.okuri
         SKK-JISYO.gairai
+        SKK-JISYO.kyoikukihongoi-noun-coarse
+        SKK-JISYO.kyoikukihongoi-gairai-coarse
         > ../cmd/kakiko/SKK-JISYO.kakiko-base
   handcopy:
     dir: dict/kakiko-handcopy
@@ -60,7 +62,9 @@ tasks:
       - SKK-JISYO.kakiko-base
       - SKK-JISYO.kakiko-extended
     cmds:
+      - cp LICENSES.txt cmd/kakiko/
       - go build ./cmd/kakiko
+      - go build ./cmd/kakiko-merge
   clean:
     cmds:
       - rm -f kakiko
