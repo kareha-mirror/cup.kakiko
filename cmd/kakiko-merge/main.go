@@ -21,7 +21,7 @@ func main() {
 			fatal(err)
 		}
 
-		err = dict.Load(r, m)
+		err = dict.LoadAllowKata(r, m)
 		if err != nil {
 			fatal(err)
 		}

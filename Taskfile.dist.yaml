@@ -34,6 +34,7 @@ tasks:
         SKK-JISYO.gairai
         SKK-JISYO.kyoikukihongoi-noun-coarse
         SKK-JISYO.kyoikukihongoi-gairai-coarse
+        SKK-JISYO.yojigoi-noun-coarse
         > SKK-JISYO.kakiko-base
   handcopy:
     dir: dict/kakiko-handcopy
