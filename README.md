@@ -19,7 +19,7 @@ When you run `kakiko` with command argument, the command will be invoked instead
 ## Dictionary
 
 A minimal dictionary is embedded on kakiko executable file.
-If you want to use larger dictionary, run `kakiko -download` which downloads [skk-edic-legacy-large.cdb](https://tea.kareha.org/ja/skk-e/raw/branch/main/legacy-cdb/skk-edic-legacy-large.cdb) and place it `$HOME/.config/kakiko/skk-edic-legacy-large.cdb`.
+If you want to use larger dictionary, run `kakiko -download` which downloads [nonkakiko-dict-legacy-large.cdb](https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb) and place it `$HOME/.config/kakiko/nonkakiko-dict-legacy-large.cdb`.
 
 ## Options
 

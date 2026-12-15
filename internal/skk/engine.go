@@ -98,7 +98,7 @@ func (en *Engine) SetDiffDic(dic dict.UserDic) {
 }
 
 func getSKKDicPath(dir string) string {
-	return filepath.Join(dir, "kakiko-dict-legacy-large.cdb")
+	return filepath.Join(dir, "nonkakiko-dict-legacy-large.cdb")
 }
 
 func getSKKUserDicPath(dir string) string {

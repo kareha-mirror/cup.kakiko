@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 )
 
-const dictionaryURL = "https://tea.kareha.org/ja/kakiko-dict/raw/branch/main/legacy-cdb/kakiko-dict-legacy-large.cdb"
-const dictionaryFilename = "kakiko-dict-legacy-large.cdb"
+const dictionaryURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
+const dictionaryFilename = "nonkakiko-dict-legacy-large.cdb"
 
 func getHTTP(u *url.URL) ([]byte, error) {
 	resp, err := http.Get(u.String())
