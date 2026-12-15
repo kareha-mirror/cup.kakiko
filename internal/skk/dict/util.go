@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-func parseSeq(seq string) ([]string, error) {
+func ParseSeq(seq string) ([]string, error) {
 	cands := make([]string, 0)
 	buf := strings.Builder{}
 	esc := false

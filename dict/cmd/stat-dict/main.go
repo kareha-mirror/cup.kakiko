@@ -3,33 +3,84 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 func main() {
-	m := map[string]string{}
+	first := true
 
-	r, err := os.Open(os.Args[1])
-	if err != nil {
-		fatal(err)
+	totalAriReadings := 0
+	totalNashiReadings := 0
+	totalAriCands := 0
+	totalNashiCands := 0
+	totalSumReadings := 0
+	totalSumCands := 0
+
+	for _, path := range os.Args[1:] {
+		m := map[string]string{}
+
+		r, err := os.Open(path)
+		if err != nil {
+			fatal(err)
+		}
+		defer r.Close()
+
+		err = dict.Load(r, m)
+		if err != nil {
+			fatal(err)
+		}
+
+		ariReadings := 0
+		nashiReadings := 0
+		ariCands := 0
+		nashiCands := 0
+		for reading, cands := range m {
+			candList, err := dict.ParseSeq(cands)
+			if err != nil {
+				fmt.Fprintf(os.Stderr, "[warn]%v\n", err)
+			}
+			c := reading[len(reading)-1]
+			if c >= 'a' && c <= 'z' {
+				ariReadings++
+				ariCands += len(candList)
+			} else {
+				nashiReadings++
+				nashiCands += len(candList)
+			}
+		}
+		sumReadings := ariReadings + nashiReadings
+		sumCands := ariCands + nashiCands
+
+		totalAriReadings += ariReadings
+		totalNashiReadings += nashiReadings
+		totalAriCands += ariCands
+		totalNashiCands += nashiCands
+		totalSumReadings += sumReadings
+		totalSumCands += sumCands
+
+		if !first {
+			fmt.Printf("\n")
+		}
+		first = false
+
+		fmt.Printf("%s\n", path)
+		fmt.Printf("  okuri        ari     nashi       kei\n")
+		fmt.Printf("  midashi  %7d + %7d = %7d\n", ariReadings, nashiReadings, sumReadings)
+		fmt.Printf("  kouho    %7d + %7d = %7d\n", ariCands, nashiCands, sumCands)
 	}
-	defer r.Close()
 
-	err = dict.Load(r, m)
-	if err != nil {
-		fatal(err)
+	if len(os.Args) > 2 {
+		if !first {
+			fmt.Printf("\n")
+		}
+		first = false
+
+		fmt.Printf("%s\n", "(total)")
+		fmt.Printf("  okuri        ari     nashi       kei\n")
+		fmt.Printf("  midashi  %7d + %7d = %7d\n", totalAriReadings, totalNashiReadings, totalSumReadings)
+		fmt.Printf("  kouho    %7d + %7d = %7d\n", totalAriCands, totalNashiCands, totalSumCands)
 	}
-
-	sum := 0
-	for _, cands := range m {
-		candList := strings.Split(cands[1:len(cands)-1], "/")
-		sum += len(candList)
-	}
-
-	fmt.Printf("%d readings\n", len(m));
-	fmt.Printf("%d cands\n", sum);
 }
 
 func fatal(err error) {

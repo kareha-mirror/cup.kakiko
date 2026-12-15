@@ -22,5 +22,5 @@ func (d *StrDic) Lookup(reading string) ([]string, error) {
 	if !ok {
 		return []string{}, nil
 	}
-	return parseSeq(string(seq))
+	return ParseSeq(string(seq))
 }

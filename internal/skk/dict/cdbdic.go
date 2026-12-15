@@ -45,5 +45,5 @@ func (d *CDBDic) Lookup(reading string) ([]string, error) {
 	if err != nil {
 		return []string{}, err
 	}
-	return parseSeq(string(seq))
+	return ParseSeq(string(seq))
 }

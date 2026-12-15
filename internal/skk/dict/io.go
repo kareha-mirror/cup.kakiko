@@ -50,7 +50,7 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 		}
 		seq := line[space+1:]
 
-		if seq == "/" + reading + "/" {
+		if seq == "/"+reading+"/" {
 			continue
 		}
 
@@ -110,7 +110,7 @@ func reverseSortedReadings(table map[string]string) []string {
 }
 
 func sortSeq(seq string) (string, error) {
-	cands, err := parseSeq(seq)
+	cands, err := ParseSeq(seq)
 	if err != nil {
 		return "", err
 	}
