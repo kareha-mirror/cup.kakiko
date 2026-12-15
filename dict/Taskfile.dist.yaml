@@ -11,6 +11,23 @@ tasks:
   stat-dict:
     cmds:
       - go build ./cmd/stat-dict
+  yoji:
+    cmds:
+      - go build ./cmd/yoji
+  sakub:
+    cmds:
+      - go build ./cmd/sakub
+  kanj:
+    cmds:
+      - go build ./cmd/kanj
+  tools:
+    deps:
+      - merge-dict
+      - kkg
+      - stat-dict
+      - yoji
+      - sakub
+      - kanj
   SKK-JISYO.kakiko-special:
     cmds:
       - go run ./cmd/merge-dict kakiko-special/*.txt > SKK-JISYO.kakiko-special
@@ -37,7 +54,7 @@ tasks:
         SKK-JISYO.okuri
         SKK-JISYO.gairai
         SKK-JISYO.kyoikukihongoi
-        SKK-JISYO.yojigoi-noun-coarse
+        SKK-JISYO.yojigoi
         > SKK-JISYO.kakiko-base
   handcopy:
     cmds:
