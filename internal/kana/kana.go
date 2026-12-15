@@ -142,6 +142,10 @@ func isHira(r rune) bool {
 }
 
 func SplitOkuri(s string) (string, string) {
+	if s == "" {
+		return "", ""
+	}
+
 	runes := []rune(s)
 	i := len(runes)
 	for i > 0 {
