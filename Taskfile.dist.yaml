@@ -47,7 +47,7 @@ tasks:
         SKK-JISYO.kyoikukihongoi-noun-coarse
         SKK-JISYO.kyoikukihongoi-gairai-coarse
         SKK-JISYO.yojigoi-noun-coarse
-        > ../cmd/kakiko/SKK-JISYO.kakiko-base
+        > SKK-JISYO.kakiko-base
   handcopy:
     deps:
       - kakiko-merge
@@ -73,7 +73,7 @@ tasks:
       - >
         ../kakiko-merge
         SKK-JISYO.kakiko-handcopy
-        > ../cmd/kakiko/SKK-JISYO.kakiko-extended
+        > SKK-JISYO.kakiko-extended
   SKK-JISYO:
     deps:
       - SKK-JISYO.kakiko-base

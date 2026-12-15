@@ -2,7 +2,7 @@
 
 kakiko is a frontend processor for text terminals which enables Japanese text input by using SKK method.
 
-* [Introduction in Japanese](intro.md)
+* [Introduction in Japanese](docs/intro.md)
 
 ## Build
 

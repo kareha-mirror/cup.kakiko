@@ -1,7 +1,6 @@
 package main
 
 import (
-	_ "embed"
 	"flag"
 	"fmt"
 	"os"
@@ -10,22 +9,13 @@ import (
 	"tea.kareha.org/cup/termi/lock"
 	"tea.kareha.org/cup/termi/shutil"
 
+	"tea.kareha.org/cup/kakiko"
+	"tea.kareha.org/cup/kakiko/dict"
 	"tea.kareha.org/cup/kakiko/internal/fep"
 	"tea.kareha.org/cup/kakiko/internal/skk"
 )
 
 const appName = "kakiko"
-
-var (
-	//go:embed LICENSES.txt
-	licenses string
-
-	//go:embed SKK-JISYO.kakiko-base
-	dictBase string
-
-	//go:embed SKK-JISYO.kakiko-extended
-	dictExtended string
-)
 
 func fatal(a ...any) {
 	fmt.Fprintln(os.Stderr, a...)
@@ -65,7 +55,10 @@ See kakiko -license for details.
 	}
 
 	if *license {
-		fmt.Print(licenses)
+		fmt.Print("kakiko\n\n")
+		fmt.Print(kakiko.License)
+		fmt.Print("\nEmbedded dictionary data\n\n")
+		fmt.Print(dict.License)
 		return
 	}
 
@@ -108,9 +101,9 @@ See kakiko -license for details.
 	dics := []string{}
 	if !*noDict {
 		if !*base {
-			dics = append(dics, dictExtended)
+			dics = append(dics, dict.Extended)
 		}
-		dics = append(dics, dictBase)
+		dics = append(dics, dict.Base)
 	}
 	en := skk.NewEngine(dics)
 
