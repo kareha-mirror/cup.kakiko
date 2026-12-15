@@ -5,6 +5,9 @@ tasks:
   merge-dict:
     cmds:
       - go build ./cmd/merge-dict
+  kkg:
+    cmds:
+      - go build ./cmd/kkg
   SKK-JISYO.kakiko-special:
     cmds:
       - go run ./cmd/merge-dict kakiko-special/*.txt > SKK-JISYO.kakiko-special
@@ -30,8 +33,7 @@ tasks:
         SKK-JISYO.joyo
         SKK-JISYO.okuri
         SKK-JISYO.gairai
-        SKK-JISYO.kyoikukihongoi-noun-coarse
-        SKK-JISYO.kyoikukihongoi-gairai-coarse
+        SKK-JISYO.kyoikukihongoi
         SKK-JISYO.yojigoi-noun-coarse
         > SKK-JISYO.kakiko-base
   handcopy:
