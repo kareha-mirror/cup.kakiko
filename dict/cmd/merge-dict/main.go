@@ -20,6 +20,7 @@ func main() {
 		if err != nil {
 			fatal(err)
 		}
+		defer r.Close()
 
 		err = dict.LoadAllowKata(r, m)
 		if err != nil {
