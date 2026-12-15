@@ -23,6 +23,7 @@ cat sakubungoi/sakubungoi.txt \
 
 # no kanji on kyokashogoi
 
-#cat kanjigoi/kanjigoi.txt \
-#| sed 's/^[^,],[^,],\([^,]*\),\([^,]*\),.*$/\1 \/\2\//' \
-#> noun-coarse-kanjigoi.txt
+cat kanjigoi/kanjigoi.txt \
+| sed 's/^[^,],[^,],\(　\)*\([^,]*\),\([^,]*\),.*$/\2 \/\3\//' \
+> noun-coarse-kanjigoi.txt.temp
+../merge-dict noun-coarse-kanjigoi.txt.temp > noun-coarse-kanjigoi.txt

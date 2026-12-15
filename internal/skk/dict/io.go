@@ -50,6 +50,10 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 		}
 		seq := line[space+1:]
 
+		if seq == "/" + reading + "/" {
+			continue
+		}
+
 		prev, ok := table[reading]
 		if ok && len(prev) > 0 {
 			table[reading] = seq + prev[1:]
