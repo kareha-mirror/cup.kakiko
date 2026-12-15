@@ -1,0 +1,77 @@
+version: "3"
+env:
+  CGO_ENABLED: 0
+tasks:
+  merge-dict:
+    cmds:
+      - go build ./cmd/merge-dict
+  SKK-JISYO.kakiko-special:
+    cmds:
+      - go run ./cmd/merge-dict kakiko-special/*.txt > SKK-JISYO.kakiko-special
+  SKK-JISYO.joyo:
+    cmds:
+      - go run ./cmd/merge-dict joyo/*.txt > SKK-JISYO.joyo
+  SKK-JISYO.okuri:
+    cmds:
+      - go run ./cmd/merge-dict okuri/*.txt > SKK-JISYO.okuri
+  SKK-JISYO.gairai:
+    cmds:
+      - go run ./cmd/merge-dict gairai/*.txt > SKK-JISYO.gairai
+  SKK-JISYO.kakiko-base:
+    deps:
+      - SKK-JISYO.kakiko-special
+      - SKK-JISYO.joyo
+      - SKK-JISYO.okuri
+      - SKK-JISYO.gairai
+    cmds:
+      - >
+        go run ./cmd/merge-dict
+        SKK-JISYO.kakiko-special
+        SKK-JISYO.joyo
+        SKK-JISYO.okuri
+        SKK-JISYO.gairai
+        SKK-JISYO.kyoikukihongoi-noun-coarse
+        SKK-JISYO.kyoikukihongoi-gairai-coarse
+        SKK-JISYO.yojigoi-noun-coarse
+        > SKK-JISYO.kakiko-base
+  handcopy:
+    cmds:
+      - >
+        go run ./cmd/merge-dict
+        kakiko-handcopy/station/config/kakiko-dict-diff.txt
+        kakiko-handcopy/computer/config/kakiko-dict-diff.txt
+        kakiko-handcopy/diary/config/kakiko-dict-diff.txt
+        kakiko-handcopy/science/config/kakiko-dict-diff.txt
+        kakiko-handcopy/world/config/kakiko-dict-diff.txt
+        kakiko-handcopy/philosophy/config/kakiko-dict-diff.txt
+        kakiko-handcopy/random/config/kakiko-dict-diff.txt
+        kakiko-handcopy/random2/config/kakiko-dict-diff.txt
+        > SKK-JISYO.kakiko-handcopy
+  SKK-JISYO.kakiko-extended:
+    deps:
+      - handcopy
+    cmds:
+      - >
+        go run ./cmd/merge-dict
+        SKK-JISYO.kakiko-handcopy
+        > SKK-JISYO.kakiko-extended
+  default:
+    deps:
+      - SKK-JISYO.kakiko-base
+      - SKK-JISYO.kakiko-extended
+  clean:
+    cmds:
+      - rm -f merge-dict
+      - rm -f merge-dict.exe
+  test:
+    cmds:
+      - go test ./...
+  fmt:
+    cmds:
+      - go fmt ./...
+  vet:
+    cmds:
+      - go vet ./...
+  check:
+    cmds:
+      - staticcheck ./...

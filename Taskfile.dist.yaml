@@ -2,82 +2,9 @@ version: "3"
 env:
   CGO_ENABLED: 0
 tasks:
-  kakiko-merge:
-    cmds:
-      - go build ./cmd/kakiko-merge
-  SKK-JISYO.kakiko-special:
-    deps:
-      - kakiko-merge
-    dir: dict
-    cmds:
-      - ../kakiko-merge kakiko-special/*.txt > SKK-JISYO.kakiko-special
-  SKK-JISYO.joyo:
-    deps:
-      - kakiko-merge
-    dir: dict
-    cmds:
-      - ../kakiko-merge joyo/*.txt > SKK-JISYO.joyo
-  SKK-JISYO.okuri:
-    deps:
-      - kakiko-merge
-    dir: dict
-    cmds:
-      - ../kakiko-merge okuri/*.txt > SKK-JISYO.okuri
-  SKK-JISYO.gairai:
-    deps:
-      - kakiko-merge
-    dir: dict
-    cmds:
-      - ../kakiko-merge gairai/*.txt > SKK-JISYO.gairai
-  SKK-JISYO.kakiko-base:
-    deps:
-      - kakiko-merge
-      - SKK-JISYO.kakiko-special
-      - SKK-JISYO.joyo
-      - SKK-JISYO.okuri
-      - SKK-JISYO.gairai
-    dir: dict
-    cmds:
-      - >
-        ../kakiko-merge
-        SKK-JISYO.kakiko-special
-        SKK-JISYO.joyo
-        SKK-JISYO.okuri
-        SKK-JISYO.gairai
-        SKK-JISYO.kyoikukihongoi-noun-coarse
-        SKK-JISYO.kyoikukihongoi-gairai-coarse
-        SKK-JISYO.yojigoi-noun-coarse
-        > SKK-JISYO.kakiko-base
-  handcopy:
-    deps:
-      - kakiko-merge
-    dir: dict/kakiko-handcopy
-    cmds:
-      - >
-        ../../kakiko-merge
-        station/config/kakiko-dict-diff.txt
-        computer/config/kakiko-dict-diff.txt
-        diary/config/kakiko-dict-diff.txt
-        science/config/kakiko-dict-diff.txt
-        world/config/kakiko-dict-diff.txt
-        philosophy/config/kakiko-dict-diff.txt
-        random/config/kakiko-dict-diff.txt
-        random2/config/kakiko-dict-diff.txt
-        > ../SKK-JISYO.kakiko-handcopy
-  SKK-JISYO.kakiko-extended:
-    deps:
-      - kakiko-merge
-      - handcopy
-    dir: dict
-    cmds:
-      - >
-        ../kakiko-merge
-        SKK-JISYO.kakiko-handcopy
-        > SKK-JISYO.kakiko-extended
   dict:
-    deps:
-      - SKK-JISYO.kakiko-base
-      - SKK-JISYO.kakiko-extended
+    cmds:
+      - task --dir dict
   default:
     cmds:
       - go build ./cmd/kakiko
@@ -85,8 +12,8 @@ tasks:
     cmds:
       - rm -f kakiko
       - rm -f kakiko.exe
-      - rm -f kakiko-merge
-      - rm -f kakiko-merge.exe
+      - task --dir dict clean
+      - task --dir play clean
   test:
     cmds:
       - go test ./...
