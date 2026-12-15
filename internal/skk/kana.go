@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"tea.kareha.org/cup/kakiko/internal/fep"
+	"tea.kareha.org/cup/kakiko/internal/kana"
 	"tea.kareha.org/cup/kakiko/internal/romaji"
 )
 
@@ -139,7 +140,7 @@ func (en *Engine) handleConv() (string, fep.Cmd) {
 		}
 
 		var err error
-		stem := romaji.KataToHira(en.conv.stem.String())
+		stem := kana.KataToHira(en.conv.stem.String())
 		en.conv.cands, err = en.dics.Lookup(stem)
 		en.conv.index = 0
 		if err != nil {
@@ -220,9 +221,9 @@ func (en *Engine) enterASCIIMode() (string, fep.Cmd) {
 	return en.output(true)
 }
 
-func vowelOf(kana string) (string, bool) {
-	kana = romaji.KataToHira(kana)
-	switch kana {
+func vowelOf(kn string) (string, bool) {
+	kn = kana.KataToHira(kn)
+	switch kn {
 	case "あ":
 		return "a", true
 	case "い":
@@ -253,11 +254,11 @@ func (en *Engine) toggleKanaType() (string, fep.Cmd) {
 	en.conv.mode = convNone
 	s := strings.Builder{}
 	if en.inputMode == inputHira {
-		s.WriteString(romaji.HiraToKata(en.conv.stem.String()))
-		s.WriteString(romaji.HiraToKata(en.conv.okuri.String()))
+		s.WriteString(kana.HiraToKata(en.conv.stem.String()))
+		s.WriteString(kana.HiraToKata(en.conv.okuri.String()))
 	} else { // inputKata
-		s.WriteString(romaji.KataToHira(en.conv.stem.String()))
-		s.WriteString(romaji.KataToHira(en.conv.okuri.String()))
+		s.WriteString(kana.KataToHira(en.conv.stem.String()))
+		s.WriteString(kana.KataToHira(en.conv.okuri.String()))
 	}
 	en.resetConv()
 	en.writeString(s.String())
@@ -276,7 +277,7 @@ var ohVowels = map[string]bool{
 func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 	en.inputBuf.WriteRune(r)
 
-	kana := ""
+	kn := ""
 
 	if en.inputPrev == "o" && en.inputBuf.RuneCount() >= 2 {
 		s := en.inputBuf.Body(0, 1)
@@ -285,7 +286,7 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 			if s != nil {
 				_, ok := ohVowels[s.String()]
 				if !ok {
-					kana = "お"
+					kn = "お"
 					en.removeHeadInputBuf()
 				}
 			}
@@ -295,17 +296,17 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 	hold := false
 	if _, ok := romaji.IsSokuon[en.inputBuf.String()]; ok {
 		if en.inputMode == inputHira {
-			kana += "っ"
+			kn += "っ"
 		} else { // inputKata
-			kana += "ッ"
+			kn += "ッ"
 		}
 		en.removeHeadInputBuf()
 		hold = true
 	} else if _, ok := romaji.IsN[en.inputBuf.String()]; ok {
 		if en.inputMode == inputHira {
-			kana += "ん"
+			kn += "ん"
 		} else { // inputKata
-			kana += "ン"
+			kn += "ン"
 		}
 		en.removeHeadInputBuf()
 		hold = true
@@ -323,7 +324,7 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 			k, ok = romaji.ToKata[lookup]
 		}
 		if ok {
-			kana += k
+			kn += k
 			en.inputBuf.Reset()
 			en.inputPrev = lookup
 		}
@@ -331,23 +332,23 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 
 	switch en.conv.mode {
 	case convNone:
-		if kana != "" {
-			en.writeString(kana)
+		if kn != "" {
+			en.writeString(kn)
 		}
 		return en.output(true)
 	case convStem:
-		if kana != "" {
-			en.conv.stem.WriteString(kana)
+		if kn != "" {
+			en.conv.stem.WriteString(kn)
 			en.conv.clearCands()
 		}
 		return en.output(true)
 	case convOkuri:
-		vowel, ok := vowelOf(kana)
+		vowel, ok := vowelOf(kn)
 		if ok {
 			en.conv.stem.WriteString(vowel)
-			en.conv.okuri.WriteString(kana)
-		} else if kana != "" {
-			en.conv.okuri.WriteString(kana)
+			en.conv.okuri.WriteString(kn)
+		} else if kn != "" {
+			en.conv.okuri.WriteString(kn)
 		} else {
 			en.conv.stem.WriteRune(r)
 		}
@@ -361,7 +362,7 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 		}
 
 		stem := en.conv.stem.String()
-		stem = romaji.KataToHira(stem)
+		stem = kana.KataToHira(stem)
 		var err error
 		en.conv.cands, err = en.dics.Lookup(stem)
 		en.conv.index = 0

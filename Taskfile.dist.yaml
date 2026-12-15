@@ -74,13 +74,11 @@ tasks:
         ../kakiko-merge
         SKK-JISYO.kakiko-handcopy
         > SKK-JISYO.kakiko-extended
-  SKK-JISYO:
+  dict:
     deps:
       - SKK-JISYO.kakiko-base
       - SKK-JISYO.kakiko-extended
   default:
-    deps:
-      - SKK-JISYO
     cmds:
       - go build ./cmd/kakiko
   clean:

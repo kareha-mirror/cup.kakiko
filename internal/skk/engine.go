@@ -10,7 +10,7 @@ import (
 	"tea.kareha.org/cup/termi/rbuf"
 
 	"tea.kareha.org/cup/kakiko/internal/fep"
-	"tea.kareha.org/cup/kakiko/internal/romaji"
+	"tea.kareha.org/cup/kakiko/internal/kana"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
@@ -219,7 +219,7 @@ func (en *Engine) flushPartial() {
 }
 
 func (en *Engine) hiraStem() string {
-	return romaji.KataToHira(en.conv.stem.String())
+	return kana.KataToHira(en.conv.stem.String())
 }
 
 func (en *Engine) flush() {

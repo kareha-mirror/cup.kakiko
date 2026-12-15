@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"tea.kareha.org/cup/kakiko/internal/romaji"
+	"tea.kareha.org/cup/kakiko/internal/kana"
 )
 
 func HasOkuri(reading string) bool {
@@ -46,7 +46,7 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 		}
 		reading := line[:space]
 		if allowKata {
-			reading = romaji.KataToHira(reading)
+			reading = kana.KataToHira(reading)
 		}
 		seq := line[space+1:]
 
