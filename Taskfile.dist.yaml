@@ -2,24 +2,36 @@ version: "3"
 env:
   CGO_ENABLED: 0
 tasks:
+  kakiko-merge:
+    cmds:
+      - go build ./cmd/kakiko-merge
   SKK-JISYO.kakiko-special:
+    deps:
+      - kakiko-merge
     dir: dict
     cmds:
-      - go run ../cmd/kakiko-merge kakiko-special/*.txt > SKK-JISYO.kakiko-special
+      - ../kakiko-merge kakiko-special/*.txt > SKK-JISYO.kakiko-special
   SKK-JISYO.joyo:
+    deps:
+      - kakiko-merge
     dir: dict
     cmds:
-      - go run ../cmd/kakiko-merge joyo/*.txt > SKK-JISYO.joyo
+      - ../kakiko-merge joyo/*.txt > SKK-JISYO.joyo
   SKK-JISYO.okuri:
+    deps:
+      - kakiko-merge
     dir: dict
     cmds:
-      - go run ../cmd/kakiko-merge okuri/*.txt > SKK-JISYO.okuri
+      - ../kakiko-merge okuri/*.txt > SKK-JISYO.okuri
   SKK-JISYO.gairai:
+    deps:
+      - kakiko-merge
     dir: dict
     cmds:
-      - go run ../cmd/kakiko-merge gairai/*.txt > SKK-JISYO.gairai
+      - ../kakiko-merge gairai/*.txt > SKK-JISYO.gairai
   SKK-JISYO.kakiko-base:
     deps:
+      - kakiko-merge
       - SKK-JISYO.kakiko-special
       - SKK-JISYO.joyo
       - SKK-JISYO.okuri
@@ -27,7 +39,7 @@ tasks:
     dir: dict
     cmds:
       - >
-        go run ../cmd/kakiko-merge
+        ../kakiko-merge
         SKK-JISYO.kakiko-special
         SKK-JISYO.joyo
         SKK-JISYO.okuri
@@ -35,12 +47,14 @@ tasks:
         SKK-JISYO.kyoikukihongoi-noun-coarse
         SKK-JISYO.kyoikukihongoi-gairai-coarse
         SKK-JISYO.yojigoi-noun-coarse
-        > SKK-JISYO.kakiko-base
+        > ../cmd/kakiko/SKK-JISYO.kakiko-base
   handcopy:
+    deps:
+      - kakiko-merge
     dir: dict/kakiko-handcopy
     cmds:
       - >
-        go run ../../cmd/kakiko-merge
+        ../../kakiko-merge
         station/config/kakiko-dict-diff.txt
         computer/config/kakiko-dict-diff.txt
         diary/config/kakiko-dict-diff.txt
@@ -52,31 +66,29 @@ tasks:
         > ../SKK-JISYO.kakiko-handcopy
   SKK-JISYO.kakiko-extended:
     deps:
+      - kakiko-merge
       - handcopy
     dir: dict
     cmds:
       - >
-        go run ../cmd/kakiko-merge
+        ../kakiko-merge
         SKK-JISYO.kakiko-handcopy
-        > SKK-JISYO.kakiko-extended
-  default:
+        > ../cmd/kakiko/SKK-JISYO.kakiko-extended
+  SKK-JISYO:
     deps:
       - SKK-JISYO.kakiko-base
       - SKK-JISYO.kakiko-extended
+  default:
+    deps:
+      - SKK-JISYO
     cmds:
-      - cp LICENSES.txt cmd/kakiko/
-      - cp dict/SKK-JISYO.kakiko-base cmd/kakiko/
-      - cp dict/SKK-JISYO.kakiko-extended cmd/kakiko/
       - go build ./cmd/kakiko
-      - go build ./cmd/kakiko-merge
   clean:
     cmds:
       - rm -f kakiko
       - rm -f kakiko.exe
       - rm -f kakiko-merge
       - rm -f kakiko-merge.exe
-      - rm -f cmd/kakiko/LICENSES.txt
-      - rm -f cmd/kakiko/SKK-JISYO.*
   test:
     cmds:
       - go test ./...
