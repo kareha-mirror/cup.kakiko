@@ -42,75 +42,85 @@ func main() {
 			continue
 		}
 		reading := cols[readingIdx]
-		cand := cols[candIdx]
+		cands := cols[candIdx]
 		kind := cols[kindIdx]
-		if reading == "" || cand == "" {
+		if reading == "" || cands == "" {
 			continue
 		}
 
-		if exclude.Match([]byte(cand)) {
+		if exclude.Match([]byte(cands)) {
 			continue
 		}
 
-		if alpha.Match([]byte(cand)) {
-			reading, cand = cand, reading
+		if alpha.Match([]byte(cands)) {
+			reading, cands = cands, reading
 		}
 
-		var results []string
-
-		// sakubun: ダ 副 動 形 感 接 連
-		switch kind {
-		case "", "ダ", "感", "接":
-			results = append(results, fmt.Sprintf("%s /%s/ ;%s", reading, cand, kind))
-		case "副", "形", "動", "連":
-			stem, okuri := kana.SplitOkuri(cand)
-			if okuri == "" {
-				results = append(results, fmt.Sprintf("%s /%s/ ;%s", reading, cand, kind))
-			} else {
-				r, _ := utf8.DecodeRuneInString(okuri)
-				consonant := kana.Consonant(r)
-				stemLen := len(reading) - len(okuri)
-				if stemLen >= 0 {
-					fixedReading := reading[:stemLen]
-					results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+string(consonant), stem, kind))
-					switch consonant {
-					case 'i':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"k", stem, kind))
-					case 'k':
-						if stem == "行" {
-							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
-						} else {
-							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
-						}
-					case 'g':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
-					case 'b':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"n", stem, kind))
-					case 'm':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"n", stem, kind))
-					case 'r':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
-					case 'w':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
-					case 'u':
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"w", stem, kind))
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"e", stem, kind))
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"o", stem, kind))
-						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
-					}
-				} else {
-					results = append(results, fmt.Sprintf("%s /%s/ ;%s (invalid stem)", reading, cand, kind))
-				}
+		candList := strings.Split(cands, "・")
+		if len(candList) > 1 {
+			_, body := kana.SplitHead(candList[len(candList)-1])
+			for i := 0; i < len(candList)-1; i++ {
+				candList[i] = candList[i] + body
 			}
-		default:
-			results = append(results, fmt.Sprintf(";%s /%s/ ;%s (unknown kind)", reading, cand, kind))
 		}
 
-		for _, result := range results {
-			_, err := writer.WriteString(result + "\n")
-			if err != nil {
-				fatal(err)
+		for _, cand := range candList {
+			var results []string
+
+			// sakubun: ダ 副 動 形 感 接 連
+			switch kind {
+			case "", "ダ", "感", "接":
+				results = append(results, fmt.Sprintf("%s /%s/ ;%s", reading, cand, kind))
+			case "副", "形", "動", "連":
+				stem, okuri := kana.SplitOkuri(cand)
+				if okuri == "" {
+					results = append(results, fmt.Sprintf("%s /%s/ ;%s", reading, cand, kind))
+				} else {
+					r, _ := utf8.DecodeRuneInString(okuri)
+					consonant := kana.Consonant(r)
+					stemLen := len(reading) - len(okuri)
+					if stemLen >= 0 {
+						fixedReading := reading[:stemLen]
+						results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+string(consonant), stem, kind))
+						switch consonant {
+						case 'i':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"k", stem, kind))
+						case 'k':
+							if stem == "行" {
+								results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
+							} else {
+								results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
+							}
+						case 'g':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
+						case 'b':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"n", stem, kind))
+						case 'm':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"n", stem, kind))
+						case 'r':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
+						case 'w':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
+						case 'u':
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"w", stem, kind))
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"i", stem, kind))
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"e", stem, kind))
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"o", stem, kind))
+							results = append(results, fmt.Sprintf("%s /%s/ ;%s", fixedReading+"t", stem, kind))
+						}
+					} else {
+						results = append(results, fmt.Sprintf("%s /%s/ ;%s (invalid stem)", reading, cand, kind))
+					}
+				}
+			default:
+				results = append(results, fmt.Sprintf(";%s /%s/ ;%s (unknown kind)", reading, cand, kind))
+			}
+
+			for _, result := range results {
+				_, err := writer.WriteString(result + "\n")
+				if err != nil {
+					fatal(err)
+				}
 			}
 		}
 	}

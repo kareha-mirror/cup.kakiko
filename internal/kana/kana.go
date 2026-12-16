@@ -207,3 +207,18 @@ func Consonant(r rune) rune {
 		return 'X'
 	}
 }
+
+func SplitHead(s string) (string, string) {
+	if s == "" {
+		return "", ""
+	}
+
+	runes := []rune(s)
+	i := 0
+	for ; i < len(runes); i++ {
+		if unicode.Is(unicode.Hiragana, runes[i]) {
+			break
+		}
+	}
+	return string(runes[:i]), string(runes[i:])
+}
