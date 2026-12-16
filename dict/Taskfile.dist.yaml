@@ -55,6 +55,8 @@ tasks:
         SKK-JISYO.gairai
         SKK-JISYO.kyoikukihongoi
         SKK-JISYO.yojigoi
+        SKK-JISYO.post-pref-coarse
+        SKK-JISYO.post-city-coarse
         > SKK-JISYO.kakiko-base
   handcopy:
     cmds:
