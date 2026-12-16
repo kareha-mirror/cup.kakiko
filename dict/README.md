@@ -17,7 +17,7 @@ CC BY 4.0ライセンス。
 年号、暦、県名、特殊な記号を含む。
 パブリックドメインまたはMITライセンス。
 県名は
-[統計でみる都道府県のすがた](https://www.stat.go.jp/data/k-sugata/pdf/all_ken2026.pdf)
+[統計でみる都道府県のすがた](https://www.stat.go.jp/data/k-sugata/)
 から抽出した。
 他は常識の範囲内。
 作業ディレクトリは [kakiko-special/](kakiko-special/) にある。
@@ -25,19 +25,19 @@ CC BY 4.0ライセンス。
 ## 公共文書に由来した辞書たち
 
 [SKK-JISYO.joyo](SKK-JISYO.joyo) :
-[常用漢字表](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/pdf/joyokanjihyo_20101130.pdf)
+[常用漢字表](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/kanji/)
 から起こしたSKK辞書。
 パブリックドメインまたはMITライセンス。
 作業ディレクトリは [joyo/](joyo/) にある。
 
 [SKK-JISYO.okuri](SKK-JISYO.okuri) :
-[送り仮名の付け方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/pdf/94380801_02.pdf)
+[送り仮名の付け方](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/okurikana/index.html)
 から起こしたSKK辞書。
 パブリックドメインまたはMITライセンス。
 作業ディレクトリは [okuri/](okuri/) にある。
 
 [SKK-JISYO.gairai](SKK-JISYO.gairai) :
-[外来語の表記](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/gairai/pdf/94380801_03.pdf)
+[外来語の表記](https://www.bunka.go.jp/kokugo_nihongo/sisaku/joho/joho/kijun/naikaku/gairai/index.html)
 から起こしたSKK辞書。
 パブリックドメインまたはMITライセンス。
 作業ディレクトリは [gairai/](gairai/) にある。
