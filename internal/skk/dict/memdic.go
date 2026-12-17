@@ -3,6 +3,7 @@ package dict
 import (
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"strings"
@@ -237,4 +238,8 @@ func (d *MemDic) Sync() error {
 	d.loaded = false
 	d.removed = map[string]bool{}
 	return nil
+}
+
+func (d *MemDic) SaveSorted(w io.Writer) error {
+	return save(w, d.table, true)
 }

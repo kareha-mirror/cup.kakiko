@@ -13,7 +13,7 @@ tasks:
       - rm -f kakiko
       - rm -f kakiko.exe
       - task --dir dict clean
-      - task --dir play clean
+      - task --dir lab clean
   test:
     cmds:
       - go test ./...

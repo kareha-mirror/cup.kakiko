@@ -38,7 +38,10 @@ func main() {
 		for reading, cands := range m {
 			candList, err := dict.ParseSeq(cands)
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "[warn]%v\n", err)
+				fmt.Fprintf(
+					os.Stderr, "[warn]%v: reading=%s, cands=%s\n",
+					err, reading, cands,
+				)
 			}
 			c := reading[len(reading)-1]
 			if c >= 'a' && c <= 'z' {

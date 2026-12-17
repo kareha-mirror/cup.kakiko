@@ -20,6 +20,9 @@ tasks:
   kanj:
     cmds:
       - go build ./cmd/kanj
+  subt-dict:
+    cmds:
+      - go build ./cmd/subt-dict
   tools:
     deps:
       - merge-dict
@@ -28,6 +31,7 @@ tasks:
       - yoji
       - sakub
       - kanj
+      - subt-dict
   SKK-JISYO.kakiko-special:
     cmds:
       - go run ./cmd/merge-dict kakiko-special/*.txt > SKK-JISYO.kakiko-special
@@ -88,6 +92,18 @@ tasks:
     cmds:
       - rm -f merge-dict
       - rm -f merge-dict.exe
+      - rm -f kkg
+      - rm -f kkg.exe
+      - rm -f stat-dict
+      - rm -f stat-dict.exe
+      - rm -f yoji
+      - rm -f yoji.exe
+      - rm -f sakub
+      - rm -f sakub.exe
+      - rm -f kanj
+      - rm -f kanj.exe
+      - rm -f subt-dict
+      - rm -f subt-dict.exe
   test:
     cmds:
       - go test ./...
