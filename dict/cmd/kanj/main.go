@@ -29,8 +29,11 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-
-	alpha, err := regexp.Compile("[a-zA-Z]+")
+	reject, err := regexp.Compile("Ｓ")
+	if err != nil {
+		fatal(err)
+	}
+	remove, err := regexp.Compile("（.*）")
 	if err != nil {
 		fatal(err)
 	}
@@ -43,16 +46,20 @@ func main() {
 		}
 		reading := kana.KataToHira(cols[readingIdx])
 		reading = string(head.ReplaceAll([]byte(reading), []byte{}))
+		if reject.Match([]byte(reading)) {
+			continue
+		}
+		reading = string(remove.ReplaceAll([]byte(reading), []byte{}))
 		cand := cols[candIdx]
+		if reject.Match([]byte(cand)) {
+			continue
+		}
+		cand = string(remove.ReplaceAll([]byte(cand), []byte{}))
 		if reading == "" || cand == "" {
 			continue
 		}
 		if cand == reading {
 			continue
-		}
-
-		if alpha.Match([]byte(cand)) {
-			reading, cand = cand, reading
 		}
 
 		var results []string
@@ -66,35 +73,80 @@ func main() {
 			stemLen := len(reading) - len(okuri)
 			if stemLen >= 0 {
 				fixedReading := reading[:stemLen]
-				results = append(results, fmt.Sprintf("%s /%s/", fixedReading+string(consonant), stem))
+				results = append(
+					results,
+					fmt.Sprintf("%s /%s/", fixedReading+string(consonant), stem),
+				)
 				switch consonant {
 				case 'i':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"k", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"k", stem),
+					)
 				case 'k':
 					if stem == "行" {
-						results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"t", stem))
+						results = append(
+							results,
+							fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
+						)
 					} else {
-						results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"i", stem))
+						results = append(
+							results,
+							fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
+						)
 					}
 				case 'g':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"i", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
+					)
 				case 'b':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"n", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"n", stem),
+					)
 				case 'm':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"n", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"n", stem),
+					)
 				case 'r':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"t", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
+					)
 				case 'w':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"t", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
+					)
 				case 'u':
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"w", stem))
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"i", stem))
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"e", stem))
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"o", stem))
-					results = append(results, fmt.Sprintf("%s /%s/", fixedReading+"t", stem))
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"w", stem),
+					)
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
+					)
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"e", stem),
+					)
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"o", stem),
+					)
+					results = append(
+						results,
+						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
+					)
 				}
 			} else {
-				results = append(results, fmt.Sprintf("%s /%s/ ;(invalid stem)", reading, cand))
+				results = append(
+					results,
+					fmt.Sprintf("%s /%s/ ;(invalid stem)", reading, cand),
+				)
 			}
 		}
 
