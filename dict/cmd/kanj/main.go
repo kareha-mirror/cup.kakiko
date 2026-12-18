@@ -41,20 +41,20 @@ func main() {
 	for scanner.Scan() {
 		line := scanner.Text()
 		cols := strings.Split(line, ",")
-		if len(cols) < 5 {
+		if len(cols) <= candIdx {
 			continue
 		}
 		reading := kana.KataToHira(cols[readingIdx])
-		reading = string(head.ReplaceAll([]byte(reading), []byte{}))
+		reading = head.ReplaceAllString(reading, "")
 		if reject.Match([]byte(reading)) {
 			continue
 		}
-		reading = string(remove.ReplaceAll([]byte(reading), []byte{}))
+		reading = remove.ReplaceAllString(reading, "")
 		cand := cols[candIdx]
-		if reject.Match([]byte(cand)) {
+		if reject.MatchString(cand) {
 			continue
 		}
-		cand = string(remove.ReplaceAll([]byte(cand), []byte{}))
+		cand = remove.ReplaceAllString(cand, "")
 		if reading == "" || cand == "" {
 			continue
 		}
@@ -141,6 +141,13 @@ func main() {
 						results,
 						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
 					)
+				case 'z':
+					if r == 'じ' {
+						results = append(
+							results,
+							fmt.Sprintf("%s /%s/", fixedReading+"j", stem),
+						)
+					}
 				}
 			} else {
 				results = append(

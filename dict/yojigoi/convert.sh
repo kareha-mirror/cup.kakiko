@@ -1,8 +1,18 @@
 #!/bin/sh
-../yoji yojigoi/yojigoi.txt > yojigoi.temp
-cat yojigoi.temp | sed 's/ ;.*//' > yojigoi.txt
-../yoji ehongoi/ehongoi.txt > ehongoi.temp
-cat ehongoi.temp | sed 's/ ;.*//' > ehongoi.txt
+
+../yoji yojigoi/yojigoi.txt > yojigoi-annot.temp
+cat yojigoi-annot.temp | sed 's/ ;.*//' > yojigoi.temp
+cat yojigoi.temp | grep '[a-z]' | sort | uniq | sed 's/^/;/' > yojigoi-invalid.temp
+../merge-dict yojigoi.temp > yojigoi-dict.temp
+../merge-dict yojigoi-invalid.txt > yojigoi-invalid-dict.temp
+../subt-dict yojigoi-dict.temp yojigoi-invalid-dict.temp > yojigoi.txt
+
+../yoji ehongoi/ehongoi.txt > ehongoi-annot.temp
+cat ehongoi-annot.temp | sed 's/ ;.*//' > ehongoi.temp
+cat ehongoi.temp | grep '[a-z]' | sort | uniq | sed 's/^/;/' > ehongoi-invalid.temp
+../merge-dict ehongoi.temp > ehongoi-dict.temp
+../merge-dict ehongoi-invalid.txt > ehongoi-invalid-dict.temp
+../subt-dict ehongoi-dict.temp ehongoi-invalid-dict.temp > ehongoi.txt
 
 ../sakub sakubungoi/sakubungoi.txt > sakubungoi.temp
 cat sakubungoi.temp | sed 's/ ;.*//' | grep -v '戸柵\|藤柵\|本柵' > sakubungoi.txt
