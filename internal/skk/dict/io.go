@@ -48,6 +48,9 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 		if allowKata {
 			reading = kana.KataToHira(reading)
 		}
+		if !IsValidReading(reading) {
+			continue
+		}
 		seq := line[space+1:]
 
 		if seq == "/"+reading+"/" {

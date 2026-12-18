@@ -3,6 +3,7 @@ package dict
 import (
 	"fmt"
 	"strings"
+	"unicode"
 )
 
 func ParseSeq(seq string) ([]string, error) {
@@ -49,4 +50,20 @@ func escape(s string) string {
 		buf = append(buf, r)
 	}
 	return string(buf)
+}
+
+func IsValidReading(s string) bool {
+	for _, r := range s {
+		if unicode.Is(unicode.Hiragana, r) {
+			continue
+		}
+		if r == 'ー' {
+			continue
+		}
+		if r >= 0x21 && r <= 0x7e {
+			continue
+		}
+		return false
+	}
+	return true
 }

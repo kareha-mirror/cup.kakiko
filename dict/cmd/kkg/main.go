@@ -79,12 +79,8 @@ func main() {
 
 			for _, kind := range kindList {
 				switch kind {
-				case "名", "代", "接", "感", "接頭", "接尾", "造":
+				case "名", "代", "ス自", "ス自他", "ス他", "接", "感", "接頭", "接尾", "造":
 					results = append(results, fmt.Sprintf("%s /%s/ ;%s", reading, cand, kind))
-				case "ス自", "ス自他", "ス他":
-					if !alpha.Match([]byte(reading)) {
-						results = append(results, fmt.Sprintf("%ss /%s/ ;%s", reading, cand, kind))
-					}
 				case "五自", "五自他", "五他", "四自", "四自他", "四他", "カ変自", "カ変自他", "カ変他", "サ変自", "サ変自他", "サ変他", "上一自", "上一自他", "上一他", "下一自", "下一自他", "下一他", "上二自", "上二自他", "上二他", "下二自", "下二自他", "下二他", "形", "形ク", "形動", "副", "連体", "格助", "間助", "係助", "終助", "副助", "接助", "助動", "連語":
 					stem, okuri := kana.SplitOkuri(cand)
 					if okuri == "" {
