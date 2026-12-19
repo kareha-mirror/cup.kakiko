@@ -15,7 +15,11 @@ cat ehongoi.temp | grep '[a-z]' | sort | uniq | sed 's/^/;/' > ehongoi-invalid.t
 ../subt-dict ehongoi-dict.temp ehongoi-invalid-dict.temp > ehongoi.txt
 
 ../sakub sakubungoi/sakubungoi.txt > sakubungoi.temp
-cat sakubungoi.temp | sed 's/ ;.*//' | grep -v '戸柵\|藤柵\|本柵' > sakubungoi.txt
+cat sakubungoi.temp | sed 's/ ;.*//' | grep -v '戸柵\|藤柵\|本柵' > sakubungoi-refine.temp
+cat sakubungoi-refine.temp | grep '[a-z]' | sort | uniq | sed 's/^/;/' > sakubungoi-invalid.temp
+../merge-dict sakubungoi-refine.temp > sakubungoi-dict.temp
+../merge-dict sakubungoi-invalid.txt > sakubungoi-invalid-dict.temp
+../subt-dict sakubungoi-dict.temp sakubungoi-invalid-dict.temp > sakubungoi.txt
 
 # no kanji on kyokashogoi
 

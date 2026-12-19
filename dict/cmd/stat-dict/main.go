@@ -43,8 +43,9 @@ func main() {
 					err, reading, cands,
 				)
 			}
+			h := reading[0]
 			c := reading[len(reading)-1]
-			if c >= 'a' && c <= 'z' {
+			if (h < 'a' || h > 'z') && (c >= 'a' && c <= 'z') {
 				ariReadings++
 				ariCands += len(candList)
 			} else {
