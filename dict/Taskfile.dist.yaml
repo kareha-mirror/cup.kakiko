@@ -75,6 +75,7 @@ tasks:
         kakiko-handcopy/philosophy/config/kakiko-dict-diff.txt
         kakiko-handcopy/random/config/kakiko-dict-diff.txt
         kakiko-handcopy/random2/config/kakiko-dict-diff.txt
+        kakiko-handcopy/random3/config/kakiko-dict-diff.txt
         > SKK-JISYO.kakiko-handcopy
   SKK-JISYO.kakiko-extended:
     deps:
