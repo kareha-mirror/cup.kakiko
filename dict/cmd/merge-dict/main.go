@@ -1,32 +1,43 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
-func fatal(a ...any) {
-	fmt.Fprintln(os.Stderr, a...)
-	os.Exit(1)
-}
+const failure = 1
 
-func main() {
-	m := map[string]string{}
+func realMain() (totalErr error) {
+	table := map[string]string{}
 
 	for _, path := range os.Args[1:] {
-		r, err := os.Open(path)
+		in, err := os.Open(path)
 		if err != nil {
-			fatal(err)
+			return err
 		}
-		defer r.Close()
+		defer func() {
+			if err := in.Close(); err != nil {
+				totalErr = errors.Join(totalErr, err)
+			}
+		}()
 
-		err = dict.LoadAllowKata(r, m)
+		err = dict.LoadAllowKata(in, table)
 		if err != nil {
-			fatal(err)
+			return err
 		}
 	}
 
-	dict.SaveSorted(os.Stdout, m)
+	dict.SaveSorted(os.Stdout, table)
+
+	return totalErr
+}
+
+func main() {
+	if err := realMain(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(failure)
+	}
 }

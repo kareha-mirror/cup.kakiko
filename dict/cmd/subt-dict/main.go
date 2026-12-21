@@ -8,7 +8,7 @@ import (
 )
 
 func main() {
-	d := dict.NewMemDic(os.Args[1])
+	d := dict.NewMemDict(os.Args[1])
 
 	m := map[string]string{}
 

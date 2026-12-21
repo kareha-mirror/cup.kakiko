@@ -85,6 +85,7 @@ func Load(r io.Reader, table map[string]string) error {
 	return LoadStr(string(data), table)
 }
 
+// used by external tools
 func LoadAllowKata(r io.Reader, table map[string]string) error {
 	data, err := io.ReadAll(r)
 	if err != nil {
@@ -204,6 +205,7 @@ func Save(w io.Writer, table map[string]string) error {
 	return save(w, table, false)
 }
 
+// used by external tools
 func SaveSorted(w io.Writer, table map[string]string) error {
 	return save(w, table, true)
 }
