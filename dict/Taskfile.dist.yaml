@@ -79,13 +79,12 @@ tasks:
         kakiko-handcopy/random3/config/kakiko-dict-diff.txt
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-handcopy
-  SKK-JISYO.kakiko-base:
+  SKK-JISYO.kakiko-base-pure:
     deps:
       - SKK-JISYO.kakiko-special
       - SKK-JISYO.joyo
       - SKK-JISYO.okuri
       - SKK-JISYO.gairai
-      - handcopy
     cmds:
       - >
         go run ./cmd/merge-dict
@@ -98,9 +97,25 @@ tasks:
         SKK-JISYO.post-pref-coarse
         SKK-JISYO.post-city-coarse
         SKK-JISYO.nihongokyoiku-coarse
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.kakiko-base-pure
+  SKK-JISYO.kakiko-base:
+    deps:
+      - SKK-JISYO.kakiko-base-pure
+      - handcopy
+    cmds:
+      - >
+        go run ./cmd/merge-dict
+        SKK-JISYO.kakiko-base-pure
         SKK-JISYO.kakiko-handcopy
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-base
+      - >
+        go run ./cmd/subt-dict
+        SKK-JISYO.kakiko-handcopy
+        SKK-JISYO.kakiko-base-pure
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.kakiko-handcopy-pure
   SKK-JISYO.kakiko-extended:
     cmds:
       - >

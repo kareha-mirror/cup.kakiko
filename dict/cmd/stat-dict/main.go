@@ -86,12 +86,12 @@ func realMain() (totalErr error) {
 		first = false
 
 		fmt.Printf("%s\n", path)
-		fmt.Printf("  okuri       ari      nasi       kei\n")
+		fmt.Printf("   okuri      ari      nasi       kei\n")
 		fmt.Printf(
 			"  midasi  %7d + %7d = %7d\n",
 			ariReadings, nasiReadings, sumReadings,
 		)
-		fmt.Printf("  kouho   %7d + %7d = %7d\n", ariCands, nasiCands, sumCands)
+		fmt.Printf("   kouho  %7d + %7d = %7d\n", ariCands, nasiCands, sumCands)
 	}
 
 	if len(os.Args) > 2 {
@@ -104,13 +104,13 @@ func realMain() (totalErr error) {
 		totalSumCands := totalAriCands + totalNasiCands
 
 		fmt.Printf("%s\n", "(total)")
-		fmt.Printf("  okuri       ari      nasi       kei\n")
+		fmt.Printf("   okuri      ari      nasi       kei\n")
 		fmt.Printf(
 			"  midasi  %7d + %7d = %7d\n",
 			totalAriReadings, totalNasiReadings, totalSumReadings,
 		)
 		fmt.Printf(
-			"  kouho   %7d + %7d = %7d\n",
+			"   kouho  %7d + %7d = %7d\n",
 			totalAriCands, totalNasiCands, totalSumCands,
 		)
 	}
