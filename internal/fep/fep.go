@@ -271,19 +271,22 @@ func (fep *FEP) draw() {
 	}
 }
 
-func (fep *FEP) Main() {
+func (fep *FEP) Main() error {
 	buf := make([]byte, bufferSize)
 	for {
 		n, err := fep.p.Read(buf)
 		if err != nil {
-			return
+			if n == 0 {
+				return nil
+			}
+			return err
 		}
 
 		data := append([]byte(nil), buf[:n]...)
 		select {
 		case fep.outCh <- data:
 		case <-fep.done:
-			return
+			return nil
 		}
 	}
 }

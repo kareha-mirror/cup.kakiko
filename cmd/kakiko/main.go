@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -15,73 +16,84 @@ import (
 	"tea.kareha.org/cup/kakiko/internal/skk"
 )
 
-const appName = "kakiko"
+const (
+	appName = "kakiko"
+	failure = 1
+)
 
-func fatal(a ...any) {
-	fmt.Fprintln(os.Stderr, a...)
-	os.Exit(1)
-}
+func realMain() (totalErr error) {
+	var cfgDir string
+	var version bool
+	var license bool
+	var extended bool
+	var unlock bool
+	var download bool
+	var noDict bool
 
-func getConfigDir() string {
-	dir, err := os.UserConfigDir()
-	if err != nil {
-		fatal(err)
-	}
-	return filepath.Join(dir, appName)
-}
-
-func main() {
-	configDir := flag.String("d", "", "config directory")
-	version := flag.Bool("version", false, "show version info")
-	license := flag.Bool("license", false, "show license info")
-	extended := flag.Bool("extended", false, "use extended dictionary")
-	unlock := flag.Bool("unlock", false, "unlock")
-	download := flag.Bool("download", false, "download dictionary")
-	noDict := flag.Bool("no-dict", false, "load none of built-in dictionaries")
+	// parse options
+	flag.StringVar(&cfgDir, "d", "", "config directory")
+	flag.BoolVar(&version, "version", false, "show version info")
+	flag.BoolVar(&license, "license", false, "show license info")
+	flag.BoolVar(&extended, "extended", false, "use extended dictionary")
+	flag.BoolVar(&unlock, "unlock", false, "unlock")
+	flag.BoolVar(&download, "download", false, "download dictionary")
+	flag.BoolVar(&noDict, "no-dict", false, "load none of built-in dictionaries")
 	flag.Parse()
 
-	if *configDir == "" {
-		*configDir = getConfigDir()
+	if cfgDir == "" {
+		dir, err := os.UserConfigDir()
+		if err != nil {
+			return err
+		}
+		// default config directory
+		cfgDir = filepath.Join(dir, appName)
 	}
 
-	if *version {
+	quickExit := false
+
+	if version {
 		fmt.Print(`
 kakiko 0.0.0 (development version)
 Licensed under the MIT License.
 Contains third-party dictionary data.
 See kakiko -license for details.
 `)
-		return
+		quickExit = true
 	}
 
-	if *license {
+	if license {
 		fmt.Print("kakiko\n\n")
 		fmt.Print(kakiko.License)
 		fmt.Print("\nEmbedded dictionary data\n\n")
 		fmt.Print(dict.License)
-		return
+		quickExit = true
 	}
 
-	if *unlock {
-		err := lock.ForceUnlock(*configDir)
+	if unlock {
+		err := lock.ForceUnlock(cfgDir)
 		if err != nil {
-			fatal(err)
+			return err
 		}
 		fmt.Println("Lock has been removed.")
-		return
+		quickExit = true
 	}
 
-	if *download {
-		err := downloadDictionary(*configDir)
+	if download {
+		err := downloadDictionary(cfgDir)
 		if err != nil {
-			fatal(err)
+			return err
 		}
-		return
+		quickExit = true
+	}
+
+	if quickExit {
+		// quick exit when unlock or download is issued
+		return nil
 	}
 
 	// duplication guard
 	if os.Getenv("KAKIKO_RUNNING") != "" {
-		fatal("already running")
+		return fmt.Errorf("already running")
 	}
 	os.Setenv("KAKIKO_RUNNING", "1")
 
@@ -99,24 +111,35 @@ See kakiko -license for details.
 	}
 
 	dicts := []string{}
-	if !*noDict {
+	if !noDict {
 		dicts = append(dicts, dict.Base)
-		if *extended {
+		if extended {
 			dicts = append(dicts, dict.Extended)
 		}
 	}
 	en := skk.NewEngine(dicts)
 
-	f, err := fep.Init(*configDir, en, command, arguments...)
+	f, err := fep.Init(cfgDir, en, command, arguments...)
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	defer func() {
-		err := f.Finish()
-		if err != nil {
-			fatal(err)
+		if err := f.Finish(); err != nil {
+			totalErr = errors.Join(totalErr, err)
 		}
 	}()
 
-	f.Main()
+	// enter main loop of FEP
+	if err := f.Main(); err != nil {
+		return err
+	}
+
+	return totalErr
+}
+
+func main() {
+	if err := realMain(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(failure)
+	}
 }
