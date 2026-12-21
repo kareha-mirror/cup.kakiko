@@ -23,6 +23,12 @@ tasks:
   subt-dict:
     cmds:
       - go build ./cmd/subt-dict
+  stat-rune:
+    cmds:
+      - go build ./cmd/stat-rune
+  sort-dict:
+    cmds:
+      - go build ./cmd/sort-dict
   tools:
     deps:
       - merge-dict
@@ -32,18 +38,32 @@ tasks:
       - sakub
       - kanj
       - subt-dict
+      - stat-rune
+      - sort-dict
   SKK-JISYO.kakiko-special:
     cmds:
-      - go run ./cmd/merge-dict kakiko-special/*.txt > SKK-JISYO.kakiko-special
+      - >
+        go run ./cmd/merge-dict kakiko-special/*.txt
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.kakiko-special
   SKK-JISYO.joyo:
     cmds:
-      - go run ./cmd/merge-dict joyo/*.txt > SKK-JISYO.joyo
+      - >
+        go run ./cmd/merge-dict joyo/*.txt
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.joyo
   SKK-JISYO.okuri:
     cmds:
-      - go run ./cmd/merge-dict okuri/*.txt > SKK-JISYO.okuri
+      - >
+        go run ./cmd/merge-dict okuri/*.txt
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.okuri
   SKK-JISYO.gairai:
     cmds:
-      - go run ./cmd/merge-dict gairai/*.txt > SKK-JISYO.gairai
+      - >
+        go run ./cmd/merge-dict gairai/*.txt
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.gairai
   SKK-JISYO.kakiko-base:
     deps:
       - SKK-JISYO.kakiko-special
@@ -62,6 +82,7 @@ tasks:
         SKK-JISYO.post-pref-coarse
         SKK-JISYO.post-city-coarse
         SKK-JISYO.nihongokyoiku-coarse
+        | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-base
   handcopy:
     cmds:
@@ -76,6 +97,7 @@ tasks:
         kakiko-handcopy/random/config/kakiko-dict-diff.txt
         kakiko-handcopy/random2/config/kakiko-dict-diff.txt
         kakiko-handcopy/random3/config/kakiko-dict-diff.txt
+        | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-handcopy
   SKK-JISYO.kakiko-extended:
     deps:
@@ -84,6 +106,7 @@ tasks:
       - >
         go run ./cmd/merge-dict
         SKK-JISYO.kakiko-handcopy
+        | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-extended
   default:
     deps:

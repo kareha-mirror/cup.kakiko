@@ -41,7 +41,7 @@ func ParseSeq(seq string) ([]string, error) {
 	return cands, nil
 }
 
-func escape(s string) string {
+func Escape(s string) string {
 	buf := []rune{}
 	for _, r := range s {
 		if r == '\\' || r == '/' {

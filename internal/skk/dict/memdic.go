@@ -180,10 +180,10 @@ func (d *MemDic) Add(reading, word string) error {
 
 	buf := strings.Builder{}
 	buf.WriteRune('/')
-	buf.WriteString(escape(word))
+	buf.WriteString(Escape(word))
 	for _, cand := range cands {
 		buf.WriteRune('/')
-		buf.WriteString(escape(cand))
+		buf.WriteString(Escape(cand))
 	}
 	buf.WriteRune('/')
 
@@ -220,7 +220,7 @@ func (d *MemDic) Remove(reading, word string) error {
 	buf := strings.Builder{}
 	for _, cand := range cands {
 		buf.WriteRune('/')
-		buf.WriteString(escape(cand))
+		buf.WriteString(Escape(cand))
 	}
 	buf.WriteRune('/')
 

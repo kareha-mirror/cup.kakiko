@@ -222,3 +222,13 @@ func SplitHead(s string) (string, string) {
 	}
 	return string(runes[:i]), string(runes[i:])
 }
+
+func IsKana(r rune) bool {
+	if unicode.Is(unicode.Hiragana, r) {
+		return true
+	}
+	if unicode.Is(unicode.Katakana, r) {
+		return true
+	}
+	return r == 'ー'
+}

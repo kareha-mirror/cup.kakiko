@@ -131,7 +131,7 @@ func sortSeq(seq string) (string, error) {
 	if len(list) > 0 {
 		for _, word := range list {
 			buf.WriteRune('/')
-			buf.WriteString(escape(word))
+			buf.WriteString(Escape(word))
 		}
 		buf.WriteRune('/')
 	}
