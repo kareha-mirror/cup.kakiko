@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	alt = false
+	alt     = false
 	failure = 1
 )
 

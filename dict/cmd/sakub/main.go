@@ -30,6 +30,14 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
+	remove, err := regexp.Compile("[（）]")
+	if err != nil {
+		fatal(err)
+	}
+	comma, err := regexp.Compile("，")
+	if err != nil {
+		fatal(err)
+	}
 	alpha, err := regexp.Compile("[a-zA-Z]+")
 	if err != nil {
 		fatal(err)
@@ -51,6 +59,9 @@ func main() {
 		if exclude.Match([]byte(cands)) {
 			continue
 		}
+
+		cands = remove.ReplaceAllString(cands, "")
+		cands = comma.ReplaceAllString(cands, "、")
 
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading

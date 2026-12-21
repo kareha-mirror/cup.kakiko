@@ -29,7 +29,7 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	exclude, err := regexp.Compile("（.*名）")
+	exclude, err := regexp.Compile("（.*名）|，")
 	if err != nil {
 		fatal(err)
 	}

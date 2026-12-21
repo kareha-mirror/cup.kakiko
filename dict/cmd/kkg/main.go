@@ -49,6 +49,10 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
+	remove2, err := regexp.Compile("（.*?）")
+	if err != nil {
+		fatal(err)
+	}
 	alpha, err := regexp.Compile("[a-zA-Z]+")
 	if err != nil {
 		fatal(err)
@@ -69,6 +73,7 @@ func main() {
 
 		cands = string(lang.ReplaceAll([]byte(cands), []byte{}))
 		cands = string(remove.ReplaceAll([]byte(cands), []byte{}))
+		cands = string(remove2.ReplaceAll([]byte(cands), []byte{}))
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading
 		}
