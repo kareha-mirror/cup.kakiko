@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-type MemDic struct {
+type MemDict struct {
 	path    string
 	date    time.Time
 	table   map[string]string
@@ -18,8 +18,8 @@ type MemDic struct {
 	removed map[string]bool
 }
 
-func NewMemDic(path string) *MemDic {
-	return &MemDic{
+func NewMemDict(path string) *MemDict {
+	return &MemDict{
 		path:    path,
 		table:   map[string]string{},
 		loaded:  false,
@@ -27,7 +27,7 @@ func NewMemDic(path string) *MemDic {
 	}
 }
 
-func (d *MemDic) ensureLoaded() error {
+func (d *MemDict) ensureLoaded() error {
 	if d.loaded {
 		return nil
 	}
@@ -52,7 +52,7 @@ func (d *MemDic) ensureLoaded() error {
 	return nil
 }
 
-func (d *MemDic) loadOld() (map[string]string, error) {
+func (d *MemDict) loadOld() (map[string]string, error) {
 	info, err := os.Stat(d.path)
 	if errors.Is(err, fs.ErrNotExist) {
 		// does not exist
@@ -81,7 +81,7 @@ func (d *MemDic) loadOld() (map[string]string, error) {
 	return table, nil
 }
 
-func (d *MemDic) Finish(save bool) error {
+func (d *MemDict) Finish(save bool) error {
 	if !d.loaded {
 		return nil
 	}
@@ -135,7 +135,7 @@ func (d *MemDic) Finish(save bool) error {
 	return os.Rename(temp, d.path)
 }
 
-func (d *MemDic) Lookup(reading string) ([]string, error) {
+func (d *MemDict) Lookup(reading string) ([]string, error) {
 	err := d.ensureLoaded()
 	if err != nil {
 		return []string{}, err
@@ -162,7 +162,7 @@ func removeElem(list []string, elem string) []string {
 	return list
 }
 
-func (d *MemDic) Add(reading, word string) error {
+func (d *MemDict) Add(reading, word string) error {
 	if reading == "" || word == "" {
 		return fmt.Errorf("reading or word is null string")
 	}
@@ -194,7 +194,7 @@ func (d *MemDic) Add(reading, word string) error {
 	return nil
 }
 
-func (d *MemDic) Remove(reading, word string) error {
+func (d *MemDict) Remove(reading, word string) error {
 	err := d.ensureLoaded()
 	if err != nil {
 		return err
@@ -228,7 +228,7 @@ func (d *MemDic) Remove(reading, word string) error {
 	return nil
 }
 
-func (d *MemDic) Sync() error {
+func (d *MemDict) Sync() error {
 	err := d.Finish(true)
 	if err != nil {
 		return err
@@ -240,6 +240,6 @@ func (d *MemDic) Sync() error {
 	return nil
 }
 
-func (d *MemDic) SaveSorted(w io.Writer) error {
+func (d *MemDict) SaveSorted(w io.Writer) error {
 	return save(w, d.table, true)
 }

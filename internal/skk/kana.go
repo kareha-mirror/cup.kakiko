@@ -49,8 +49,8 @@ func (en *Engine) handleConvEnter() (string, fep.Cmd) {
 
 		en.conv.out.WriteString(word)
 		if word != "" {
-			en.dics.Add(en.hiraStem(), word)
-			en.dics.AddDiff(en.hiraStem(), word)
+			en.dicts.Add(en.hiraStem(), word)
+			en.dicts.AddDiff(en.hiraStem(), word)
 		}
 
 		en.conv.out.WriteString(en.conv.okuri.String())
@@ -141,7 +141,7 @@ func (en *Engine) handleConv() (string, fep.Cmd) {
 
 		var err error
 		stem := kana.KataToHira(en.conv.stem.String())
-		en.conv.cands, err = en.dics.Lookup(stem)
+		en.conv.cands, err = en.dicts.Lookup(stem)
 		en.conv.index = 0
 		if err != nil {
 			en.message = fmt.Sprintf("%v", err)
@@ -364,7 +364,7 @@ func (en *Engine) handleAlphabet(r rune, update bool) (string, fep.Cmd) {
 		stem := en.conv.stem.String()
 		stem = kana.KataToHira(stem)
 		var err error
-		en.conv.cands, err = en.dics.Lookup(stem)
+		en.conv.cands, err = en.dicts.Lookup(stem)
 		en.conv.index = 0
 		if err != nil {
 			en.message = fmt.Sprintf("%v", err)

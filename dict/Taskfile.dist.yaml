@@ -64,26 +64,6 @@ tasks:
         go run ./cmd/merge-dict gairai/*.txt
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.gairai
-  SKK-JISYO.kakiko-base:
-    deps:
-      - SKK-JISYO.kakiko-special
-      - SKK-JISYO.joyo
-      - SKK-JISYO.okuri
-      - SKK-JISYO.gairai
-    cmds:
-      - >
-        go run ./cmd/merge-dict
-        SKK-JISYO.kakiko-special
-        SKK-JISYO.joyo
-        SKK-JISYO.okuri
-        SKK-JISYO.gairai
-        SKK-JISYO.kyoikukihongoi
-        SKK-JISYO.yojigoi
-        SKK-JISYO.post-pref-coarse
-        SKK-JISYO.post-city-coarse
-        SKK-JISYO.nihongokyoiku-coarse
-        | go run ./cmd/sort-dict rune-stat.txt
-        > SKK-JISYO.kakiko-base
   handcopy:
     cmds:
       - >
@@ -99,13 +79,33 @@ tasks:
         kakiko-handcopy/random3/config/kakiko-dict-diff.txt
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-handcopy
-  SKK-JISYO.kakiko-extended:
+  SKK-JISYO.kakiko-base:
     deps:
+      - SKK-JISYO.kakiko-special
+      - SKK-JISYO.joyo
+      - SKK-JISYO.okuri
+      - SKK-JISYO.gairai
       - handcopy
     cmds:
       - >
         go run ./cmd/merge-dict
+        SKK-JISYO.kakiko-special
+        SKK-JISYO.joyo
+        SKK-JISYO.okuri
+        SKK-JISYO.gairai
+        SKK-JISYO.kyoikukihongoi
+        SKK-JISYO.yojigoi
+        SKK-JISYO.post-pref-coarse
+        SKK-JISYO.post-city-coarse
+        SKK-JISYO.nihongokyoiku-coarse
         SKK-JISYO.kakiko-handcopy
+        | go run ./cmd/sort-dict rune-stat.txt
+        > SKK-JISYO.kakiko-base
+  SKK-JISYO.kakiko-extended:
+    cmds:
+      - >
+        go run ./cmd/merge-dict
+        SKK-JISYO.post-town-coarse
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-extended
   default:

@@ -1,2 +1,2 @@
 #!/bin/sh
-kakiko -base -d config
+kakiko -d config

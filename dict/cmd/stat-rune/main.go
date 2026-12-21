@@ -14,7 +14,7 @@ func fatal(err error) {
 }
 
 type Count struct {
-	Rune rune
+	Rune  rune
 	Count uint64
 }
 
@@ -24,7 +24,7 @@ func (c Count) String() string {
 
 type Stat []Count
 
-func (a Stat) Len() int { return len(a) }
+func (a Stat) Len() int      { return len(a) }
 func (a Stat) Swap(i, j int) { a[i], a[j] = a[j], a[i] }
 func (a Stat) Less(i, j int) bool {
 	if a[i].Count == a[j].Count {
@@ -96,12 +96,12 @@ func main() {
 				m[r]++
 			}
 
-/*
-			_, err = writer.WriteString(line + "\n")
-			if err != nil {
-				fatal(err)
-			}
-*/
+			/*
+				_, err = writer.WriteString(line + "\n")
+				if err != nil {
+					fatal(err)
+				}
+			*/
 		}
 	}
 

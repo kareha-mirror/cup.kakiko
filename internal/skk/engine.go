@@ -24,8 +24,8 @@ const (
 )
 
 type Engine struct {
-	dics dict.Dics
-	save bool
+	dicts dict.Dicts
+	save  bool
 
 	inputMode inputMode
 	inputBuf  rbuf.RuneBuf
@@ -49,18 +49,18 @@ type Engine struct {
 	out strings.Builder
 }
 
-func NewEngine(dics []string) *Engine {
-	d := dict.Dics{}
-	for _, dic := range dics {
-		if dic == "" {
+func NewEngine(dicts []string) *Engine {
+	d := dict.Dicts{}
+	for _, di := range dicts {
+		if di == "" {
 			continue
 		}
-		d.AddDic(dict.NewStrDic(dic))
+		d.AddDict(dict.NewStrDict(di))
 	}
 
 	return &Engine{
-		dics: d,
-		save: true,
+		dicts: d,
+		save:  true,
 
 		inputMode: inputASCII,
 		inputBuf:  rbuf.RuneBuf{},
@@ -85,59 +85,59 @@ func NewEngine(dics []string) *Engine {
 	}
 }
 
-func (en *Engine) AddDic(dic dict.Dic) {
-	en.dics.AddDic(dic)
+func (en *Engine) AddDict(d dict.Dict) {
+	en.dicts.AddDict(d)
 }
 
-func (en *Engine) SetUserDic(dic dict.UserDic) {
-	en.dics.SetUserDic(dic)
+func (en *Engine) SetUserDict(d dict.UserDict) {
+	en.dicts.SetUserDict(d)
 }
 
-func (en *Engine) SetDiffDic(dic dict.UserDic) {
-	en.dics.SetDiffDic(dic)
+func (en *Engine) SetDiffDict(d dict.UserDict) {
+	en.dicts.SetDiffDict(d)
 }
 
-func getSKKDicPath(dir string) string {
+func getSKKDictPath(dir string) string {
 	return filepath.Join(dir, "nonkakiko-dict-legacy-large.cdb")
 }
 
-func getSKKUserDicPath(dir string) string {
+func getSKKUserDictPath(dir string) string {
 	return filepath.Join(dir, "kakiko-dict-user.txt")
 }
 
-func getSKKDiffDicPath(dir string) string {
+func getSKKDiffDictPath(dir string) string {
 	return filepath.Join(dir, "kakiko-dict-diff.txt")
 }
 
 func (en *Engine) Init(dir string) error {
-	dicPath := getSKKDicPath(dir)
-	_, err := os.Stat(dicPath)
+	dictPath := getSKKDictPath(dir)
+	_, err := os.Stat(dictPath)
 	if err != nil {
 		if !errors.Is(err, fs.ErrNotExist) {
 			return err
 		}
 	} else {
-		mainDic := dict.NewCDBDic(dicPath)
-		en.AddDic(mainDic)
+		mainDict := dict.NewCDBDict(dictPath)
+		en.AddDict(mainDict)
 	}
 
-	userDicPath := getSKKUserDicPath(dir)
-	userDic := dict.NewMemDic(userDicPath)
-	en.SetUserDic(userDic)
+	userDictPath := getSKKUserDictPath(dir)
+	userDict := dict.NewMemDict(userDictPath)
+	en.SetUserDict(userDict)
 
-	diffDicPath := getSKKDiffDicPath(dir)
-	diffDic := dict.NewMemDic(diffDicPath)
-	en.SetDiffDic(diffDic)
+	diffDictPath := getSKKDiffDictPath(dir)
+	diffDict := dict.NewMemDict(diffDictPath)
+	en.SetDiffDict(diffDict)
 
 	return nil
 }
 
 func (en *Engine) Finish() error {
-	return en.dics.Finish(en.save)
+	return en.dicts.Finish(en.save)
 }
 
 func (en *Engine) Sync() error {
-	return en.dics.Sync()
+	return en.dicts.Sync()
 }
 
 func (en *Engine) resetInputBuf() {
@@ -229,7 +229,7 @@ func (en *Engine) flush() {
 	if en.conv.hasCands() {
 		if en.conv.stem.RuneCount() > 0 {
 			s.WriteString(en.conv.cand())
-			en.dics.Add(en.hiraStem(), en.conv.cand())
+			en.dicts.Add(en.hiraStem(), en.conv.cand())
 		}
 	} else {
 		s.WriteString(en.conv.stemBody())

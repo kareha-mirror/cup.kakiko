@@ -25,8 +25,8 @@ func (en *Engine) handleDeleteCand(key termi.Key) (string, fep.Cmd) {
 		return "", fep.CmdDraw
 	}
 	if key.Rune == 'y' {
-		en.dics.Remove(en.hiraStem(), en.conv.cand())
-		en.dics.RemoveDiff(en.hiraStem(), en.conv.cand())
+		en.dicts.Remove(en.hiraStem(), en.conv.cand())
+		en.dicts.RemoveDiff(en.hiraStem(), en.conv.cand())
 		en.resetConv()
 
 		en.deleteMode = false
@@ -48,7 +48,7 @@ func (en *Engine) handleBackspace(r rune) (string, fep.Cmd) {
 
 	if en.conv.mode != convNone {
 		if en.conv.hasCands() {
-			en.dics.Add(en.hiraStem(), en.conv.cand())
+			en.dicts.Add(en.hiraStem(), en.conv.cand())
 
 			if en.conv.mode == convOkuri {
 				en.conv.okuri.RemoveTail()
@@ -257,8 +257,8 @@ func (en *Engine) handleEnter(r rune) (string, fep.Cmd) {
 
 		en.conv.out.WriteString(word)
 		if word != "" {
-			en.dics.Add(en.hiraStem(), word)
-			en.dics.AddDiff(en.hiraStem(), word)
+			en.dicts.Add(en.hiraStem(), word)
+			en.dicts.AddDiff(en.hiraStem(), word)
 		}
 
 		en.conv.out.WriteString(en.conv.okuri.String())

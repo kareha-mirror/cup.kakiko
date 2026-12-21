@@ -24,7 +24,7 @@ If you want to use larger dictionary, run `kakiko -download` which downloads [no
 ## Options
 
 * `-d` specifies config directory.
-* `-base` uses base dictionaries exclusively for testing.
+* `-extended` uses extended dictionaries.
 * `-unlock` force deletes lock.
 * `-download` downloads and places larger dictionary.
 

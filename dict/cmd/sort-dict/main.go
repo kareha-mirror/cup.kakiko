@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 func fatal(a ...any) {
@@ -61,7 +61,7 @@ func main() {
 
 type Cands []string
 
-func (c Cands) Len() int { return len(c) }
+func (c Cands) Len() int      { return len(c) }
 func (c Cands) Swap(i, j int) { c[i], c[j] = c[j], c[i] }
 func (c Cands) Less(i, j int) bool {
 	iRunes := []rune{}

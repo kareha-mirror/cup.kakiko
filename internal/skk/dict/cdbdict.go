@@ -2,19 +2,19 @@ package dict
 
 import "github.com/colinmarc/cdb"
 
-type CDBDic struct {
+type CDBDict struct {
 	path string
 	db   *cdb.CDB
 }
 
-func NewCDBDic(path string) *CDBDic {
-	return &CDBDic{
+func NewCDBDict(path string) *CDBDict {
+	return &CDBDict{
 		path: path,
 		db:   nil,
 	}
 }
 
-func (d *CDBDic) Finish(save bool) error {
+func (d *CDBDict) Finish(save bool) error {
 	if d.db == nil {
 		return nil
 	}
@@ -25,7 +25,7 @@ func (d *CDBDic) Finish(save bool) error {
 	return nil
 }
 
-func (d *CDBDic) getDb() (*cdb.CDB, error) {
+func (d *CDBDict) getDb() (*cdb.CDB, error) {
 	if d.db == nil {
 		db, err := cdb.Open(d.path)
 		if err != nil {
@@ -36,7 +36,7 @@ func (d *CDBDic) getDb() (*cdb.CDB, error) {
 	return d.db, nil
 }
 
-func (d *CDBDic) Lookup(reading string) ([]string, error) {
+func (d *CDBDict) Lookup(reading string) ([]string, error) {
 	db, err := d.getDb()
 	if err != nil {
 		return []string{}, err

@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 )
 
-const dictionaryURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
-const dictionaryFilename = "nonkakiko-dict-legacy-large.cdb"
+const dictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
+const dictFilename = "nonkakiko-dict-legacy-large.cdb"
 
 func getHTTP(u *url.URL) ([]byte, error) {
 	resp, err := http.Get(u.String())
@@ -28,13 +28,13 @@ func getHTTP(u *url.URL) ([]byte, error) {
 }
 
 func downloadDictionary(dir string) error {
-	path := filepath.Join(dir, dictionaryFilename)
+	path := filepath.Join(dir, dictFilename)
 	err := os.MkdirAll(filepath.Dir(path), 0777)
 	if err != nil {
 		return err
 	}
 
-	u, err := url.Parse(dictionaryURL)
+	u, err := url.Parse(dictURL)
 	if err != nil {
 		return err
 	}
