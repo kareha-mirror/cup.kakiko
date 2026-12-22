@@ -5,8 +5,6 @@ import (
 	"io"
 	"sort"
 	"strings"
-
-	"tea.kareha.org/cup/kakiko/internal/kana"
 )
 
 func HasOkuri(reading string) bool {
@@ -27,7 +25,7 @@ func HasOkuri(reading string) bool {
 	return false
 }
 
-func loadStr(data string, table map[string]string, allowKata bool) error {
+func LoadStr(data string, table map[string]string) error {
 	lines := strings.Split(data, "\n")
 	for _, line := range lines {
 		if line == "" {
@@ -45,9 +43,6 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 			continue
 		}
 		reading := line[:space]
-		if allowKata {
-			reading = kana.KataToHira(reading)
-		}
 		if !IsValidReading(reading) {
 			continue
 		}
@@ -68,14 +63,6 @@ func loadStr(data string, table map[string]string, allowKata bool) error {
 	return nil
 }
 
-func LoadStr(data string, table map[string]string) error {
-	return loadStr(data, table, false)
-}
-
-func LoadStrAllowKata(data string, table map[string]string) error {
-	return loadStr(data, table, true)
-}
-
 func Load(r io.Reader, table map[string]string) error {
 	data, err := io.ReadAll(r)
 	if err != nil {
@@ -83,16 +70,6 @@ func Load(r io.Reader, table map[string]string) error {
 	}
 
 	return LoadStr(string(data), table)
-}
-
-// used by external tools
-func LoadAllowKata(r io.Reader, table map[string]string) error {
-	data, err := io.ReadAll(r)
-	if err != nil {
-		return err
-	}
-
-	return LoadStrAllowKata(string(data), table)
 }
 
 func sortedReadings(table map[string]string) []string {

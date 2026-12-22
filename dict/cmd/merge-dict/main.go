@@ -24,7 +24,7 @@ func realMain() (totalErr error) {
 			}
 		}()
 
-		err = dict.LoadAllowKata(in, table)
+		err = dict.Load(in, table)
 		if err != nil {
 			return err
 		}

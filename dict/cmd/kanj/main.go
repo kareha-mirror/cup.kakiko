@@ -58,6 +58,7 @@ func main() {
 		if reading == "" || cand == "" {
 			continue
 		}
+		reading = kana.KataToHira(reading)
 		if cand == reading {
 			continue
 		}

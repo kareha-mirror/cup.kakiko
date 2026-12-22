@@ -169,7 +169,7 @@ func realMain() (totalErr error) {
 
 	table := map[string]string{}
 
-	if err = dict.LoadAllowKata(os.Stdin, table); err != nil {
+	if err = dict.Load(os.Stdin, table); err != nil {
 		return err
 	}
 

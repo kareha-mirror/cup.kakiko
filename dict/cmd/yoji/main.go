@@ -68,6 +68,12 @@ func main() {
 			reading, cand = cand, reading
 		}
 
+		reading = kana.KataToHira(reading)
+
+		if cand == reading {
+			continue
+		}
+
 		var results []string
 
 		// yogi: 代 副 動 名 形 形動 感 接 数 連体

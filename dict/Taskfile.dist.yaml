@@ -29,6 +29,9 @@ tasks:
   sort-dict:
     cmds:
       - go build ./cmd/sort-dict
+  katatohira:
+    cmds:
+      - go build ./cmd/katatohira
   tools:
     deps:
       - merge-dict
@@ -40,6 +43,7 @@ tasks:
       - subt-dict
       - stat-rune
       - sort-dict
+      - katatohira
   SKK-JISYO.kakiko-special:
     cmds:
       - >
@@ -143,6 +147,8 @@ tasks:
       - rm -f kanj.exe
       - rm -f subt-dict
       - rm -f subt-dict.exe
+      - rm -f katatohira
+      - rm -f katatohira.exe
   test:
     cmds:
       - go test ./...

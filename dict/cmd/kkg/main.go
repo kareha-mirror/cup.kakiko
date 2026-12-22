@@ -77,9 +77,16 @@ func main() {
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading
 		}
+
+		reading = kana.KataToHira(reading)
+
 		candList := strings.Split(cands, "・")
 		kindList := strings.Split(kinds, "・")
 		for _, cand := range candList {
+			if cand == reading {
+				continue
+			}
+
 			var results []string
 
 			for _, kind := range kindList {

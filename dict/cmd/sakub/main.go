@@ -67,6 +67,8 @@ func main() {
 			reading, cands = cands, reading
 		}
 
+		reading = kana.KataToHira(reading)
+
 		candList := strings.Split(cands, "・")
 		if len(candList) > 1 {
 			_, body := kana.SplitHead(candList[len(candList)-1])
@@ -76,6 +78,10 @@ func main() {
 		}
 
 		for _, cand := range candList {
+			if cand == reading {
+				continue
+			}
+
 			var results []string
 
 			// sakubun: ダ 副 動 形 感 接 連
