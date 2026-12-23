@@ -9,6 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"tea.kareha.org/cup/kakiko/internal/alnum"
 	"tea.kareha.org/cup/kakiko/internal/kana"
 )
 
@@ -45,7 +46,7 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	remove, err := regexp.Compile("[×△〈〉《》]")
+	remove, err := regexp.Compile("[×△〈〉《》←]")
 	if err != nil {
 		fatal(err)
 	}
@@ -53,7 +54,7 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	alpha, err := regexp.Compile("[a-zA-Z]+")
+	alpha, err := regexp.Compile("^[-a-zA-Z ()]+$")
 	if err != nil {
 		fatal(err)
 	}
@@ -74,6 +75,7 @@ func main() {
 		cands = string(lang.ReplaceAll([]byte(cands), []byte{}))
 		cands = string(remove.ReplaceAll([]byte(cands), []byte{}))
 		cands = string(remove2.ReplaceAll([]byte(cands), []byte{}))
+		cands = alnum.Normalize(cands)
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading
 		}

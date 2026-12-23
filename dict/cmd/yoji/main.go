@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"tea.kareha.org/cup/kakiko/internal/alnum"
 	"tea.kareha.org/cup/kakiko/internal/kana"
 )
 
@@ -33,7 +34,7 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
-	alpha, err := regexp.Compile("[a-zA-Z]+")
+	alpha, err := regexp.Compile("^[-a-zA-Z ()]+$")
 	if err != nil {
 		fatal(err)
 	}
@@ -64,6 +65,7 @@ func main() {
 		reading := pair[0]
 		cand := strings.Replace(pair[1], "）", "", 1)
 
+		cand = alnum.Normalize(cand)
 		if alpha.Match([]byte(cand)) {
 			reading, cand = cand, reading
 		}
@@ -77,6 +79,18 @@ func main() {
 		reading = kana.KataToHira(reading)
 
 		if cand == reading {
+			continue
+		}
+		if strings.HasSuffix(cand, "のこと") {
+			continue
+		}
+		if strings.HasSuffix(cand, "の意") {
+			continue
+		}
+		if strings.HasSuffix(cand, "た意") {
+			continue
+		}
+		if strings.HasSuffix(cand, "る意") {
 			continue
 		}
 
