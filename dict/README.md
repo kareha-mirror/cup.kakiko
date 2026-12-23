@@ -63,14 +63,6 @@ CC BY 4.0ライセンス。
 CC BY 4.0ライセンス。
 作業ディレクトリは [yojigoi/](yojigoi/) にある。
 
-[SKK-JISYO.nihongokyoiku-coarse](SKK-JISYO.nihongokyoiku-coarse) :
-[日本語教育のための基本語彙調査](https://mmsrv.ninjal.ac.jp/bvjsl84/)
-から起こしたSKK辞書たち。
-CC BY 4.0ライセンス。
-作業ディレクトリは [nihongokyoiku/](nihongokyoiku/) にある。
-まだ粗い。
-今後の精練に期待する。
-
 ## 郵便番号に由来する辞書たち
 
 [郵便番号データ](https://www.post.japanpost.jp/service/search/zipcode/download/utf-readme.html)
@@ -78,12 +70,9 @@ CC BY 4.0ライセンス。
 パブリックドメインまたはMITライセンス。
 作業ディレクトリは [post/](post/) にある。
 
-* [SKK-JISYO.post-pref-coarse](SKK-JISYO.post-pref-coarse) : 県名
-* [SKK-JISYO.post-city-coarse](SKK-JISYO.post-city-coarse) : 市名
-* [SKK-JISYO.post-town-coarse](SKK-JISYO.post-town-coarse) : 町名
-
-まだ粗い。
-今後の精練に期待する。
+* [SKK-JISYO.post-pref-coarse](SKK-JISYO.post-pref) : 県名
+* [SKK-JISYO.post-city-coarse](SKK-JISYO.post-city) : 市名
+* [SKK-JISYO.post-town-coarse](SKK-JISYO.post-town) : 町名
 
 ## 生成AIによる文書の「写経」によって作られた辞書たち
 
