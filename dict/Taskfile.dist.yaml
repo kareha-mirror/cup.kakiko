@@ -112,7 +112,6 @@ tasks:
         SKK-JISYO.yojigoi
         SKK-JISYO.post-pref
         SKK-JISYO.post-city
-        SKK-JISYO.nihongokyoiku-coarse
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-base-pure
   SKK-JISYO.kakiko-base:
