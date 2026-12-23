@@ -32,6 +32,15 @@ tasks:
   katatohira:
     cmds:
       - go build ./cmd/katatohira
+  pref:
+    cmds:
+      - go build ./cmd/pref
+  city:
+    cmds:
+      - go build ./cmd/city
+  town:
+    cmds:
+      - go build ./cmd/town
   tools:
     deps:
       - merge-dict
@@ -44,6 +53,9 @@ tasks:
       - stat-rune
       - sort-dict
       - katatohira
+      - pref
+      - city
+      - town
   SKK-JISYO.kakiko-special:
     cmds:
       - >
@@ -98,8 +110,8 @@ tasks:
         SKK-JISYO.gairai
         SKK-JISYO.kyoikukihongoi
         SKK-JISYO.yojigoi
-        SKK-JISYO.post-pref-coarse
-        SKK-JISYO.post-city-coarse
+        SKK-JISYO.post-pref
+        SKK-JISYO.post-city
         SKK-JISYO.nihongokyoiku-coarse
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-base-pure
@@ -124,7 +136,7 @@ tasks:
     cmds:
       - >
         go run ./cmd/merge-dict
-        SKK-JISYO.post-town-coarse
+        SKK-JISYO.post-town
         | go run ./cmd/sort-dict rune-stat.txt
         > SKK-JISYO.kakiko-extended
   default:
@@ -133,22 +145,17 @@ tasks:
       - SKK-JISYO.kakiko-extended
   clean:
     cmds:
-      - rm -f merge-dict
-      - rm -f merge-dict.exe
-      - rm -f kkg
-      - rm -f kkg.exe
-      - rm -f stat-dict
-      - rm -f stat-dict.exe
-      - rm -f yoji
-      - rm -f yoji.exe
-      - rm -f sakub
-      - rm -f sakub.exe
-      - rm -f kanj
-      - rm -f kanj.exe
-      - rm -f subt-dict
-      - rm -f subt-dict.exe
-      - rm -f katatohira
-      - rm -f katatohira.exe
+      - rm -f merge-dict merge-dict.exe
+      - rm -f kkg kkg.exe
+      - rm -f stat-dict stat-dict.exe
+      - rm -f yoji yoji.exe
+      - rm -f sakub sakub.exe
+      - rm -f kanj kanj.exe
+      - rm -f subt-dict subt-dict.exe
+      - rm -f katatohira katatohira.exe
+      - rm -f pref pref.exe
+      - rm -f city city.exe
+      - rm -f town town.exe
   test:
     cmds:
       - go test ./...
