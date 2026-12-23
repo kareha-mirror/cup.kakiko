@@ -92,10 +92,10 @@ See kakiko -license for details.
 	}
 
 	// duplication guard
-	if os.Getenv("KAKIKO_RUNNING") != "" {
+	if os.Getenv("KAKIKO") != "" {
 		return fmt.Errorf("already running")
 	}
-	os.Setenv("KAKIKO_RUNNING", "1")
+	os.Setenv("KAKIKO", appName)
 
 	args := flag.Args()
 

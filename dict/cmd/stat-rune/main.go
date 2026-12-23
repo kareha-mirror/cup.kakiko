@@ -2,16 +2,16 @@ package main
 
 import (
 	"bufio"
+	"errors"
+	"flag"
 	"fmt"
 	"os"
 	"regexp"
 	"sort"
+	"strings"
 )
 
-func fatal(err error) {
-	fmt.Fprintln(os.Stderr, "error:", err)
-	os.Exit(1)
-}
+const failure = 1
 
 type Count struct {
 	Rune  rune
@@ -30,31 +30,44 @@ func (a Stat) Less(i, j int) bool {
 	if a[i].Count == a[j].Count {
 		return a[i].Rune < a[j].Rune
 	}
-	return a[i].Count < a[j].Count
+	return a[i].Count > a[j].Count
 }
 
-func main() {
+func realMain() (totalErr error) {
+	var dry bool
+
+	flag.BoolVar(&dry, "dry", false, "dry run")
+	flag.Parse()
+
 	annot, err := regexp.Compile("［＃.*?］")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	ruby, err := regexp.Compile("《.*?》")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 
-	m := map[rune]uint64{}
+	runeCount := map[rune]uint64{}
 
-	for _, path := range os.Args[1:] {
+	for _, path := range flag.Args() {
 		in, err := os.Open(path)
 		if err != nil {
-			fatal(err)
+			return err
 		}
-		defer in.Close()
+		defer func() {
+			if err := in.Close(); err != nil {
+				totalErr = errors.Join(totalErr, err)
+			}
+		}()
 
 		scanner := bufio.NewScanner(in)
 		writer := bufio.NewWriter(os.Stdout)
-		defer writer.Flush()
+		defer func() {
+			if err := writer.Flush(); err != nil {
+				totalErr = errors.Join(totalErr, err)
+			}
+		}()
 
 		lineCount := 0
 		head := false
@@ -68,11 +81,11 @@ func main() {
 				continue
 			}
 
-			if !head && line == "--------" {
+			if !head && strings.HasPrefix(line, "--------") {
 				head = true
 				continue
 			}
-			if head && line == "--------" {
+			if head && strings.HasPrefix(line, "--------") {
 				head = false
 				continue
 			}
@@ -93,25 +106,36 @@ func main() {
 			line = ruby.ReplaceAllString(line, "")
 
 			for _, r := range line {
-				m[r]++
+				runeCount[r]++
 			}
 
-			/*
+			if dry {
 				_, err = writer.WriteString(line + "\n")
 				if err != nil {
-					fatal(err)
+					return err
 				}
-			*/
+			}
 		}
 	}
 
-	stat := []Count{}
-	for r, count := range m {
-		stat = append(stat, Count{Rune: r, Count: count})
+	if !dry {
+		countList := []Count{}
+		for r, count := range runeCount {
+			countList = append(countList, Count{Rune: r, Count: count})
+		}
+
+		sort.Sort(Stat(countList))
+		for _, countItem := range countList {
+			fmt.Println(countItem)
+		}
 	}
 
-	sort.Sort(Stat(stat))
-	for _, c := range stat {
-		fmt.Println(c)
+	return totalErr
+}
+
+func main() {
+	if err := realMain(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(failure)
 	}
 }

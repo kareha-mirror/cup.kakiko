@@ -10,7 +10,7 @@ arcade /アーケード/
 あいさつ /挨拶/
 あいじょう /愛情/
 あいず /合図/
-ice-cream /アイスクリーム/
+icecream /アイスクリーム/
 あいs /愛/
 あいそ /愛想/
 あいそう /愛想/
@@ -314,7 +314,7 @@ Athenae /アテネ/
 あとしまつ /跡始末/
 あとしまつ /後始末/
 あとずさり /後退り/
-ad balloon /アドバルーン/
+adballoon /アドバルーン/
 あとまわし /後回し/
 あとまわし /後廻し/
 あどろふ //
@@ -327,7 +327,7 @@ announcer /アナウンサー/
 あね /姉/
 あのかた /彼の方/
 あのひと /彼の人/
-←apartment house /アパート/
+←apartmenthouse /アパート/
 あばk /暴/
 あばi /暴/
 あばk /発/
@@ -2168,7 +2168,7 @@ opera /オペラ/
 おむこさん /お婿さん/
 おむすび /お結び/
 omrice /オムライス/
-omelet(te) /オムレツ/
+omelette /オムレツ/
 おめかし /お粧し/
 おめかし /お粧し/
 おめでとう /お目出とう/
@@ -2274,7 +2274,7 @@ Olanda /オランダ/
 おt /下/
 おr /降/
 おt /降/
-←Olympic Games /オリンピック/
+←OlympicGames /オリンピック/
 おr /居/
 おt /居/
 おr /折/
@@ -2360,12 +2360,12 @@ cardigan /カーディガン/
 curtain /カーテン/
 card /カード/
 ←girder /ガード/
-guard rail /ガードレール/
+guardrail /ガードレール/
 carnival /カーニバル/
 carnation /カーネーション/
 curve /カーブ/
 curve /カーブ/
-girl friend /ガールフレンド/
+girlfriend /ガールフレンド/
 かい /会/
 かい /買い/
 かい /飼い/
@@ -2864,9 +2864,9 @@ gas /ガス/
 かすi /微/
 がすこんろ /ガス焜炉/
 castanets /カスタネット/
-gas tank /ガスタンク/
+gastank /ガスタンク/
 Castella /カステラ/
-Gas Bombe /ガスボンベ/
+GasBombe /ガスボンベ/
 かすみ /霞/
 かすm /霞/
 かすn /霞/
@@ -2886,14 +2886,14 @@ Gas Bombe /ガスボンベ/
 かせi /稼/
 かぜぐすり /風邪薬/
 cassette /カセット/
-cassette tape recorder /カセットテープレコーダー/
+cassettetaperecorder /カセットテープレコーダー/
 かせん /化繊/
 かぞえどし /数え年/
 かぞe /数/
 かぞく /家族/
 かそくど /加速度/
 gasoline /ガソリン/
-gasoline stand /ガソリンスタンド/
+gasolinestand /ガソリンスタンド/
 かた /方/
 かた /片/
 かた /肩/
@@ -3182,8 +3182,8 @@ cameraman /カメラマン/
 がら /柄/
 がら //
 collar /カラー/
-colo(u)r /カラー/
-colo(u)r television /カラーテレビ/
+colour /カラー/
+colourtelevision /カラーテレビ/
 からi /辛/
 からk /辛/
 からかさ /傘/
@@ -3231,7 +3231,7 @@ carta /カルタ/
 かれ /彼/
 curry /カレー/
 garage /ガレージ/
-←curry and rice /カレーライス/
+←curryandrice /カレーライス/
 かれこ /「鰈のこと」/
 かれら /彼等/
 かr /枯/
@@ -3731,13 +3731,13 @@ guitar /ギター/
 きゃくま /客間/
 きゃっかん /客観/
 きゃっかんてき /客観的/
-catch ball /キャッチボール/
+catchball /キャッチボール/
 cabbage /キャベツ/
 caramel /キャラメル/
 candy /キャンデー/
 camp /キャンプ/
 camp /キャンプ/
-camp fire /キャンプファイヤー/
+campfire /キャンプファイヤー/
 きゅう /九/
 きゅう /急/
 きゅう /急/
@@ -4035,7 +4035,7 @@ kilome′tre /キロメートル/
 ぐあい /具合/
 ぐあい /工合/
 くぁっく //
-Kuala Lumpur /クアラルンプール/
+KualaLumpur /クアラルンプール/
 くい /杭/
 くい /杙/
 くいころs /食い殺/
@@ -4285,7 +4285,7 @@ gramme /グラム/
 cleaning /クリーニング/
 くりーにんぐや /クリーニング屋/
 cream /クリーム/
-cream soda /クリームソーダ/
+creamsoda /クリームソーダ/
 green /グリーン/
 くりかえs /繰り返/
 くりくたー //
@@ -4333,7 +4333,7 @@ crayon /クレヨン/
 clover /クローバー/
 glove /グローブ/
 くろじ /黒字/
-crossword puzzle /クロスワードパズル/
+crosswordpuzzle /クロスワードパズル/
 くろねこ /黒猫/
 くわ /桑/
 くわ /鍬/
@@ -4450,7 +4450,7 @@ crossword puzzle /クロスワードパズル/
 けいれつ /系列/
 cake /ケーキ/
 case /ケース/
-cable car /ケーブルカー/
+cablecar /ケーブルカー/
 game /ゲーム/
 けが /怪我/
 げか /外科/
@@ -4701,7 +4701,7 @@ koala /コアラ/
 こいのぼり /鯉幟/
 こいびと /恋人/
 coin /コイン/
-coin locker /コインロッカー/
+coinlocker /コインロッカー/
 こう /校/
 こう /校/
 こう /高/
@@ -5325,7 +5325,7 @@ concert /コンサート/
 こんざつ /混雑/
 こんざつ /混雑/
 こんしゅう /今週/
-←concentric plug /コンセント/
+←concentricplug /コンセント/
 こんだて /献立/
 こんちゅう /昆虫/
 container /コンテナー/
@@ -5340,7 +5340,7 @@ kompas /コンパス/
 こんばん /今晩/
 こんばんは /今晩は/
 こんびたろう //
-←convenience store /コンビニ/
+←conveniencestore /コンビニ/
 computer /コンピューター/
 こんぶ /昆布/
 ごんぼ //
@@ -5603,8 +5603,8 @@ sign /サイン/
 さっか /作家/
 ざっか /雑貨/
 soccer /サッカー/
-soccer club /サッカークラブ/
-soccer ball /サッカーボール/
+soccerclub /サッカークラブ/
+soccerball /サッカーボール/
 さっかく /錯覚/
 さっかく /錯覚/
 さっきょく /作曲/
@@ -5716,7 +5716,7 @@ soccer ball /サッカーボール/
 さらしこ /晒し粉/
 salad /サラダ/
 さらn /更/
-←salaried man /サラリーマン/
+←salariedman /サラリーマン/
 さりー //
 さる /猿/
 さr /去/
@@ -5776,7 +5776,7 @@ salad /サラダ/
 さんせい /賛成/
 さんせい /賛成/
 さんそ /酸素/
-Santa Claus /サンタクロース/
+SantaClaus /サンタクロース/
 sandal /サンダル/
 さんち /産地/
 さんちょう /山頂/
@@ -5784,7 +5784,7 @@ sandwich /サンドイッチ/
 さんどう /参道/
 ざんねん /残念/
 さんねんせい /三年生/
-Sao Paulo /サンパウロ/
+SaoPaulo /サンパウロ/
 さんばし /桟橋/
 さんぱつ /散髪/
 さんぱつ /散髪/
@@ -5839,7 +5839,7 @@ sheet /シーツ/
 しi /強/
 しk /強/
 CD /シーディー/
-←jeans pants /ジーパン/
+←jeanspants /ジーパン/
 Jeep /ジープ/
 しi /強/
 しk /強/
@@ -5852,7 +5852,7 @@ seal /シール/
 じえい /自衛/
 JR /ジェイアール/
 じぇっとき /ジェット機/
-jet coaster /ジェットコースター/
+jetcoaster /ジェットコースター/
 じぇっとりょかくき /ジェット旅客機/
 しお /塩/
 しお /潮/
@@ -6361,10 +6361,10 @@ jam /ジャム/
 しゃりょう /車輌/
 しゃりん /車輪/
 しゃれ /洒落/
-←shower-bath /シャワー/
+←showerbath /シャワー/
 scho¨n /シャン/
 jungle /ジャングル/
-jungle gym /ジャングルジム/
+junglegym /ジャングルジム/
 じゃんぐるじゅう /ジャングル中/
 じゃんけん /じゃん拳/
 じゃんけんぽん /じゃん拳ぽん/
@@ -6788,7 +6788,7 @@ giba〜o・juba〜o /ジュバン/
 じょうろ /如雨露/
 しょうわ /昭和/
 じょおう /女王/
-show window /ショーウインドー/
+showwindow /ショーウインドー/
 じょおうさま /女王様/
 じょーじ //
 じょがい /除外/
@@ -6903,7 +6903,7 @@ series /シリーズ/
 しるs /記/
 しるs /印/
 しるs /標/
-silver seat /シルバーシート/
+silverseat /シルバーシート/
 じr /焦/
 じt /焦/
 しr /知/
@@ -7208,7 +7208,7 @@ skip /スキップ/
 すくe /救/
 すくo /救/
 すくt /救/
-school bus /スクールバス/
+schoolbus /スクールバス/
 すくn /少/
 すくn /少/
 screen /スクリーン/
@@ -7310,7 +7310,7 @@ step /ステップ/
 すt /捨/
 すt /棄/
 stereo /ステレオ/
-stained glass /ステンドグラス/
+stainedglass /ステンドグラス/
 ←strike /スト/
 stove /ストーブ/
 stop /ストップ/
@@ -7452,7 +7452,7 @@ thrill /スリル/
 すれちがt /擦れ違/
 すr /擦/
 すt /擦/
-slow motion /スローモーション/
+slowmotion /スローモーション/
 すわり /座り/
 すわり /坐り/
 すわりこm /座り込/
@@ -8010,7 +8010,7 @@ socks /ソックス/
 そびe /聳/
 そふ /祖父/
 sofa /ソファー/
-soft cream /ソフトクリーム/
+softcream /ソフトクリーム/
 そぼ /祖母/
 そぼく /素朴/
 そぼく /素樸/
@@ -8670,7 +8670,7 @@ dance /ダンス/
 たんにん /担任/
 たんぱくしつ /蛋白質/
 tambourine /タンバリン/
-←dump truck /ダンプカー/
+←dumptruck /ダンプカー/
 たんぼ /田圃/
 だんぼう /暖房/
 だんぼう /煖房/
@@ -9035,7 +9035,7 @@ tour /ツアー/
 つうしん /通信/
 つうち /通知/
 つうち /通知/
-←two-piece dress /ツーピース/
+←twopiecedress /ツーピース/
 つうやく /通訳/
 つうやく /通訳/
 つうよう /通用/
@@ -9423,7 +9423,7 @@ tour /ツアー/
 てい /低/
 ていあん /提案/
 ていあん /提案/
-tea bag /ティーバッグ/
+teabag /ティーバッグ/
 ていいん /定員/
 ていえん /庭園/
 ていおん /低温/
@@ -9451,7 +9451,7 @@ disk /ディスク/
 ていせい /訂正/
 ていちゃく /定着/
 ていちゃく /定着/
-tissue paper /ティッシュペーパー/
+tissuepaper /ティッシュペーパー/
 てぃっち //
 ていでん /停電/
 ていでん /停電/
@@ -9469,8 +9469,8 @@ date /デート/
 date /デート/
 tape /テープ/
 table /テーブル/
-table cloth /テーブルクロス/
-tape recorder /テープレコーダー/
+tablecloth /テーブルクロス/
+taperecorder /テープレコーダー/
 Thema /テーマ/
 ておくれ /手遅れ/
 ておくれ /手後れ/
@@ -9515,7 +9515,7 @@ text /テキスト/
 てこ /梃/
 でこぼこ /凸凹/
 でこぼこみち /凸凹道/
-decoration cake /デコレーションケーキ/
+decorationcake /デコレーションケーキ/
 てごろ /手頃/
 てごわi /手強/
 てごわk /手強/
@@ -9580,7 +9580,7 @@ tennis /テニス/
 てにもつ /手荷物/
 てぬぐい /手拭/
 てのひら /掌/
-←department store /デパート/
+←departmentstore /デパート/
 てはい /手配/
 てはず /手筈/
 てばなs /手放/
@@ -9744,7 +9744,7 @@ Duits /ドイツ/
 どいつご /ドイツ語/
 といや /問屋/
 ←toilet /トイレ/
-toilet paper /トイレットぺーパー/
+toiletpaper /トイレットぺーパー/
 とu /問/
 とw /問/
 とi /問/
@@ -9907,7 +9907,7 @@ toilet paper /トイレットぺーパー/
 とおs /透/
 toast /トースト/
 とおせんぼ /通せん坊/
-totem pole /トーテムポール/
+totempole /トーテムポール/
 doughnut /ドーナツ/
 とおまわり /遠回り/
 とおまわり /遠廻り/
@@ -10088,7 +10088,7 @@ doughnut /ドーナツ/
 とっく /疾っく/
 とっけん /特権/
 とっさ /咄嗟/
-dodge ball /ドッジボール/
+dodgeball /ドッジボール/
 とつぜん /突然/
 どっちみち /何方道/
 とt /取/
@@ -10240,7 +10240,7 @@ tomato /トマト/
 どようび /土曜日/
 とら /虎/
 triangle /トライアングル/
-←screw driver /ドライバー/
+←screwdriver /ドライバー/
 drive /ドライブ/
 drive /ドライブ/
 drier /ドライヤー/
@@ -10258,7 +10258,7 @@ drama /ドラマ/
 trunk /トランク/
 transceiver /トランシーバー/
 transistor /トランジスタ/
-transistor radio /トランジスタラジオ/
+transistorradio /トランジスタラジオ/
 trump /トランプ/
 trampolin /トランポリン/
 とり /鳥/
@@ -10823,7 +10823,7 @@ nuance /ニュアンス/
 にゅうがくしけん /入学試験/
 にゅうこく /入国/
 にゅうこく /入国/
-New Zealand /ニュージーランド/
+NewZealand /ニュージーランド/
 にゅうしゃ /入社/
 にゅうしゃ /入社/
 にゅうしょう /入賞/
@@ -10834,7 +10834,7 @@ New Zealand /ニュージーランド/
 にゅうじょうもん /入場門/
 news /ニュース/
 にゅうどうぐも /入道雲/
-New York /ニューヨーク/
+NewYork /ニューヨーク/
 にゅうよく /入浴/
 にゅうよく /入浴/
 にょう /尿/
@@ -10948,7 +10948,7 @@ New York /ニューヨーク/
 ねえさん /姐さん/
 ねえさんぎつね /姉さん狐/
 ねえちゃん /姉ちゃん/
-neon sign /ネオンサイン/
+neonsign /ネオンサイン/
 ねがい /願い/
 ねがいごと /願い事/
 ねがu /願/
@@ -11240,14 +11240,14 @@ knockout /ノックアウト/
 ば /場/
 ぱ /羽/
 ばあい /場合/
-bargain sale /バーゲンセール/
-birthday cake /バースデーケーキ/
-birthday soup /バースデースープ/
+bargainsale /バーゲンセール/
+birthdaycake /バースデーケーキ/
+birthdaysoup /バースデースープ/
 percent /パーセント/
 party /パーティー/
 ばーばぱぱ //
 barbecue /バーベキュー/
-←permanent wave /パーマ/
+←permanentwave /パーマ/
 harmonica /ハーモニカ/
 ばあや /婆や/
 はい /灰/
@@ -11513,7 +11513,7 @@ puzzle /パズル/
 はずt /外/
 はせがわ /長谷川/
 はぜぼう //
-←personal computer /パソコン/
+←personalcomputer /パソコン/
 はそん /破損/
 はそん /破損/
 はた /旗/
@@ -11611,11 +11611,11 @@ bat /バット/
 はで /派手/
 はと /鳩/
 ばとうきん /馬頭琴/
-←patrol car /パトカー/
+←patrolcar /パトカー/
 はとば /波戸場/
 はとば /波止場/
 badminton /バドミントン/
-patrol car /パトロールカー/
+patrolcar /パトロールカー/
 はな /花/
 はな /華/
 はな /鼻/
@@ -11810,7 +11810,7 @@ palette /パレット/
 はr /晴/
 はt /晴/
 はろるど //
-power shovel /パワーショベル/
+powershovel /パワーショベル/
 Hawaii /ハワイ/
 はん /半/
 はん /判/
@@ -11904,7 +11904,7 @@ handle /ハンドル/
 はんのう /反応/
 ばんば //
 hamburgar /ハンバーガー/
-←hamburg steak /ハンバーグ/
+←hamburgsteak /ハンバーグ/
 はんばい /販売/
 はんばい /販売/
 ぱんぱんぐり //
@@ -11938,8 +11938,8 @@ beads /ビーズ/
 heater /ヒーター/
 ぴーたー //
 びーだま /ビー玉/
-beach parasol /ビーチパラソル/
-beach ball /ビーチボール/
+beachparasol /ビーチパラソル/
+beachball /ビーチボール/
 ぴーと //
 peanut /ピーナッツ/
 piment /ピーマン/
@@ -12182,7 +12182,7 @@ video /ビデオ/
 ひなん /批難/
 ひなんくんれん /避難訓練/
 Vinyl /ビニール/
-vinyl house /ビニールハウス/
+vinylhouse /ビニールハウス/
 びにーるぶくろ /ビニール袋/
 ひにく /皮肉/
 ぴにゃた //
@@ -12382,7 +12382,7 @@ pincette /ピンセット/
 びんぼう /貧乏/
 びんぼうぎしゃ /貧乏汽車/
 びんぼうにん /貧乏人/
-ping-pong /ピンポン/
+pingpong /ピンポン/
 ふ /麩/
 ふ /不/
 ふ /府/
@@ -12423,13 +12423,13 @@ pool /プール/
 ふうん /不運/
 ふえ /笛/
 ふぇりー /ｆｅｒｒｙ/
-ferry boat /フェリーボート/
+ferryboat /フェリーボート/
 ふe /殖/
 ふe /増/
 ふぇるじなんど //
-felt pen /フェルトペン/
+feltpen /フェルトペン/
 fork /フォーク/
-folk dance /フォークダンス/
+folkdance /フォークダンス/
 phoneme /フォネーム/
 ふか /不可/
 ふか /不可/
@@ -12724,7 +12724,7 @@ football /フットボール/
 ふゆごもり /冬篭もり/
 ふゆねこ /冬猫/
 ふゆやすみ /冬休み/
-←frying pan /フライパン/
+←fryingpan /フライパン/
 blind /ブラインド/
 blouse /ブラウス/
 ぶらく /部落/
@@ -12740,7 +12740,7 @@ Brazil /ブラジル/
 plus /プラス/
 plus /プラス/
 ←plastics /プラスチック/
-brass band /ブラスバンド/
+brassband /ブラスバンド/
 flash /フラッシュ/
 brush /ブラッシュ/
 platform /プラットホーム/
@@ -12799,7 +12799,7 @@ print /プリント/
 ふるe /揮/
 ふるo /揮/
 ふるt /揮/
-fruits parfai /フルーツパフェ/
+fruitsparfai /フルーツパフェ/
 ふるえ /震え/
 ふるe /震/
 ふるぎ /古着/
@@ -12831,15 +12831,15 @@ present /プレゼント/
 brooch /ブローチ/
 ふろく /付録/
 ふろく /附録/
-program(me) /プログラム/
+programme /プログラム/
 ふろしき /風呂敷/
 block /ブロック/
 block /ブロック/
-←floppy disk /フロッピー/
+←floppydisk /フロッピー/
 ふろば /風呂場/
-propane gas /プロパンガス/
+propanegas /プロパンガス/
 propeller /プロペラ/
-←pro wrestling /プロレス/
+←prowrestling /プロレス/
 front /フロント/
 ふわおくさん //
 ふわふわさん //
@@ -12970,7 +12970,7 @@ veteran /ベテラン/
 へら /箆/
 へr /減/
 へt /減/
-veranda(h) /ベランダ/
+verandah /ベランダ/
 へり /縁/
 pelican /ペリカン/
 helicopter /ヘリコプター/
@@ -12984,15 +12984,15 @@ heliport /ヘリポート/
 bell /ベル/
 Belgie /ベルギー/
 belt /ベルト/
-belt conveyer /ベルトコンベアー/
+beltconveyer /ベルトコンベアー/
 helmet /ヘルメット/
 Berlin /ベルリン/
 ぺれ //
 be´ret /ベレー/
 べれーぼう /ベレー帽/
 ぺれす //
-Helen Keller /ヘレン/
-Helen Keller /ケラー/
+HelenKeller /ヘレン/
+HelenKeller /ケラー/
 べろ //
 へん /遍/
 へん /辺/
@@ -13155,7 +13155,7 @@ bench /ベンチ/
 ほe /吼/
 ほお /頬/
 boy /ボーイ/
-boy friend /ボーイフレンド/
+boyfriend /ボーイフレンド/
 ほおかぶり /頬被り/
 hoos /ホース/
 pose /ポーズ/
@@ -13169,12 +13169,12 @@ bonus /ボーナス/
 ほおぶくろ /頬袋/
 ほおべた /頬べた/
 home /ホーム/
-home run /ホームラン/
+homerun /ホームラン/
 hall /ホール/
 ball /ボール/
 pole /ポール/
 ぼーるがみ /ボール紙/
-←ball-point pen /ボールペン/
+←ballpointpen /ボールペン/
 ほか /外/
 ほか /外/
 ほか /他/
@@ -13273,10 +13273,10 @@ hoek /ホック/
 ほっそく /発足/
 ぼっちゃん /坊っちゃん/
 pot /ポット/
-hot cake /ホットケーキ/
-hot dog /ホットドッグ/
+hotcake /ホットケーキ/
+hotdog /ホットドッグ/
 popcorn /ポップコーン/
-potato fry /ポテトフライ/
+potatofry /ポテトフライ/
 hotel /ホテル/
 ほてr /火照/
 ほてt /火照/
@@ -13690,7 +13690,7 @@ muffler /マフラー/
 まほうつかい /魔法使い/
 まほうびん /魔法瓶/
 まま /間間/
-mam(m)a /ママ/
+mamma /ママ/
 まま /侭/
 まま /儘/
 まま /儘/
@@ -13850,7 +13850,7 @@ mirra /ミイラ/
 みじm /惨/
 みじn /惨/
 みしゅーとか //
-←sewing-machine /ミシン/
+←sewingmachine /ミシン/
 Miss /ミス/
 みず /水/
 みずあび /水浴び/
@@ -14039,7 +14039,7 @@ millime´tre /ミリメートル/
 みr /観/
 みt /観/
 milk /ミルク/
-milk bar /ミルクバー/
+milkbar /ミルクバー/
 みるみr /見る見/
 みるみt /見る見/
 みわk /見分/
@@ -14290,7 +14290,7 @@ menu /メニュー/
 memo /メモ/
 memo /メモ/
 めもり /目盛り/
-merry-go-round /メリーゴーラウンド/
+merrygoround /メリーゴーラウンド/
 めりけんこ /米利堅粉/
 medias /メリヤス/
 melody /メロディー/
@@ -15028,7 +15028,7 @@ UNESCO /ユネスコ/
 ようりょう /容量/
 ようりょくたい /葉緑体/
 Yoghurt /ヨーグルト/
-yo-yo /ヨーヨー/
+yoyo /ヨーヨー/
 Europa /ヨーロッパ/
 よーろっぱじん /ヨーロッパ人/
 よか /余暇/
@@ -15217,7 +15217,7 @@ yacht /ヨット/
 lion /ライオン/
 らいげつ /来月/
 らいしゅう /来週/
-rice curry /ライスカレー/
+ricecurry /ライスカレー/
 lighter /ライター/
 light /ライト/
 らいにち /来日/
@@ -15240,7 +15240,7 @@ radio /ラジオ/
 らっかさん /落下傘/
 らっく //
 rush /ラッシュ/
-rush hour /ラッシュアワー/
+rushhour /ラッシュアワー/
 らっぱ /喇叭/
 wrap /ラップ/
 wrap /ラップ/
@@ -15300,7 +15300,7 @@ litre /リットル/
 りはつ /理髪/
 りはつ /理髪/
 ribbon /リボン/
-←remote control /リモコン/
+←remotecontrol /リモコン/
 rear　car /リヤカー/
 りゃく /略/
 りゃくご /略語/
@@ -15424,14 +15424,14 @@ race /レース/
 lace /レース/
 radar /レーダー/
 rail /レール/
-rail bus /レールバス/
+railbus /レールバス/
 raincoat /レーンコート/
 れき /歴/
 れきし /歴史/
 れきしてき /歴史的/
 recreation /レクリエーション/
 record /レコード/
-record player /レコードプレーヤー/
+recordplayer /レコードプレーヤー/
 register /レジスター/
 restaurant /レストラン/
 lettuce /レタス/
@@ -15538,8 +15538,8 @@ London /ロンドン/
 わ /輪/
 わ /環/
 わ /把/
-←word processor /ワープロ/
-←white shirt /ワイシャツ/
+←wordprocessor /ワープロ/
+←whiteshirt /ワイシャツ/
 wine /ワイン/
 わえい /和英/
 わえいじてん /和英辞典/
@@ -15704,6 +15704,6 @@ Wａｐｐｅｎ /ワッペン/
 わん /湾/
 わんしょう /腕章/
 わんぱく /腕白/
-←one-piece dress /ワンピース/
-one-man car /ワンマンカー/
+←onepiecedress /ワンピース/
+onemancar /ワンマンカー/
 わんりー //

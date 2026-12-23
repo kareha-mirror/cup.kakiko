@@ -5462,7 +5462,7 @@ Alps /アルプス/
 Alumite /アルマイト/
 America /アメリカ/
 Andersen /アンデルセン/
-Anglo-Saxon /アングロサクソン/
+AngloSaxon /アングロサクソン/
 Arabia /アラビア/
 Arbeit /アルバイト/
 Argentine /アルゼンチン/
@@ -5477,7 +5477,7 @@ Belgie /ベルギー/
 Berlin /ベルリン/
 Bible /バイブル/
 Bonbe /ボンベ/
-Boston /ag /bag /ボストンバッグ/
+Bostonbag /ボストンバッグ/
 Brazil /ブラジル/
 Bremen /ブレーメン/
 Burma /ビルマ/
@@ -5486,11 +5486,11 @@ Cairo /カイロ/
 Canada /カナダ/
 Castella /カステラ/
 Christian /クリスチャン/
-Christmas /ree /tree /クリスマスツリー/
+Christmastree /クリスマスツリー/
 Christo /キリスト/
 Craypas /クレパス/
 DDT /ディーディーティー/
-Davis /Cup /up /デビスカップ/
+DavisCup /デビスカップ/
 Derby /ダービー/
 Djakarta /ジャカルタ/
 Duits /ドイツ/
@@ -5503,14 +5503,14 @@ Evelest /エベレスト/
 Eめーる /イーメール/
 Fabre /ファーブル/
 France /フランス/
-Gas /Bombe /ガスボンベ/
+GasBombe /ガスボンベ/
 Gaze /ガーゼ/
 Geneve /ジュネーブ/
 Gothic /ゴシック/
 Greece /ギリシャ/
 Gypsy /ジプシー/
 Hawaii /ハワイ/
-Helen /Keller /eller /ケラー/ヘレン/
+HelenKeller /ケラー/ヘレン/
 Hormon /ホルモン/
 Hysterie /ヒステリー/
 Ideologie /イデオロギー/
@@ -5529,7 +5529,7 @@ Kalorie /カロリー/
 Karte /カルテ/
 Kategorie /カテゴリー/
 Koks /コークス/
-Kuala /Lumpur /クアラルンプール/
+KualaLumpur /クアラルンプール/
 London /ロンドン/
 Lumpen /ルンペン/
 Madonna /マドンナ/
@@ -5539,7 +5539,7 @@ Malaysia /マレーシア/
 Mangan /マンガン/
 Manila /マニラ/
 Marathon /マラソン/
-May /Day /ay /メーデー/
+MayDay /メーデー/
 Mecca /メッカ/
 Metronom /メトロノーム/
 Mexico /メキシコ/
@@ -5549,7 +5549,8 @@ Moskva /モスクワ/
 Naphthalin /ナフタリン/
 Negro /ニグロ/
 Neurose /ノイローゼ/
-New /York /ealand /ニュージーランド/ニューヨーク/
+NewYork /ニューヨーク/
+NewZealand /ニュージーランド/
 Nightingale /ナイチンゲール/
 OB /オービー/
 OK /オーケー/
@@ -5572,8 +5573,8 @@ Rucksack /リュックサック/
 SF /エスエフ/
 SL /エスエル/
 SOS /エスオーエス/
-Santa /Claus /laus /サンタクロース/
-Sao /Paulo /サンパウロ/
+SantaClaus /サンタクロース/
+SaoPaulo /サンパウロ/
 Satan /サタン/
 Schanze /シャンツェ/
 Schweitzer /シュバイツァー/
@@ -5590,16 +5591,16 @@ Trachom /トラホーム/
 Tuberkulin /ツベルクリン/
 Turco /トルコ/
 Typhus /チフス/
-U-turn /ユーターン/
 UNESCO /ユネスコ/
 Uran /ウラン/
 Utopia /ユートピア/
-V-sign /ブイサイン/
+Uturn /ユーターン/
 Vakzin /ワクチン/
 Vaseline /ワセリン/
 Venus /ビーナス/
 Vinyl /ビニール/
 Vitamin /ビタミン/
+Vsign /ブイサイン/
 Washington /ワシントン/
 X /エックス/
 Yankee /ヤンキー/
@@ -5613,10 +5614,10 @@ accordion /アコーデオン/
 ace /エース/
 acetylene /アセチレン/
 active /アクティブ/
-ad /alloon /balloon /アドバルーン/
+adballoon /アドバルーン/
 advice /アドバイス/
-after /ervice /service /アフターサービス/
 aftercare /アフターケア/
+afterservice /アフターサービス/
 album /アルバム/
 alcohol /アルコール/
 alibi /アリバイ/
@@ -5643,14 +5644,14 @@ are /アール/
 armchair /アームチェア/
 art /アート/
 asphalt /アスファルト/
-at /home /ome /アットホーム/
 atelier /アトリエ/
+athome /アットホーム/
 atom /アトム/
 aurora /オーロラ/
 automation /オートメーション/
-ba(u)lk /ボーク/
 baby /ベビー/
-back /irror /バック/バックミラー/
+back /バック/
+backmirror /バックミラー/
 bacteria /バクテリア/
 badge /バッジ/
 badminton /バドミントン/
@@ -5664,7 +5665,7 @@ banana /バナナ/
 band /バンド/
 bar /バー/
 barbecue /バーベキュー/
-bargain /ale /sale /バーゲンセール/
+bargainsale /バーゲンセール/
 barometer /バロメーター/
 barrack /バラック/
 barricade /バリケード/
@@ -5678,28 +5679,33 @@ baton /バトン/
 batter /バッター/
 battery /バッテリー/
 batting /バッティング/
+baulk /ボーク/
 bazaar /バザー/
-beach /arasol /ball /ビーチパラソル/ビーチボール/
+beachball /ビーチボール/
+beachparasol /ビーチパラソル/
 beads /ビーズ/
 beaker /ビーカー/
 bed /ベッド/
-beer /all /hall /ビヤホール/
+beerhall /ビヤホール/
 bell /ベル/
-belt /conveyer /ベルト/ベルトコンベアー/
+belt /ベルト/
+beltconveyer /ベルトコンベアー/
 bench /ベンチ/
 benzine /ベンジン/
 best /ベスト/
 bier /ビール/
 bike /バイク/
-birthday /ake /soup /バースデーケーキ/バースデースープ/
+birthdaycake /バースデーケーキ/
+birthdaysoup /バースデースープ/
 biscuit /ビスケット/
-black /ist /list /ブラックリスト/
+blacklist /ブラックリスト/
 blik /ブリキ/
 blind /ブラインド/
 block /ブロック/
 blouse /ブラウス/
 blue /ブルー/
-boat /ace /ボート/ボートレース/
+boat /ボート/
+boatrace /ボートレース/
 boiler /ボイラー/
 bonbon /ボンボン/
 bonus /ボーナス/
@@ -5712,19 +5718,20 @@ bound /バウンド/
 bourgeois /ブルジョア/
 box /ボックス/
 boxing /ボクシング/
-boy /friend /ボーイ/ボーイフレンド/
+boy /ボーイ/
 boycott /ボイコット/
+boyfriend /ボーイフレンド/
 brake /ブレーキ/
-brass /band /ブラスバンド/
+brassband /ブラスバンド/
 broker /ブローカー/
 bromide /ブロマイド/
 brooch /ブローチ/
 brush /ブラシ/ブラッシュ/
 bucket /バケツ/
 building /ビルディング/
-bull /en /pen /ブルペン/
 bulldog /ブルドッグ/
 bulldozer /ブルドーザー/
+bullpen /ブルペン/
 bunt /バント/
 buoy /ブイ/
 bus /バス/
@@ -5732,19 +5739,20 @@ business /ビジネス/
 butter /バター/
 buyer /バイヤー/
 buzzer /ブザー/
-by-pass /バイパス/
 byebye /バイバイ/
+bypass /バイパス/
 cabbage /キャベツ/
 cabin /キャビン/
-cable /ar /car /ケーブルカー/
+cablecar /ケーブルカー/
 cake /ケーキ/
 calcium /カルシウム/
 calendar /カレンダー/
-called /ame /game /コールドゲーム/
+calledgame /コールドゲーム/
 camera /カメラ/
 cameraman /カメラマン/
-camp /fire /キャンプ/キャンプファイヤー/
+camp /キャンプ/
 campaign /キャンペーン/
+campfire /キャンプファイヤー/
 camping /キャンピング/
 canaria /カナリヤ/
 cancel /キャンセル/
@@ -5764,18 +5772,22 @@ carnival /カーニバル/
 carta /カルタ/
 case /ケース/
 cash /キャッシュ/
-cassette /tape recorder /カセット/カセットテープレコーダー/
+cassette /カセット/
+cassettetaperecorder /カセットテープレコーダー/
 cast /キャスト/
 castanets /カスタネット/
 catalogue /カタログ/
-catch /all /ball /キャッチ/キャッチボール/
-catcher /boat /oat /キャッチャー/キャッチャーボート/
+catch /キャッチ/
+catchball /キャッチボール/
+catcher /キャッチャー/
+catcherboat /キャッチャーボート/
 celery /セロリ/
 cellophane /セロハン/
 celluloid /セルロイド/
 cement /セメント/
 centimetre /センチメートル/
-chain /store /tore /チェーン/チェーンストア/
+chain /チェーン/
+chainstore /チェーンストア/
 chair /チェアー/
 chalk /チョーク/
 challenge /チャレンジ/
@@ -5789,10 +5801,10 @@ chapeau /シャッポ/
 charamela /チャルメラ/
 charming /チャーミング/
 check /チェック/
-cheer /girl /irl /チアガール/
+cheergirl /チアガール/
 cheese /チーズ/
 chemise /シュミーズ/
-chewing /gum /um /チューインガム/
+chewinggum /チューインガム/
 chic /シック/
 chief /チーフ/
 chime /チャイム/
@@ -5808,7 +5820,7 @@ circus /サーカス/
 class /クラス/
 classic /クラシック/
 classmate /クラスメート/
-clean /hit /it /クリーンヒット/
+cleanhit /クリーンヒット/
 cleaning /クリーニング/
 climax /クライマックス/
 clip /クリップ/
@@ -5816,15 +5828,17 @@ clover /クローバー/
 club /クラブ/
 coach /コーチ/
 coacher /コーチャー/
-coal /ar /tar /コールタール/
+coaltar /コールタール/
 coat /コート/
 cobalt /コバルト/
 cocoa /ココア/
 coil /コイル/
-coin /locker /コイン/コインロッカー/
+coin /コイン/
+coinlocker /コインロッカー/
 collar /カラー/
 collection /コレクション/
-colo(u)r /television /カラー/カラーテレビ/
+colour /カラー/
+colourtelevision /カラーテレビ/
 column /コラム/
 combination /コンビネーション/
 comedy /コメディー/
@@ -5859,7 +5873,6 @@ counseling /カウンセリング/
 counsellor /カウンセラー/
 count /カウント/
 counter /カウンター/
-coup /d’E´tat /’E´tat /クーデター/
 couple /カップル/
 coupon /クーポン/
 course /コース/
@@ -5867,10 +5880,11 @@ court /コート/
 cover /カバー/
 crane /クレーン/
 crayon /クレオン/クレヨン/
-cream /soda /クリーム/クリームソーダ/
+cream /クリーム/
+creamsoda /クリームソーダ/
 cricket /クリケット/
 croquette /コロッケ/
-crossword /puzzle /クロスワードパズル/
+crosswordpuzzle /クロスワードパズル/
 cunning /カンニング/
 cup /カップ/
 current /カレント/
@@ -5889,17 +5903,17 @@ dam /ダム/
 dance /ダンス/
 dancer /ダンサー/
 dandy /ダンディー/
-dark /horse /orse /ダークホース/
+darkhorse /ダークホース/
 dash /ダッシュ/
 data /データ/
 date /デート/
-de /luxe /uxe /デラックス/
-dead /all /ball /デッドボール/
+deadball /デッドボール/
 deck /デッキ/
-decoration /ake /cake /デコレーションケーキ/
+decorationcake /デコレーションケーキ/
 deflation /デフレーション/
 delhi /デリー/
 delicate /デリケート/
+deluxe /デラックス/
 democracy /デモクラシー/
 demonstration /デモンストレーション/
 design /デザイン/
@@ -5911,7 +5925,7 @@ dial /ダイヤル/
 diamond /ダイヤモンド/
 digest /ダイジェスト/
 dilemma /ジレンマ/
-dinner /arty /party /ディナーパーティー/
+dinnerparty /ディナーパーティー/
 diphtheria /ジフテリア/
 director /ディレクター/
 discussion /ディスカッション/
@@ -5920,7 +5934,7 @@ diving /ダイビング/
 dock /ドック/
 doctor /ドクター/
 documentary /ドキュメンタリー/
-dodge /all /ball /ドッジボール/
+dodgeball /ドッジボール/
 doek /ズック/
 dome /ドーム/
 door /ドア/
@@ -5930,14 +5944,14 @@ doughnut /ドーナツ/
 down /ダウン/
 drama /ドラマ/
 drawers /ズロース/
-drawn /ame /game /ドロンゲーム/
+drawngame /ドロンゲーム/
 dress /ドレス/
 drier /ドライヤー/
 drill /ドリル/
 drive /ドライブ/
 drop /ドロップ/
 drum /ドラム/
-dry /ce /ice /ドライアイス/
+dryice /ドライアイス/
 dugout /ダッグアウト/
 dumping /ダンピング/
 dynamite /ダイナマイト/
@@ -5965,7 +5979,7 @@ essence /エッセンス/
 excite /エキサイト/
 expert /エキスパート/
 extra /エキストラ/
-fair /lay /play /フェアプレー/
+fairplay /フェアプレー/
 family /ファミリー/
 fan /ファン/
 fanfare /ファンファーレ/
@@ -5975,22 +5989,23 @@ fashion /ファッション/
 fastener /ファスナー/
 father /ファーザー/
 feet /フィート/
-felt /pen /フェルト/フェルトペン/
-ferry /boat /フェリーボート/
+felt /フェルト/
+feltpen /フェルトペン/
+ferryboat /フェリーボート/
 fiction /フィクション/
 field /フィールド/
 fight /ファイト/
 file /ファイル/
 film /フィルム/
 finale /フィナーレ/
-fine /lay /play /ファインプレー/
+fineplay /ファインプレー/
 fire /ファイア/
 first /ファースト/
 fit /フィット/
 flash /フラッシュ/
 flute /フリュート/
 fly /フライ/
-folk /ance /dance /フォークダンス/
+folkdance /フォークダンス/
 football /フットボール/
 fork /フォーク/
 form /フォーム/
@@ -6001,9 +6016,11 @@ free /フリー/
 fril /フリル/
 front /フロント/
 fruit /フルーツ/
-fruits /parfai /フルーツパフェ/
+fruitsparfai /フルーツパフェ/
 fry /フライ/
-full /ase /base /peed /フル/フルスピード/フルベース/
+full /フル/
+fullbase /フルベース/
+fullspeed /フルスピード/
 fuse /ヒューズ/
 gag /ギャグ/
 gallery /ギャラリー/
@@ -6012,35 +6029,41 @@ game /ゲーム/
 gang /ギャング/
 gap /ギャップ/
 garage /ガレージ/
-gas /tank /ガス/ガスタンク/
-gasoline /stand /tand /ガソリン/ガソリンスタンド/
+gas /ガス/
+gasoline /ガソリン/
+gasolinestand /ガソリンスタンド/
+gastank /ガスタンク/
 gelatine /ゼラチン/
 genre /ジャンル/
 gentleman /ジェントルマン/
 gesture /ジェスチャー/
-get /two /wo /ゲッツー/
-girl /friend /ガール/ガールフレンド/
-give /p /up /ギブアップ/
+gettwo /ゲッツー/
+girl /ガール/
+girlfriend /ガールフレンド/
+giveup /ギブアップ/
 glas /ガラス/
 glider /グライダー/
 glove /グローブ/
-go /stop /top /ゴーストップ/
-goal /n /ゴール/ゴールイン/
+goal /ゴール/
+goalin /ゴールイン/
 golf /ゴルフ/
-gom /ape /ゴム/ゴムテープ/
+gom /ゴム/
+gomtape /ゴムテープ/
 gong /ゴング/
-good-bye /グッドバイ/
+goodbye /グッドバイ/
 gorilla /ゴリラ/
 gossip /ゴシップ/
+gostop /ゴーストップ/
 gramme /グラム/
-grand /prix /rix /グランド/グランプリ/
+grand /グランド/
+grandprix /グランプリ/
 graph /グラフ/
 gravure /グラビア/
 green /グリーン/
 groggy /グロッキー/
 ground /グラウンド/
 group /グループ/
-guard /rail /ガードレール/
+guardrail /ガードレール/
 guerrilla /ゲリラ/
 guest /ゲスト/
 guidance /ガイダンス/
@@ -6070,7 +6093,7 @@ happening /ハプニング/
 harmonica /ハーモニカ/
 harmony /ハーモニー/
 harp /ハープ/
-hash /ice /rice /ハヤシライス/
+hashrice /ハヤシライス/
 hat /ハット/
 headlight /ヘッドライト/
 headphone /ヘッドホーン/
@@ -6082,8 +6105,10 @@ heliport /ヘリポート/
 hello /ハロー/
 helmet /ヘルメット/
 hero /ヒーロー/
-high /een /peed /teen /ump /ハイジャンプ/ハイスピード/ハイティーン/
+highjump /ハイジャンプ/
 highlight /ハイライト/
+highspeed /ハイスピード/
+highteen /ハイティーン/
 highway /ハイウエー/
 hiker /ハイカー/
 hiking /ハイキング/
@@ -6092,29 +6117,34 @@ hire /ハイヤー/
 hit /ヒット/
 hockey /ホッケー/
 hoek /ホック/
-home /run /un /ホーム/ホームラン/
+home /ホーム/
 homer /ホーマー/
+homerun /ホームラン/
 honeymoon /ハネムーン/
 hoos /ホース/
 hope /ホープ/
 hostess /ホステス/
-hot /ake /dog /og /ホット/ホットケーキ/ホットドッグ/
+hot /ホット/
+hotcake /ホットケーキ/
+hotdog /ホットドッグ/
 hotel /ホテル/
 hovercraft /ホバークラフト/
 humour /ユーモア/
-hunger /strike /trike /ハンガーストライキ/
+hungerstrike /ハンガーストライキ/
 hurdle /ハードル/
 hurray /フレー/
 hurricane /ハリケーン/
 hyacinth /ヒヤシンス/
-ice /andy /ink /rink /アイス/アイスキャンデー/アイスリンク/
-ice-cream /アイスクリーム/
+ice /アイス/
+icecandy /アイスキャンデー/
+icecream /アイスクリーム/
+icerink /アイスリンク/
 idea /アイデア/
 idol /アイドル/
 image /イメージ/
 imitation /イミテーション/
 inch /インチ/
-indoor /ports /sports /インドアスポーツ/
+indoorsports /インドアスポーツ/
 inflation /インフレーション/
 influenza /インフルエンザ/
 ink /インキ/インク/
@@ -6131,7 +6161,7 @@ jacket /ジャケット/ジャケツ/
 jam /ジャム/
 jazz /ジャズ/
 jelly /ゼリー/
-jet /coaster /oaster /ジェットコースター/
+jetcoaster /ジェットコースター/
 jig /ジグ/
 jogging /ジョギング/
 joker /ジョーカー/
@@ -6141,7 +6171,8 @@ judge /ジャッジ/
 juice /ジュース/
 jump /ジャンプ/
 jumper /ジャンパー/
-jungle /gym /ym /ジャングル/ジャングルジム/
+jungle /ジャングル/
+junglegym /ジャングルジム/
 junior /ジュニア/
 jupon /ズボン/
 kamfer /カンフル/
@@ -6150,7 +6181,8 @@ kangaroo /カンガルー/
 katholiek /カトリック/
 ketchup /ケチャップ/
 kewpie /キューピー/
-key /oint /キー/キーポイント/
+key /キー/
+keypoint /キーポイント/
 khsier /キセル/
 kick /キック/
 kilo /キロ/
@@ -6175,9 +6207,10 @@ lace /レース/
 lady /レディー/
 lamp /ランプ/
 laser /レーザー/
-last /eavy /heavy /ラスト/ラストヘビー/
+last /ラスト/
+lastheavy /ラストヘビー/
 launch /ランチ/
-lawn /ennis /tennis /ローンテニス/
+lawntennis /ローンテニス/
 lead /リード/
 leader /リーダー/
 league /リーグ/
@@ -6186,7 +6219,8 @@ lemon /レモン/
 lemonade /レモネード/
 lens /レンズ/
 lesson /レッスン/
-letter /aper /レターペーパー/レッテル/
+letter /レッテル/
+letterpaper /レターペーパー/
 lettuce /レタス/
 level /レベル/
 life /ライフ/
@@ -6194,7 +6228,7 @@ lift /リフト/
 light /ライト/
 lighter /ライター/
 line /ライン/
-line-up /ラインアップ/
+lineup /ラインアップ/
 lion /ライオン/
 litre /リットル/
 lobby /ロビー/
@@ -6203,8 +6237,8 @@ location /ロケーション/
 locker /ロッカー/
 long /ロング/
 loose /ルーズ/
-loud /peaker /speaker /ラウドスピーカー/
-love /cene /scene /ラブシーン/
+loudspeaker /ラウドスピーカー/
+lovescene /ラブシーン/
 lucky /ラッキー/
 lunch /ランチ/
 lympha /リンパ/
@@ -6215,13 +6249,13 @@ magic /マジック/
 magnesium /マグネシウム/
 maid /メード/
 mail /メール/
-main /event /vent /メーンエベント/
-make-up /メーキャップ/
+mainevent /メーンエベント/
 maker /メーカー/
-mam(m)a /ママ/
+makeup /メーキャップ/
+mamma /ママ/
 mammoth /マンモス/
 manager /マネージャー/
-mandolin(e) /マンドリン/
+mandoline /マンドリン/
 manhole /マンホール/
 mania /マニア/
 mannequin /マネキン/
@@ -6235,8 +6269,9 @@ market /マーケット/
 marmotte /モルモット/
 mascot /マスコット/
 mask /マスク/
-mass /ame /communication /ommunication /マスゲーム/マスコミュニケーション/
 massage /マッサージ/
+masscommunication /マスコミュニケーション/
+massgame /マスゲーム/
 mast /マスト/
 master /マスター/
 mat /マット/
@@ -6253,18 +6288,19 @@ melody /メロディー/
 melon /メロン/
 member /メンバー/
 memo /メモ/
-memorial /all /hall /メモリアルホール/
-mental /est /test /メンタルテスト/
+memorialhall /メモリアルホール/
+mentaltest /メンタルテスト/
 menu /メニュー/
 merinos /メリンス/
-merry-go-round /メリーゴーラウンド/
+merrygoround /メリーゴーラウンド/
 mes /メス/
 message /メッセージ/
 messenger /メッセンジャー/
 meter /メーター/
 microphone /マイクロホン/
 mile /マイル/
-milk /bar /ミルク/ミルクバー/
+milk /ミルク/
+milkbar /ミルクバー/
 milli /ミリ/
 millibar /ミリバール/
 mince /ミンチ/
@@ -6277,7 +6313,7 @@ misprint /ミスプリント/
 miss /ミス/
 missa /ミサ/
 missile /ミサイル/
-mission /chool /school /ミッションスクール/
+missionschool /ミッションスクール/
 mistake /ミステーク/
 mitt /ミット/
 mixer /ミキサー/
@@ -6292,7 +6328,8 @@ monsoon /モンスーン/
 mood /ムード/
 mop /モップ/
 morfine /モルヒネ/
-morning /coat /oat /モーニング/モーニングコート/
+morning /モーニング/
+morningcoat /モーニングコート/
 mosaic /モザイク/
 motor /モーター/
 motorboat /モーターボート/
@@ -6300,7 +6337,7 @@ motto /モットー/
 mound /マウンド/
 muffler /マフラー/
 music /ミュージック/
-my /ace /pace /マイペース/
+mypace /マイペース/
 mystery /ミステリー/
 name /ネーム/
 napkin /ナプキン/
@@ -6308,34 +6345,40 @@ narration /ナレーション/
 narrator /ナレーター/
 natrium /ナトリウム/
 navel /ネーブル/
-near /iss /miss /ニアミス/
+nearmiss /ニアミス/
 neckerchief /ネッカチーフ/
 necklace /ネックレス/
 necktie /ネクタイ/
 needs /ニーズ/
-neon /ign /sign /ネオン/ネオンサイン/
+neon /ネオン/
+neonsign /ネオンサイン/
 net /ネット/
-never /ind /mind /ネバーマインド/
-new /look /ook /ニュー/ニュールック/
+nevermind /ネバーマインド/
+new /ニュー/
+newlook /ニュールック/
 news /ニュース/
-nice /atch /catch /ナイス/ナイスキャッチ/
+nice /ナイス/
+nicecatch /ナイスキャッチ/
 nickel /ニッケル/
 nickname /ニックネーム/
 nicotine /ニコチン/
-night /ame /game /ナイトゲーム/
 nighter /ナイター/
+nightgame /ナイトゲーム/
 nihilist /ニヒリスト/
 nine /ナイン/
-nitroglycerin(e) /ニトログリセリン/
-no /comment /omment /ount /ノー/ノーカウント/ノーコメント/
-non-fiction /ノンフィクション/
+nitroglycerine /ニトログリセリン/
+no /ノー/
+nocomment /ノーコメント/
+nocount /ノーカウント/
+nonfiction /ノンフィクション/
 nonsense /ナンセンス/
 nonstop /ノンストップ/
 note /ノート/
 nothing /ナッシング/
 nuance /ニュアンス/
 nude /ヌード/
-number /ne /one /ナンバー/ナンバーワン/
+number /ナンバー/
+numberone /ナンバーワン/
 nylon /ナイロン/
 nymph /ニンフ/
 oar /オール/
@@ -6345,13 +6388,14 @@ octave /オクターブ/
 office /オフィス/
 oil /オイル/
 olive /オリーブ/
-omelet(te) /オムレツ/
+omelette /オムレツ/
 omrice /オムライス/
-on /arade /parade /オンパレード/
-once /more /ore /ワンスモア/
-one-man /car /ワンマン/ワンマンカー/
+oncemore /ワンスモア/
+oneman /ワンマン/
+onemancar /ワンマンカー/
+onparade /オンパレード/
 ons /オンス/
-open /ar /car /オープンカー/
+opencar /オープンカー/
 opera /オペラ/
 orange /オレンジ/
 orchestra /オーケストラ/
@@ -6359,7 +6403,7 @@ orgaan /オルガン/
 orgel /オルゴール/
 orthodox /オーソドックス/
 out /アウト/
-outdoor /ports /sports /アウトドアスポーツ/
+outdoorsports /アウトドアスポーツ/
 outline /アウトライン/
 over /オーバー/
 overcoat /オーバーコート/
@@ -6381,25 +6425,27 @@ parachute /パラシュート/
 parade /パレード/
 paradise /パラダイス/
 parasol /パラソル/
-part-time /パートタイム/
 partner /パートナー/
+parttime /パートタイム/
 party /パーティー/
 pass /パス/
 passport /パスポート/
 pastel /パステル/
 patent /パテント/
-patrol /car /パトロール/パトロールカー/
+patrol /パトロール/
+patrolcar /パトロールカー/
 patron /パトロン/
 pattern /パターン/
 peak /ピーク/
 peanut /ピーナッツ/
 pedal /ペダル/
 pelican /ペリカン/
-pen /ame /ペン/ペンネーム/
-penalty /ick /kick /ペナルティキック/
+pen /ペン/
+penaltykick /ペナルティキック/
 pencil /ペンシル/
 penguin /ペンギン/
 penicillin /ペニシリン/
+penname /ペンネーム/
 pennant /ペナント/
 percent /パーセント/
 personality /パーソナリティ/
@@ -6419,7 +6465,7 @@ pin /ピン/
 pincette /ピンセット/
 pinch /ピンチ/
 pineapple /パイナップル/
-ping-pong /ピンポン/
+pingpong /ピンポン/
 pink /ピンク/
 pioneer /パイオニア/
 pipe /パイプ/
@@ -6434,7 +6480,8 @@ plan /プラン/
 planetarium /プラネタリウム/
 plate /プレート/
 platform /プラットホーム/
-play /all /ball /プレー/プレーボール/
+play /プレー/
+playball /プレーボール/
 plug /プラグ/
 plus /プラス/
 pocket /ポケット/
@@ -6452,15 +6499,16 @@ pose /ポーズ/
 post /ポスト/
 poster /ポスター/
 pot /ポット/
-potato /fry /ポテトフライ/
+potatofry /ポテトフライ/
 pound /ポンド/
-power /shovel /パワー/パワーショベル/
+power /パワー/
+powershovel /パワーショベル/
 present /プレゼント/
 pride /プライド/
 print /プリント/
 prism /プリズム/
-program(me) /プログラム/
-propane /gas /プロパンガス/
+programme /プログラム/
+propanegas /プロパンガス/
 propeller /プロペラ/
 pulp /パルプ/
 punch /パンチ/
@@ -6473,15 +6521,17 @@ racket /ラケット/
 radar /レーダー/
 radio /ラジオ/
 radium /ラジウム/
-rail /bus /レール/レールバス/
+rail /レール/
+railbus /レールバス/
 raincoat /レーンコート/
 range /レンジ/
 raxa /ラシャ/
 reader /リーダー/
 rebate /リベート/
 receive /レシーブ/
-record /player /レコード/レコードプレーヤー/
+record /レコード/
 recorder /リコーダー/
+recordplayer /レコードプレーヤー/
 recreation /レクリエーション/
 referee /レフェリー/
 register /レジスター/
@@ -6495,12 +6545,12 @@ revue /レビュー/
 rheumatisch /リューマチ/
 rhythm /リズム/
 ribbon /リボン/
-rice /curry /urry /ライスカレー/
+ricecurry /ライスカレー/
 rifle /ライフル/
 right /ライト/
 ring /リング/
 rival /ライバル/
-roast /beef /eef /ローストビーフ/
+roastbeef /ローストビーフ/
 robot /ロボット/
 rocket /ロケット/
 roller /ローラー/
@@ -6516,9 +6566,10 @@ ruby /ルビー/
 rule /ルール/
 runner /ランナー/
 running /ランニング/
-rush /hour /our /ラッシュ/ラッシュアワー/
+rush /ラッシュ/
+rushhour /ラッシュアワー/
 sabotage /サボタージュ/
-saccharin(e) /サッカリン/
+saccharine /サッカリン/
 safe /セーフ/
 salad /サラダ/
 salary /サラリー/
@@ -6536,22 +6587,26 @@ scarf /スカーフ/
 scenario /シナリオ/
 scene /シーン/
 schedule /スケジュール/
-school /bus /one /スクールゾーン/スクールバス/
+schoolbus /スクールバス/
+schoolzone /スクールゾーン/
 schop /スコップ/
 score /スコア/
 scout /スカウト/
 scrap /スクラップ/
-scrap-book /スクラップブック/
+scrapbook /スクラップブック/
 screen /スクリーン/
 screw /スクリュー/
 scrum /スクラム/
 seal /シール/
 searchlight /サーチライト/
-season /ff /シーズン/シーズンオフ/
-seat /knock /nock /シート/シートノック/
+season /シーズン/
+seasonoff /シーズンオフ/
+seat /シート/
+seatknock /シートノック/
 secret /シークレット/
-seesaw /ame /シーソー/シーソーゲーム/
-self-service /セルフサービス/
+seesaw /シーソー/
+seesawgame /シーソーゲーム/
+selfservice /セルフサービス/
 senior /シニア/
 sensation /センセーション/
 sense /センス/
@@ -6574,18 +6629,20 @@ shoot /シュート/
 shopgirl /ショップガール/
 short /ショート/
 shortcake /ショートケーキ/
-shoulder /ag /bag /ショルダーバッグ/
-shovel /ar /シャベル/ショベルカー/
-show /indow /window /ショー/ショーウインドー/
-shut /out /ut /シャットアウト/
+shoulderbag /ショルダーバッグ/
+shovel /シャベル/
+shovelcar /ショベルカー/
+show /ショー/
+showwindow /ショーウインドー/
+shutout /シャットアウト/
 shutter /シャッター/
-side-car /サイドカー/
+sidecar /サイドカー/
 sign /サイン/
 signal /シグナル/
 silent /サイレント/
 silhouette /シルエット/
-silk /at /hat /シルクハット/
-silver /seat /シルバーシート/
+silkhat /シルクハット/
+silverseat /シルバーシート/
 simple /シンプル/
 singles /シングルス/
 siren /サイレン/
@@ -6605,19 +6662,25 @@ slip /スリップ/
 slippers /スリッパ/
 slogan /スローガン/
 slope /スロープ/
-slow /motion /スロー/スローモーション/
+slow /スロー/
+slowmotion /スローモーション/
 smart /スマート/
 smash /スマッシュ/
 smog /スモッグ/
 smoke /スモーク/
 smooth /スムーズ/
 snapshot /スナップショット/
-soccer /ball /lub /サッカー/サッカークラブ/サッカーボール/
+soccer /サッカー/
+soccerball /サッカーボール/
+soccerclub /サッカークラブ/
 socket /ソケット/
 socks /ソックス/
 soda /ソーダ/
 sofa /ソファー/
-soft /cream /ollar /rink /ソフト/ソフトカラー/ソフトクリーム/ソフトドリンク/
+soft /ソフト/
+softcollar /ソフトカラー/
+softcream /ソフトクリーム/
+softdrink /ソフトドリンク/
 sonata /ソナタ/
 sonatine /ソナチネ/
 song /ソング/
@@ -6647,11 +6710,11 @@ spring /スプリング/
 springboard /スプリングボード/
 spy /スパイ/
 squall /スコール/
-square /ance /dance /スクエアダンス/
+squaredance /スクエアダンス/
 stadium /スタジアム/
 staff /スタッフ/
 stage /ステージ/
-stained /glass /lass /ステンドグラス/
+stainedglass /ステンドグラス/
 stamp /スタンプ/
 stand /スタンド/
 star /スター/
@@ -6680,7 +6743,7 @@ straight /ストレート/
 straw /ストロー/
 stress /ストレス/
 strike /ストライキ/ストライク/
-struck /out /ut /ストラックアウト/
+struckout /ストラックアウト/
 studio /スタジオ/
 style /スタイル/
 suggestion /サジェスチョン/
@@ -6696,8 +6759,8 @@ symbol /シンボル/
 sympathizer /シンパサイザー/
 symphony /シンフォニー/
 tabaco /タバコ/
-table /cloth /テーブル/テーブルクロス/
-tablecloth /テーブルクロース/
+table /テーブル/
+tablecloth /テーブルクロス/テーブルクロース/
 taboo /タブー/
 tackle /タックル/
 tact /タクト/
@@ -6707,13 +6770,16 @@ tambourine /タンバリン/
 tango /タンゴ/
 tank /タンク/
 tanker /タンカー/
-tape /ecorder /recorder /ut /テープ/テープカット/テープレコーダー/
+tape /テープ/
+tapecut /テープカット/
+taperecorder /テープレコーダー/
 tar /タール/
 taxi /タクシー/
-tea /arty /bag /ティーバッグ/ティーパーティー/
+teabag /ティーバッグ/
 teacher /ティーチャー/
 team /チーム/
-team-work /チームワーク/
+teamwork /チームワーク/
+teaparty /ティーパーティー/
 tearoom /ティールーム/
 teatime /ティータイム/
 technique /テクニック/
@@ -6721,7 +6787,8 @@ telephone /テレホン/
 television /テレビジョン/
 tempero /テンプラ/
 tempo /テンポ/
-tennis /ourt /テニス/テニスコート/
+tennis /テニス/
+tenniscourt /テニスコート/
 tenor /テナー/
 tent /テント/
 terminal /ターミナル/
@@ -6730,29 +6797,31 @@ terrorism /テロリズム/
 test /テスト/
 tetrapot /テトラポット/
 text /テキスト/
-thank /ou /you /サンキュー/
+thankyou /サンキュー/
 thrill /スリル/
 ticket /チケット/
 tie /タイ/
-tie-score /タイスコア/
-tie-up /タイアップ/
+tiescore /タイスコア/
+tieup /タイアップ/
 tiger /タイガー/
 tile /タイル/
 time /タイム/
 timing /タイミング/
 tip /チップ/
 tire /タイヤ/
-tissue /paper /ティッシュペーパー/
+tissuepaper /ティッシュペーパー/
 title /タイトル/
 toast /トースト/
-toilet /aper /paper /トイレット/トイレットぺーパー/
+toilet /トイレット/
+toiletpaper /トイレットぺーパー/
 tomato /トマト/
 ton /トン/
 top /トップ/
 toss /トス/
 total /トータル/
-totem /pole /トーテムポール/
-touch /ut /タッチ/タッチアウト/
+totempole /トーテムポール/
+touch /タッチ/
+touchout /タッチアウト/
 tough /タフ/
 tour /ツアー/
 tourist /ツーリスト/
@@ -6766,7 +6835,8 @@ trainer /トレーナー/
 training /トレーニング/
 trampolin /トランポリン/
 transceiver /トランシーバー/
-transistor /adio /radio /トランジスタ/トランジスタラジオ/
+transistor /トランジスタ/
+transistorradio /トランジスタラジオ/
 trap /タラップ/
 triangle /トライアングル/
 trick /トリック/
@@ -6783,7 +6853,7 @@ tulip /チューリップ/
 tungsten /タングステン/
 tunnel /トンネル/
 turn /ターン/
-two-ten-Jack /ツーテンジャック/
+twotenJack /ツーテンジャック/
 type /タイプ/
 typewriter /タイプライター/
 typist /タイピスト/
@@ -6796,10 +6866,11 @@ uniform /ユニホーム/
 uranium /ウラニウム/
 veil /ベール/
 veludo /ビロード/
-veranda(h) /ベランダ/
+verandah /ベランダ/
 veteran /ベテラン/
 video /ビデオ/
-vinyl /ouse /ビニル/ビニールハウス/
+vinyl /ビニル/
+vinylhouse /ビニールハウス/
 viola /ビオラ/
 violin /バイオリン/
 virgin /バージン/
@@ -6826,11 +6897,12 @@ writer /ライター/
 yacht /ヨット/
 yard /ヤード/
 yes /イエス/
-yo-yo /ヨーヨー/
 young /ヤング/
-youth /hostel /ostel /ユースホステル/
+youthhostel /ユースホステル/
+yoyo /ヨーヨー/
 zamboa /ザボン/
-zigzag /ourse /ジグザグ/ジグザグコース/
+zigzag /ジグザグ/
+zigzagcourse /ジグザグコース/
 zone /ゾーン/
 あい /愛/相/藍/
 あいいく /愛育/

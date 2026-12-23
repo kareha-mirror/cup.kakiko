@@ -66,6 +66,12 @@ func main() {
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading
 		}
+		if alpha.Match([]byte(reading)) {
+			reading = strings.ReplaceAll(reading, " ", "")
+			reading = strings.ReplaceAll(reading, "-", "")
+			reading = strings.ReplaceAll(reading, "(", "")
+			reading = strings.ReplaceAll(reading, ")", "")
+		}
 
 		reading = kana.KataToHira(reading)
 
