@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"flag"
 	"fmt"
 	"os"
 
@@ -11,9 +12,14 @@ import (
 const failure = 1
 
 func realMain() (totalErr error) {
+	var sorting bool
+
+	flag.BoolVar(&sorting, "sort", false, "sort candidates in string order")
+	flag.Parse()
+
 	table := map[string]string{}
 
-	for _, path := range os.Args[1:] {
+	for _, path := range flag.Args() {
 		in, err := os.Open(path)
 		if err != nil {
 			return err
@@ -30,7 +36,11 @@ func realMain() (totalErr error) {
 		}
 	}
 
-	dict.SaveSorted(os.Stdout, table)
+	if sorting {
+		dict.SaveSorted(os.Stdout, table)
+	} else {
+		dict.Save(os.Stdout, table)
+	}
 
 	return totalErr
 }

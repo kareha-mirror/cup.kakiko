@@ -243,3 +243,20 @@ func (d *MemDict) Sync() error {
 func (d *MemDict) SaveSorted(w io.Writer) error {
 	return save(w, d.table, true)
 }
+
+func (d *MemDict) Sort() error {
+	err := d.ensureLoaded()
+	if err != nil {
+		return err
+	}
+
+	for reading, seq := range d.table {
+		sorted, err := sortSeq(seq)
+		if err != nil {
+			return err
+		}
+		d.table[reading] = sorted
+	}
+
+	return nil
+}

@@ -6,7 +6,6 @@ cat kyoikukihongoi-b.temp | sed 's/ ;.*//' > kyoikukihongoi-b.txt
 ../conv-kyoikukihongoi rokusyutaisyo-utf8.csv 1 2 3 > rokusyutaisyo.temp
 cat rokusyutaisyo.temp | sed 's/ ;.*//' > rokusyutaisyo.txt
 
-../merge-dict kyoikukihongoi-a.txt kyoikukihongoi-b.txt rokusyutaisyo.txt > kyoikukihongoi-dict.temp
+../merge-dict -sort kyoikukihongoi-a.txt kyoikukihongoi-b.txt rokusyutaisyo.txt > kyoikukihongoi-dict.temp
 cat kyoikukihongoi-dict.temp | grep '[a-z]' | grep -v '^[a-zA-Z]' | sort | uniq | sed 's/^/;/' > kyoikukihongoi-exclude.temp
-../merge-dict kyoikukihongoi-exclude.txt > kyoikukihongoi-exclude-dict.temp
-../subt-dict kyoikukihongoi-dict.temp kyoikukihongoi-exclude-dict.temp > kyoikukihongoi.txt
+../subt-dict kyoikukihongoi-dict.temp kyoikukihongoi-exclude.txt > kyoikukihongoi.txt

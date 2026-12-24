@@ -12,6 +12,9 @@ const failure = 1
 
 func realMain() (totalErr error) {
 	d := dict.NewMemDict(os.Args[1])
+	if err := d.Sort(); err != nil { // also ensure loaded
+		return err
+	}
 
 	table := map[string]string{}
 
