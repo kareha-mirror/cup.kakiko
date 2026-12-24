@@ -1,2 +1,2 @@
 #!/bin/sh
-../stat-rune miyaken/*.txt > ../rune-stat.txt
+../freq-rune miyaken/*.txt > ../rune-freq.txt

@@ -2,83 +2,85 @@ version: "3"
 env:
   CGO_ENABLED: 0
 tasks:
-  merge-dict:
-    cmds:
-      - go build ./cmd/merge-dict
-  kkg:
-    cmds:
-      - go build ./cmd/kkg
   stat-dict:
     cmds:
       - go build ./cmd/stat-dict
-  yoji:
+  merge-dict:
     cmds:
-      - go build ./cmd/yoji
-  sakub:
-    cmds:
-      - go build ./cmd/sakub
-  kanj:
-    cmds:
-      - go build ./cmd/kanj
+      - go build ./cmd/merge-dict
   subt-dict:
     cmds:
       - go build ./cmd/subt-dict
-  stat-rune:
-    cmds:
-      - go build ./cmd/stat-rune
   sort-dict:
     cmds:
       - go build ./cmd/sort-dict
   katatohira:
     cmds:
       - go build ./cmd/katatohira
-  pref:
+  freq-rune:
     cmds:
-      - go build ./cmd/pref
-  city:
+      - go build ./cmd/freq-rune
+
+  conv-kyoikukihongoi:
     cmds:
-      - go build ./cmd/city
-  town:
+      - go build ./cmd/conv-kyoikukihongoi
+  conv-yojigoi:
     cmds:
-      - go build ./cmd/town
+      - go build ./cmd/conv-yojigoi
+  conv-sakubungoi:
+    cmds:
+      - go build ./cmd/conv-sakubungoi
+  conv-kanjigoi:
+    cmds:
+      - go build ./cmd/conv-kanjigoi
+  conv-pref:
+    cmds:
+      - go build ./cmd/conv-pref
+  conv-city:
+    cmds:
+      - go build ./cmd/conv-city
+  conv-town:
+    cmds:
+      - go build ./cmd/conv-town
   tools:
     deps:
-      - merge-dict
-      - kkg
       - stat-dict
-      - yoji
-      - sakub
-      - kanj
+      - merge-dict
       - subt-dict
-      - stat-rune
       - sort-dict
       - katatohira
-      - pref
-      - city
-      - town
+      - freq-rune
+
+      - conv-kyoikukihongoi
+      - conv-yojigoi
+      - conv-sakubungoi
+      - conv-kanjigoi
+      - conv-pref
+      - conv-city
+      - conv-town
   SKK-JISYO.kakiko-special:
     cmds:
       - >
         go run ./cmd/merge-dict kakiko-special/*.txt
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-special
   SKK-JISYO.joyo:
     cmds:
       - >
         go run ./cmd/merge-dict joyo/*.txt
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.joyo
   SKK-JISYO.okuri:
     cmds:
       - >
         go run ./cmd/merge-dict okuri/*.txt
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.okuri
   SKK-JISYO.gairai:
     cmds:
       - >
         go run ./cmd/merge-dict gairai/*.txt
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.gairai
   handcopy:
     cmds:
@@ -93,7 +95,7 @@ tasks:
         kakiko-handcopy/random/config/kakiko-dict-diff.txt
         kakiko-handcopy/random2/config/kakiko-dict-diff.txt
         kakiko-handcopy/random3/config/kakiko-dict-diff.txt
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-handcopy
   SKK-JISYO.kakiko-base-pure:
     deps:
@@ -112,7 +114,7 @@ tasks:
         SKK-JISYO.yojigoi
         SKK-JISYO.post-pref
         SKK-JISYO.post-city
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-base-pure
   SKK-JISYO.kakiko-base:
     deps:
@@ -123,20 +125,20 @@ tasks:
         go run ./cmd/merge-dict
         SKK-JISYO.kakiko-base-pure
         SKK-JISYO.kakiko-handcopy
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-base
       - >
         go run ./cmd/subt-dict
         SKK-JISYO.kakiko-handcopy
         SKK-JISYO.kakiko-base-pure
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-handcopy-pure
   SKK-JISYO.kakiko-extended:
     cmds:
       - >
         go run ./cmd/merge-dict
         SKK-JISYO.post-town
-        | go run ./cmd/sort-dict rune-stat.txt
+        | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-extended
   default:
     deps:
@@ -144,17 +146,20 @@ tasks:
       - SKK-JISYO.kakiko-extended
   clean:
     cmds:
-      - rm -f merge-dict merge-dict.exe
-      - rm -f kkg kkg.exe
       - rm -f stat-dict stat-dict.exe
-      - rm -f yoji yoji.exe
-      - rm -f sakub sakub.exe
-      - rm -f kanj kanj.exe
+      - rm -f merge-dict merge-dict.exe
       - rm -f subt-dict subt-dict.exe
+      - rm -f sort-dict sort-dict.exe
       - rm -f katatohira katatohira.exe
-      - rm -f pref pref.exe
-      - rm -f city city.exe
-      - rm -f town town.exe
+      - rm -f freq-rune freq-rune.exe
+
+      - rm -f conv-kyoikukihongoi conv-kyoikukihongoi.exe
+      - rm -f conv-yojigoi conv-yojigoi.exe
+      - rm -f conv-sakubungoi conv-sakubungoi.exe
+      - rm -f conv-kanjigoi conv-kanjigoi.exe
+      - rm -f conv-pref conv-pref.exe
+      - rm -f conv-city conv-city.exe
+      - rm -f conv-town conv-town.exe
   test:
     cmds:
       - go test ./...
