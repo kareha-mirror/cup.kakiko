@@ -126,6 +126,11 @@ tasks:
         SKK-JISYO.kakiko-base-pure
         SKK-JISYO.kakiko-handcopy
         | go run ./cmd/sort-dict rune-freq.txt
+        > base.temp
+      - >
+        go run ./cmd/merge-dict
+        SKK-JISYO.wikidata-seimei-coarse
+        base.temp
         > SKK-JISYO.kakiko-base
       - >
         cat SKK-JISYO.kakiko-handcopy
