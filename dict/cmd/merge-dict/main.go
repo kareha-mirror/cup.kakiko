@@ -20,15 +20,21 @@ func realMain() (totalErr error) {
 	table := map[string]string{}
 
 	for _, path := range flag.Args() {
-		in, err := os.Open(path)
-		if err != nil {
-			return err
-		}
-		defer func() {
-			if err := in.Close(); err != nil {
-				totalErr = errors.Join(totalErr, err)
+		var in *os.File
+		var err error
+		if path == "-" {
+			in = os.Stdin
+		} else {
+			in, err = os.Open(path)
+			if err != nil {
+				return err
 			}
-		}()
+			defer func() {
+				if err := in.Close(); err != nil {
+					totalErr = errors.Join(totalErr, err)
+				}
+			}()
+		}
 
 		err = dict.Load(in, table)
 		if err != nil {

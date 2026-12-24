@@ -39,7 +39,7 @@ func LoadStr(data string, table map[string]string) error {
 		if space < 0 {
 			continue
 		}
-		if space+1 >= len(line) {
+		if space+2 >= len(line) {
 			continue
 		}
 		reading := line[:space]
@@ -54,7 +54,35 @@ func LoadStr(data string, table map[string]string) error {
 
 		prev, ok := table[reading]
 		if ok && len(prev) > 0 {
-			table[reading] = seq + prev[1:]
+			prevCands, err := ParseSeq(prev)
+			if err != nil {
+				return err
+			}
+			uniq := map[string]struct{}{}
+			for _, prevCand := range prevCands {
+				uniq[prevCand] = struct{}{}
+			}
+			cands, err := ParseSeq(seq)
+			if err != nil {
+				return err
+			}
+			list := []string{}
+			for _, cand := range cands {
+				_, ok := uniq[cand]
+				if ok {
+					continue
+				}
+				list = append(list, cand)
+			}
+			if len(list) > 0 {
+				buf := strings.Builder{}
+				for _, word := range list {
+					buf.WriteRune('/')
+					buf.WriteString(Escape(word))
+				}
+				buf.WriteRune('/')
+				table[reading] = prev + buf.String()[1:]
+			}
 		} else {
 			table[reading] = seq
 		}

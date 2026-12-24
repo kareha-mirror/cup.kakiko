@@ -1,5 +1,3 @@
-*.temp
-
 /stat-dict
 /merge-dict
 /exclude-dict

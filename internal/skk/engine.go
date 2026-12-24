@@ -14,6 +14,8 @@ import (
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
+const DownloadedDictName = "nonkakiko-dict-downloaded.cdb"
+
 type inputMode int
 
 const (
@@ -98,7 +100,7 @@ func (en *Engine) SetDiffDict(d dict.UserDict) {
 }
 
 func getSKKDictPath(dir string) string {
-	return filepath.Join(dir, "nonkakiko-dict-legacy-large.cdb")
+	return filepath.Join(dir, DownloadedDictName)
 }
 
 func getSKKUserDictPath(dir string) string {

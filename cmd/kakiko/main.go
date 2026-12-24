@@ -28,6 +28,7 @@ func realMain() (totalErr error) {
 	var extended bool
 	var unlock bool
 	var download bool
+	var downloadLegacy bool
 	var noDict bool
 
 	// parse options
@@ -36,7 +37,13 @@ func realMain() (totalErr error) {
 	flag.BoolVar(&license, "license", false, "show license info")
 	flag.BoolVar(&extended, "extended", false, "use extended dictionary")
 	flag.BoolVar(&unlock, "unlock", false, "unlock")
-	flag.BoolVar(&download, "download", false, "download dictionary")
+	flag.BoolVar(&download, "download", false, "download large dictionary")
+	flag.BoolVar(
+		&downloadLegacy,
+		"download-legacy",
+		false,
+		"download legacy large dictionary",
+	)
 	flag.BoolVar(&noDict, "no-dict", false, "load none of built-in dictionaries")
 	flag.Parse()
 
@@ -79,7 +86,15 @@ See kakiko -license for details.
 	}
 
 	if download {
-		err := downloadDictionary(cfgDir)
+		err := downloadDictionary(cfgDir, dictURL)
+		if err != nil {
+			return err
+		}
+		quickExit = true
+	}
+
+	if downloadLegacy {
+		err := downloadDictionary(cfgDir, legacyDictURL)
 		if err != nil {
 			return err
 		}

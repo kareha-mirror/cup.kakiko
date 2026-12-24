@@ -7,10 +7,12 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+
+	"tea.kareha.org/cup/kakiko/internal/skk"
 )
 
-const dictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
-const dictFilename = "nonkakiko-dict-legacy-large.cdb"
+const dictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-modern-large.cdb"
+const legacyDictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
 
 func getHTTP(u *url.URL) ([]byte, error) {
 	resp, err := http.Get(u.String())
@@ -31,14 +33,14 @@ func getHTTP(u *url.URL) ([]byte, error) {
 	return body, nil
 }
 
-func downloadDictionary(dir string) error {
-	path := filepath.Join(dir, dictFilename)
+func downloadDictionary(dir string, durl string) error {
+	path := filepath.Join(dir, skk.DownloadedDictName)
 	err := os.MkdirAll(filepath.Dir(path), 0777)
 	if err != nil {
 		return err
 	}
 
-	u, err := url.Parse(dictURL)
+	u, err := url.Parse(durl)
 	if err != nil {
 		return err
 	}
