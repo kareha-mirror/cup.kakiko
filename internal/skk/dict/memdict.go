@@ -3,7 +3,6 @@ package dict
 import (
 	"errors"
 	"fmt"
-	"io"
 	"io/fs"
 	"os"
 	"strings"
@@ -125,6 +124,9 @@ func (d *MemDict) Finish(save bool) error {
 	if err != nil {
 		return err
 	}
+	if err = os.Chmod(temp, 0600); err != nil {
+		return err
+	}
 	err = Save(w, d.table)
 	if err != nil {
 		return err
@@ -146,20 +148,6 @@ func (d *MemDict) Lookup(reading string) ([]string, error) {
 		return []string{}, nil
 	}
 	return ParseSeq(string(seq))
-}
-
-func removeElem(list []string, elem string) []string {
-	for i, s := range list {
-		if s == elem {
-			n := []string{}
-			n = append(n, list[:i]...)
-			if i+1 < len(list) {
-				n = append(n, list[i+1:]...)
-			}
-			return n
-		}
-	}
-	return list
 }
 
 func (d *MemDict) Add(reading, word string) error {
@@ -237,26 +225,5 @@ func (d *MemDict) Sync() error {
 	d.table = map[string]string{}
 	d.loaded = false
 	d.removed = map[string]bool{}
-	return nil
-}
-
-func (d *MemDict) SaveSorted(w io.Writer) error {
-	return save(w, d.table, true)
-}
-
-func (d *MemDict) Sort() error {
-	err := d.ensureLoaded()
-	if err != nil {
-		return err
-	}
-
-	for reading, seq := range d.table {
-		sorted, err := sortSeq(seq)
-		if err != nil {
-			return err
-		}
-		d.table[reading] = sorted
-	}
-
 	return nil
 }

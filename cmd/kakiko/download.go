@@ -19,6 +19,10 @@ func getHTTP(u *url.URL) ([]byte, error) {
 	}
 	defer resp.Body.Close()
 
+	if resp.StatusCode != 200 {
+		return []byte{}, fmt.Errorf("not ok")
+	}
+
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return []byte{}, err
@@ -45,8 +49,12 @@ func downloadDictionary(dir string) error {
 		return err
 	}
 
-	err = os.WriteFile(path, body, 0666)
+	temp := path + ".temp"
+	err = os.WriteFile(temp, body, 0666)
 	if err != nil {
+		return err
+	}
+	if err = os.Rename(temp, path); err != nil {
 		return err
 	}
 	fmt.Printf("Done.\n")

@@ -95,12 +95,12 @@ func sortSeq(seq string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	m := map[string]bool{}
+	uniq := map[string]struct{}{}
 	for _, cand := range cands {
-		m[cand] = true
+		uniq[cand] = struct{}{}
 	}
 	list := []string{}
-	for c := range m {
+	for c := range uniq {
 		list = append(list, c)
 	}
 	sort.Strings(list)

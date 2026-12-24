@@ -8,4 +8,4 @@ cat rokusyutaisyo.temp | sed 's/ ;.*//' > rokusyutaisyo.txt
 
 ../merge-dict -sort kyoikukihongoi-a.txt kyoikukihongoi-b.txt rokusyutaisyo.txt > kyoikukihongoi-dict.temp
 cat kyoikukihongoi-dict.temp | grep '[a-z]' | grep -v '^[a-zA-Z]' | sort | uniq | sed 's/^/;/' > kyoikukihongoi-exclude.temp
-../subt-dict kyoikukihongoi-dict.temp kyoikukihongoi-exclude.txt > kyoikukihongoi.txt
+cat kyoikukihongoi-dict.temp | ../exclude-dict kyoikukihongoi-exclude.txt > kyoikukihongoi.txt

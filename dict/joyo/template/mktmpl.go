@@ -146,6 +146,9 @@ func main() {
 		lines = lines[:0]
 	}
 
+	if !scanner.Scan() {
+		panic("no lines found")
+	}
 	line := scanner.Text()
 	lines = append(lines, line)
 	for scanner.Scan() {

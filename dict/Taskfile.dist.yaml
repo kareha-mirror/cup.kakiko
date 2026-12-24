@@ -8,9 +8,9 @@ tasks:
   merge-dict:
     cmds:
       - go build ./cmd/merge-dict
-  subt-dict:
+  exclude-dict:
     cmds:
-      - go build ./cmd/subt-dict
+      - go build ./cmd/exclude-dict
   sort-dict:
     cmds:
       - go build ./cmd/sort-dict
@@ -46,7 +46,7 @@ tasks:
     deps:
       - stat-dict
       - merge-dict
-      - subt-dict
+      - exclude-dict
       - sort-dict
       - katatohira
       - freq-rune
@@ -128,8 +128,8 @@ tasks:
         | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-base
       - >
-        go run ./cmd/subt-dict
-        SKK-JISYO.kakiko-handcopy
+        cat SKK-JISYO.kakiko-handcopy
+        | go run ./cmd/exclude-dict
         SKK-JISYO.kakiko-base-pure
         | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-handcopy-pure
@@ -148,7 +148,7 @@ tasks:
     cmds:
       - rm -f stat-dict stat-dict.exe
       - rm -f merge-dict merge-dict.exe
-      - rm -f subt-dict subt-dict.exe
+      - rm -f exclude-dict exclude-dict.exe
       - rm -f sort-dict sort-dict.exe
       - rm -f katatohira katatohira.exe
       - rm -f freq-rune freq-rune.exe
