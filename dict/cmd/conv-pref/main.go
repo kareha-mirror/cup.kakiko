@@ -43,25 +43,25 @@ func realMain() (totalErr error) {
 			continue
 		}
 
-		list = dict.AppendEntry(list, reading, cand)
+		list = tool.AppendEntry(list, reading, cand)
 
 		if strings.HasSuffix(cand, "都") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("と")],
 				cand[:len(cand)-len("都")],
 			)
 			//} else if strings.HasSuffix(cand, "道") {
-			//	list = dict.AppendEntry(list,
+			//	list = tool.AppendEntry(list,
 			//		reading[:len(reading)-len("どう")],
 			//		cand[:len(cand)-len("道")],
 			//	)
 		} else if strings.HasSuffix(cand, "府") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("ふ")],
 				cand[:len(cand)-len("府")],
 			)
 		} else if strings.HasSuffix(cand, "県") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("けん")],
 				cand[:len(cand)-len("県")],
 			)

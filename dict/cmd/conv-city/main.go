@@ -52,32 +52,32 @@ func getDesignated(cand string) (Designated, bool) {
 }
 
 func appendGeneral(list []string, reading, cand string) []string {
-	list = dict.AppendEntry(list, reading, cand)
+	list = tool.AppendEntry(list, reading, cand)
 	if strings.HasSuffix(cand, "市") {
-		list = dict.AppendEntry(list,
+		list = tool.AppendEntry(list,
 			reading[:len(reading)-len("し")],
 			cand[:len(cand)-len("市")],
 		)
 	} else if strings.HasSuffix(cand, "町") {
 		if strings.HasSuffix(reading, "ちょう") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("ちょう")],
 				cand[:len(cand)-len("町")],
 			)
 		} else if strings.HasSuffix(reading, "まち") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("まち")],
 				cand[:len(cand)-len("町")],
 			)
 		}
 	} else if strings.HasSuffix(cand, "村") {
 		if len(reading)-len("むら") >= 0 {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("むら")],
 				cand[:len(cand)-len("村")],
 			)
 		} else {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading,
 				cand[:len(cand)-len("村")],
 			)
@@ -100,9 +100,9 @@ func realMain() (totalErr error) {
 	list := []string{}
 
 	for _, d := range designated {
-		list = dict.AppendEntry(list, d.Reading, d.Cand)
+		list = tool.AppendEntry(list, d.Reading, d.Cand)
 		if strings.HasSuffix(d.Cand, "市") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				d.Reading[:len(d.Reading)-len("し")],
 				d.Cand[:len(d.Cand)-len("市")],
 			)
@@ -129,7 +129,7 @@ func realMain() (totalErr error) {
 		if strings.HasSuffix(cand, "区") {
 			d, ok := getDesignated(cand)
 			if ok {
-				list = dict.AppendEntry(list,
+				list = tool.AppendEntry(list,
 					reading[len(d.Reading):],
 					cand[len(d.Cand):],
 				)
@@ -144,8 +144,8 @@ func realMain() (totalErr error) {
 				readings = strings.SplitN(reading, "ぐん", 2)
 			}
 			cands := strings.SplitN(cand, "郡", 2)
-			list = dict.AppendEntry(list, readings[0]+"ぐん", cands[0]+"郡")
-			list = dict.AppendEntry(list, readings[0], cands[0])
+			list = tool.AppendEntry(list, readings[0]+"ぐん", cands[0]+"郡")
+			list = tool.AppendEntry(list, readings[0], cands[0])
 			if len(readings) > 1 && len(cands) > 1 {
 				list = appendGeneral(list, readings[1], cands[1])
 			}

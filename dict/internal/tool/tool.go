@@ -12,11 +12,11 @@ func SortAndWrite(out *os.File, list []string) (totalErr error) {
 	for _, item := range list {
 		uniq[item] = struct{}{}
 	}
-	results := []string{}
+	sorted := []string{}
 	for item := range uniq {
-		results = append(results, item)
+		sorted = append(sorted, item)
 	}
-	sort.Strings(results)
+	sort.Strings(sorted)
 
 	writer := bufio.NewWriter(out)
 	defer func() {
@@ -24,8 +24,8 @@ func SortAndWrite(out *os.File, list []string) (totalErr error) {
 			totalErr = errors.Join(totalErr, err)
 		}
 	}()
-	for _, result := range results {
-		_, err := writer.WriteString(result + "\n")
+	for _, item := range sorted {
+		_, err := writer.WriteString(item + "\n")
 		if err != nil {
 			return err
 		}

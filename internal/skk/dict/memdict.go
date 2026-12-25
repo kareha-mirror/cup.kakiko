@@ -152,7 +152,7 @@ func (d *MemDict) Lookup(reading string) ([]string, error) {
 
 func (d *MemDict) Add(reading, word string) error {
 	if reading == "" || word == "" {
-		return fmt.Errorf("reading or word is null string")
+		return fmt.Errorf("reading or word is empty")
 	}
 
 	err := d.ensureLoaded()

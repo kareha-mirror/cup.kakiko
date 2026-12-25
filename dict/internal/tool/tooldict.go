@@ -1,29 +1,25 @@
-package dict
+package tool
 
 import (
 	"fmt"
 	"io"
 	"strings"
-	"time"
+
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 type ToolDict struct {
-	date    time.Time
-	table   map[string]string
-	loaded  bool
-	removed map[string]bool
+	table map[string]string
 }
 
 func NewToolDict(r io.Reader) (*ToolDict, error) {
 	table := map[string]string{}
-	err := Load(r, table)
+	err := dict.Load(r, table)
 	if err != nil {
 		return nil, err
 	}
 	return &ToolDict{
-		table:   table,
-		loaded:  false,
-		removed: map[string]bool{},
+		table: table,
 	}, nil
 }
 
@@ -36,12 +32,12 @@ func (d *ToolDict) Lookup(reading string) ([]string, error) {
 	if !ok {
 		return []string{}, nil
 	}
-	return ParseSeq(string(seq))
+	return dict.ParseSeq(string(seq))
 }
 
 func (d *ToolDict) Add(reading, word string) error {
 	if reading == "" || word == "" {
-		return fmt.Errorf("reading or word is null string")
+		return fmt.Errorf("reading or word is empty")
 	}
 
 	cands, err := d.Lookup(reading)
@@ -52,17 +48,14 @@ func (d *ToolDict) Add(reading, word string) error {
 
 	buf := strings.Builder{}
 	buf.WriteRune('/')
-	buf.WriteString(Escape(word))
+	buf.WriteString(dict.Escape(word))
 	for _, cand := range cands {
 		buf.WriteRune('/')
-		buf.WriteString(Escape(cand))
+		buf.WriteString(dict.Escape(cand))
 	}
 	buf.WriteRune('/')
 
 	d.table[reading] = buf.String()
-
-	delete(d.removed, reading+" "+word)
-
 	return nil
 }
 
@@ -77,8 +70,6 @@ func (d *ToolDict) Remove(reading, word string) error {
 
 	cands = removeElem(cands, word)
 
-	d.removed[reading+" "+word] = true
-
 	if len(cands) < 1 {
 		delete(d.table, reading)
 		return nil
@@ -87,7 +78,7 @@ func (d *ToolDict) Remove(reading, word string) error {
 	buf := strings.Builder{}
 	for _, cand := range cands {
 		buf.WriteRune('/')
-		buf.WriteString(Escape(cand))
+		buf.WriteString(dict.Escape(cand))
 	}
 	buf.WriteRune('/')
 
@@ -96,9 +87,9 @@ func (d *ToolDict) Remove(reading, word string) error {
 }
 
 func (d *ToolDict) Sort() error {
-	return Sort(d.table)
+	return dict.Sort(d.table)
 }
 
 func (d *ToolDict) Save(w io.Writer) error {
-	return Save(w, d.table)
+	return dict.Save(w, d.table)
 }

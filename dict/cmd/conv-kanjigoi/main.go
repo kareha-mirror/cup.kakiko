@@ -71,46 +71,48 @@ func main() {
 
 		stem, okuri := kana.SplitOkuri(cand)
 		if okuri == "" {
-			list = dict.AppendEntry(list, reading, cand)
+			list = tool.AppendEntry(list, reading, cand)
 		} else {
 			r, _ := utf8.DecodeRuneInString(okuri)
 			consonant := kana.Consonant(r)
 			stemLen := len(reading) - len(okuri)
 			if stemLen >= 0 {
 				fixedReading := reading[:stemLen]
-				list = dict.AppendEntry(list, fixedReading+string(consonant), stem)
+				list = tool.AppendEntry(list, fixedReading+string(consonant), stem)
 				switch consonant {
 				case 'i':
-					list = dict.AppendEntry(list, fixedReading+"k", stem)
+					list = tool.AppendEntry(list, fixedReading+"k", stem)
 				case 'k':
 					if stem == "行" {
-						list = dict.AppendEntry(list, fixedReading+"t", stem)
+						list = tool.AppendEntry(list, fixedReading+"t", stem)
 					} else {
-						list = dict.AppendEntry(list, fixedReading+"i", stem)
+						list = tool.AppendEntry(list, fixedReading+"i", stem)
 					}
 				case 'g':
-					list = dict.AppendEntry(list, fixedReading+"i", stem)
+					list = tool.AppendEntry(list, fixedReading+"i", stem)
 				case 'b':
-					list = dict.AppendEntry(list, fixedReading+"n", stem)
+					list = tool.AppendEntry(list, fixedReading+"n", stem)
 				case 'm':
-					list = dict.AppendEntry(list, fixedReading+"n", stem)
+					list = tool.AppendEntry(list, fixedReading+"n", stem)
 				case 'r':
-					list = dict.AppendEntry(list, fixedReading+"t", stem)
+					list = tool.AppendEntry(list, fixedReading+"t", stem)
 				case 'w':
-					list = dict.AppendEntry(list, fixedReading+"t", stem)
+					list = tool.AppendEntry(list, fixedReading+"t", stem)
 				case 'u':
-					list = dict.AppendEntry(list, fixedReading+"w", stem)
-					list = dict.AppendEntry(list, fixedReading+"i", stem)
-					list = dict.AppendEntry(list, fixedReading+"e", stem)
-					list = dict.AppendEntry(list, fixedReading+"o", stem)
-					list = dict.AppendEntry(list, fixedReading+"t", stem)
+					list = tool.AppendEntry(list, fixedReading+"w", stem)
+					list = tool.AppendEntry(list, fixedReading+"i", stem)
+					list = tool.AppendEntry(list, fixedReading+"e", stem)
+					list = tool.AppendEntry(list, fixedReading+"o", stem)
+					list = tool.AppendEntry(list, fixedReading+"t", stem)
 				case 'z':
 					if r == 'じ' {
-						list = dict.AppendEntry(list, fixedReading+"j", stem)
+						list = tool.AppendEntry(list, fixedReading+"j", stem)
 					}
 				}
 			} else {
-				list = dict.AppendFatEntry(list, reading, cand, "(invalid stem)")
+				list = tool.AppendCommentEntry(
+					list, reading, cand, "", "invalid stem",
+				)
 			}
 		}
 	}

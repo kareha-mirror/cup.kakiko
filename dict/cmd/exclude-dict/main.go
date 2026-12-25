@@ -5,13 +5,14 @@ import (
 	"fmt"
 	"os"
 
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 const failure = 1
 
 func realMain() (totalErr error) {
-	d, err := dict.NewToolDict(os.Stdin)
+	d, err := tool.NewToolDict(os.Stdin)
 	if err != nil {
 		return err
 	}

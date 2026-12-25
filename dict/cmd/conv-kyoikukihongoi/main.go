@@ -10,7 +10,6 @@ import (
 	"unicode/utf8"
 
 	"tea.kareha.org/cup/kakiko/dict/internal/tool"
-	"tea.kareha.org/cup/kakiko/internal/alnum"
 	"tea.kareha.org/cup/kakiko/internal/kana"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
@@ -77,7 +76,7 @@ func main() {
 		cands = string(lang.ReplaceAll([]byte(cands), []byte{}))
 		cands = string(remove.ReplaceAll([]byte(cands), []byte{}))
 		cands = string(remove2.ReplaceAll([]byte(cands), []byte{}))
-		cands = alnum.Normalize(cands)
+		cands = tool.NormalizeAlnum(cands)
 		if alpha.Match([]byte(cands)) {
 			reading, cands = cands, reading
 		}
@@ -108,7 +107,7 @@ func main() {
 				switch kind {
 				case "名", "代", "ス自", "ス自他", "ス他", "接", "感", "接頭",
 					"接尾", "造":
-					list = dict.AppendFatEntry(list, reading, cand, kind)
+					list = tool.AppendFatEntry(list, reading, cand, kind)
 				case "五自", "五自他", "五他", "四自", "四自他", "四他", "カ変自",
 					"カ変自他", "カ変他", "サ変自", "サ変自他", "サ変他", "上一自",
 					"上一自他", "上一他", "下一自", "下一自他", "下一他", "上二自",
@@ -117,86 +116,86 @@ func main() {
 					"副助", "接助", "助動", "連語":
 					stem, okuri := kana.SplitOkuri(cand)
 					if okuri == "" {
-						list = dict.AppendFatEntry(list, reading, cand, kind)
+						list = tool.AppendFatEntry(list, reading, cand, kind)
 					} else {
 						r, _ := utf8.DecodeRuneInString(okuri)
 						consonant := kana.Consonant(r)
 						stemLen := len(reading) - len(okuri)
 						if stemLen >= 0 {
 							fixedReading := reading[:stemLen]
-							list = dict.AppendFatEntry(
+							list = tool.AppendFatEntry(
 								list, fixedReading+string(consonant), stem, kind,
 							)
 							switch consonant {
 							case 'i':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"k", stem, kind,
 								)
 							case 'k':
 								if stem == "行" {
-									list = dict.AppendFatEntry(
+									list = tool.AppendFatEntry(
 										list, fixedReading+"t", stem, kind,
 									)
 								} else {
-									list = dict.AppendFatEntry(
+									list = tool.AppendFatEntry(
 										list, fixedReading+"i", stem, kind,
 									)
 								}
 							case 'g':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"i", stem, kind,
 								)
 							case 'b':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"n", stem, kind,
 								)
 							case 'm':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"n", stem, kind,
 								)
 							case 'r':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"t", stem, kind,
 								)
 							case 'w':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"t", stem, kind,
 								)
 							case 'u':
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"w", stem, kind,
 								)
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"i", stem, kind,
 								)
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"e", stem, kind,
 								)
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"o", stem, kind,
 								)
-								list = dict.AppendFatEntry(
+								list = tool.AppendFatEntry(
 									list, fixedReading+"t", stem, kind,
 								)
 							case 'z':
 								if r == 'じ' {
-									list = dict.AppendFatEntry(
+									list = tool.AppendFatEntry(
 										list, fixedReading+"j", stem, kind,
 									)
 								}
 							}
 						} else {
-							list = dict.AppendFatEntry(
-								list, reading, cand, kind+" (invalid stem)",
+							list = tool.AppendCommentEntry(
+								list, reading, cand, kind, "invalid stem",
 							)
 						}
 					}
 				case "トス自", "トタル":
-					list = dict.AppendFatEntry(list, reading, cand, kind)
-					list = dict.AppendFatEntry(list, reading+"t", cand, kind)
+					list = tool.AppendFatEntry(list, reading, cand, kind)
+					list = tool.AppendFatEntry(list, reading+"t", cand, kind)
 				default:
-					list = dict.AppendFatEntry(
-						list, reading, cand, kind+" (unknown kind)",
+					list = tool.AppendCommentEntry(
+						list, reading, cand, kind, "unknown kind",
 					)
 				}
 			}

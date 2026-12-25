@@ -16,32 +16,32 @@ import (
 const failure = 1
 
 func appendGeneral(list []string, reading, cand string) []string {
-	list = dict.AppendEntry(list, reading, cand)
+	list = tool.AppendEntry(list, reading, cand)
 	if strings.HasSuffix(cand, "市") {
-		list = dict.AppendEntry(list,
+		list = tool.AppendEntry(list,
 			reading[:len(reading)-len("し")],
 			cand[:len(cand)-len("市")],
 		)
 	} else if strings.HasSuffix(cand, "町") {
 		if strings.HasSuffix(reading, "ちょう") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("ちょう")],
 				cand[:len(cand)-len("町")],
 			)
 		} else if strings.HasSuffix(reading, "まち") {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("まち")],
 				cand[:len(cand)-len("町")],
 			)
 		}
 	} else if strings.HasSuffix(cand, "村") {
 		if len(reading)-len("むら") >= 0 {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading[:len(reading)-len("むら")],
 				cand[:len(cand)-len("村")],
 			)
 		} else {
-			list = dict.AppendEntry(list,
+			list = tool.AppendEntry(list,
 				reading,
 				cand[:len(cand)-len("村")],
 			)
