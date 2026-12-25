@@ -10,45 +10,48 @@ import (
 	"strings"
 
 	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 const failure = 1
 
+func appendEntry(list []string, reading, cand string) []string {
+	if cand == reading {
+		return list
+	}
+	return append(list, fmt.Sprintf("%s /%s/", reading, cand))
+}
+
 func appendGeneral(list []string, reading, cand string) []string {
-	list = append(list, fmt.Sprintf("%s /%s/", reading, cand))
+	list = appendEntry(list, reading, cand)
 	if strings.HasSuffix(cand, "市") {
-		list = append(list, fmt.Sprintf(
-			"%s /%s/",
+		list = appendEntry(list,
 			reading[:len(reading)-len("し")],
 			cand[:len(cand)-len("市")],
-		))
+		)
 	} else if strings.HasSuffix(cand, "町") {
 		if strings.HasSuffix(reading, "ちょう") {
-			list = append(list, fmt.Sprintf(
-				"%s /%s/",
+			list = appendEntry(list,
 				reading[:len(reading)-len("ちょう")],
 				cand[:len(cand)-len("町")],
-			))
+			)
 		} else if strings.HasSuffix(reading, "まち") {
-			list = append(list, fmt.Sprintf(
-				"%s /%s/",
+			list = appendEntry(list,
 				reading[:len(reading)-len("まち")],
 				cand[:len(cand)-len("町")],
-			))
+			)
 		}
 	} else if strings.HasSuffix(cand, "村") {
 		if len(reading)-len("むら") >= 0 {
-			list = append(list, fmt.Sprintf(
-				"%s /%s/",
+			list = appendEntry(list,
 				reading[:len(reading)-len("むら")],
 				cand[:len(cand)-len("村")],
-			))
+			)
 		} else {
-			list = append(list, fmt.Sprintf(
-				"%s /%s/",
+			list = appendEntry(list,
 				reading,
 				cand[:len(cand)-len("村")],
-			))
+			)
 		}
 	}
 	return list
@@ -89,6 +92,11 @@ func realMain() (totalErr error) {
 		reading = strings.ReplaceAll(reading, "\"", "")
 		reading = remove.ReplaceAllString(reading, "")
 		reading = kana.KataToHira(reading)
+
+		if !dict.IsValidReading(reading) {
+			continue
+		}
+
 		cand := cols[8]
 		if reject.MatchString(cand) {
 			continue

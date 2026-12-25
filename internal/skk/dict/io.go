@@ -27,7 +27,10 @@ func HasOkuri(reading string) bool {
 
 func LoadStr(data string, table map[string]string) error {
 	lines := strings.Split(data, "\n")
+	lineNo := 0
 	for _, line := range lines {
+		lineNo++
+
 		if line == "" {
 			continue
 		}
@@ -37,23 +40,19 @@ func LoadStr(data string, table map[string]string) error {
 
 		space := strings.Index(line, " ")
 		if space < 0 {
-			continue
+			return fmt.Errorf("no separator at line %d", lineNo)
 		}
-		if space+2 >= len(line) {
-			continue
+		if space+1 >= len(line) {
+			return fmt.Errorf("no sequence at line %d", lineNo)
 		}
 		reading := line[:space]
 		if !IsValidReading(reading) {
-			continue
+			return fmt.Errorf("invalid reading at line %d", lineNo)
 		}
 		seq := line[space+1:]
 
-		if seq == "/"+reading+"/" {
-			continue
-		}
-
-		prev, ok := table[reading]
-		if ok && len(prev) > 0 {
+		prev := table[reading]
+		if prev != "" {
 			prevCands, err := ParseSeq(prev)
 			if err != nil {
 				return err
@@ -144,7 +143,7 @@ func sortSeq(seq string) (string, error) {
 	return buf.String(), nil
 }
 
-func save(w io.Writer, table map[string]string, sort bool) error {
+func save(w io.Writer, table map[string]string, sorting bool) error {
 	kanji := map[string]string{}
 	okuri := map[string]string{}
 
@@ -171,11 +170,14 @@ func save(w io.Writer, table map[string]string, sort bool) error {
 	okuriReadings := reverseSortedReadings(okuri)
 	for _, reading := range okuriReadings {
 		seq := okuri[reading]
-		if sort {
+		if sorting {
 			seq, err = sortSeq(seq)
 			if err != nil {
 				return err
 			}
+		}
+		if seq == "" {
+			continue
 		}
 		_, err = fmt.Fprintf(w, "%s %s\n", reading, seq)
 		if err != nil {
@@ -191,11 +193,14 @@ func save(w io.Writer, table map[string]string, sort bool) error {
 	kanjiReadings := sortedReadings(kanji)
 	for _, reading := range kanjiReadings {
 		seq := kanji[reading]
-		if sort {
+		if sorting {
 			seq, err = sortSeq(seq)
 			if err != nil {
 				return err
 			}
+		}
+		if seq == "" {
+			continue
 		}
 		_, err = fmt.Fprintf(w, "%s %s\n", reading, seq)
 		if err != nil {

@@ -9,6 +9,7 @@ import (
 	"unicode/utf8"
 
 	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 func main() {
@@ -60,6 +61,10 @@ func main() {
 		}
 		reading = kana.KataToHira(reading)
 		if cand == reading {
+			continue
+		}
+
+		if !dict.IsValidReading(reading) {
 			continue
 		}
 

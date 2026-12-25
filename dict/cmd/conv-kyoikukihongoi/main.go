@@ -11,6 +11,7 @@ import (
 
 	"tea.kareha.org/cup/kakiko/internal/alnum"
 	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 func main() {
@@ -87,6 +88,10 @@ func main() {
 		}
 
 		reading = kana.KataToHira(reading)
+
+		if !dict.IsValidReading(reading) {
+			continue
+		}
 
 		candList := strings.Split(cands, "・")
 		kindList := strings.Split(kinds, "・")
