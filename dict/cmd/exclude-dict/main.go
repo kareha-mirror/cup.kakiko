@@ -51,7 +51,7 @@ func realMain() (totalErr error) {
 		}
 	}
 
-	if err := d.SaveSorted(os.Stdout); err != nil {
+	if err := d.Save(os.Stdout); err != nil {
 		return err
 	}
 

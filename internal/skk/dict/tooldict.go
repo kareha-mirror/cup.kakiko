@@ -95,18 +95,10 @@ func (d *ToolDict) Remove(reading, word string) error {
 	return nil
 }
 
-func (d *ToolDict) SaveSorted(w io.Writer) error {
-	return save(w, d.table, true)
+func (d *ToolDict) Sort() error {
+	return Sort(d.table)
 }
 
-func (d *ToolDict) Sort() error {
-	for reading, seq := range d.table {
-		sorted, err := sortSeq(seq)
-		if err != nil {
-			return err
-		}
-		d.table[reading] = sorted
-	}
-
-	return nil
+func (d *ToolDict) Save(w io.Writer) error {
+	return Save(w, d.table)
 }

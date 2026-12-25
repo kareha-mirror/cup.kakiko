@@ -117,33 +117,7 @@ func reverseSortedReadings(table map[string]string) []string {
 	return readings
 }
 
-func sortSeq(seq string) (string, error) {
-	cands, err := ParseSeq(seq)
-	if err != nil {
-		return "", err
-	}
-	uniq := map[string]struct{}{}
-	for _, cand := range cands {
-		uniq[cand] = struct{}{}
-	}
-	list := []string{}
-	for c := range uniq {
-		list = append(list, c)
-	}
-	sort.Strings(list)
-
-	buf := strings.Builder{}
-	if len(list) > 0 {
-		for _, word := range list {
-			buf.WriteRune('/')
-			buf.WriteString(Escape(word))
-		}
-		buf.WriteRune('/')
-	}
-	return buf.String(), nil
-}
-
-func save(w io.Writer, table map[string]string, sorting bool) error {
+func Save(w io.Writer, table map[string]string) error {
 	kanji := map[string]string{}
 	okuri := map[string]string{}
 
@@ -170,12 +144,6 @@ func save(w io.Writer, table map[string]string, sorting bool) error {
 	okuriReadings := reverseSortedReadings(okuri)
 	for _, reading := range okuriReadings {
 		seq := okuri[reading]
-		if sorting {
-			seq, err = sortSeq(seq)
-			if err != nil {
-				return err
-			}
-		}
 		if seq == "" {
 			continue
 		}
@@ -193,12 +161,6 @@ func save(w io.Writer, table map[string]string, sorting bool) error {
 	kanjiReadings := sortedReadings(kanji)
 	for _, reading := range kanjiReadings {
 		seq := kanji[reading]
-		if sorting {
-			seq, err = sortSeq(seq)
-			if err != nil {
-				return err
-			}
-		}
 		if seq == "" {
 			continue
 		}
@@ -209,13 +171,4 @@ func save(w io.Writer, table map[string]string, sorting bool) error {
 	}
 
 	return nil
-}
-
-func Save(w io.Writer, table map[string]string) error {
-	return save(w, table, false)
-}
-
-// used by external tools
-func SaveSorted(w io.Writer, table map[string]string) error {
-	return save(w, table, true)
 }

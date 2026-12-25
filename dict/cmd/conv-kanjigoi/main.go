@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/kana"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
@@ -23,8 +24,6 @@ func main() {
 	candIdx := 3
 
 	scanner := bufio.NewScanner(in)
-	writer := bufio.NewWriter(os.Stdout)
-	defer writer.Flush()
 
 	head, err := regexp.Compile("^(　|～)")
 	if err != nil {
@@ -38,6 +37,8 @@ func main() {
 	if err != nil {
 		fatal(err)
 	}
+
+	var list []string
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -68,110 +69,57 @@ func main() {
 			continue
 		}
 
-		var results []string
-
 		stem, okuri := kana.SplitOkuri(cand)
 		if okuri == "" {
-			results = append(results, fmt.Sprintf("%s /%s/", reading, cand))
+			list = dict.AppendEntry(list, reading, cand)
 		} else {
 			r, _ := utf8.DecodeRuneInString(okuri)
 			consonant := kana.Consonant(r)
 			stemLen := len(reading) - len(okuri)
 			if stemLen >= 0 {
 				fixedReading := reading[:stemLen]
-				results = append(
-					results,
-					fmt.Sprintf("%s /%s/", fixedReading+string(consonant), stem),
-				)
+				list = dict.AppendEntry(list, fixedReading+string(consonant), stem)
 				switch consonant {
 				case 'i':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"k", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"k", stem)
 				case 'k':
 					if stem == "行" {
-						results = append(
-							results,
-							fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
-						)
+						list = dict.AppendEntry(list, fixedReading+"t", stem)
 					} else {
-						results = append(
-							results,
-							fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
-						)
+						list = dict.AppendEntry(list, fixedReading+"i", stem)
 					}
 				case 'g':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"i", stem)
 				case 'b':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"n", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"n", stem)
 				case 'm':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"n", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"n", stem)
 				case 'r':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"t", stem)
 				case 'w':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"t", stem)
 				case 'u':
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"w", stem),
-					)
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"i", stem),
-					)
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"e", stem),
-					)
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"o", stem),
-					)
-					results = append(
-						results,
-						fmt.Sprintf("%s /%s/", fixedReading+"t", stem),
-					)
+					list = dict.AppendEntry(list, fixedReading+"w", stem)
+					list = dict.AppendEntry(list, fixedReading+"i", stem)
+					list = dict.AppendEntry(list, fixedReading+"e", stem)
+					list = dict.AppendEntry(list, fixedReading+"o", stem)
+					list = dict.AppendEntry(list, fixedReading+"t", stem)
 				case 'z':
 					if r == 'じ' {
-						results = append(
-							results,
-							fmt.Sprintf("%s /%s/", fixedReading+"j", stem),
-						)
+						list = dict.AppendEntry(list, fixedReading+"j", stem)
 					}
 				}
 			} else {
-				results = append(
-					results,
-					fmt.Sprintf("%s /%s/ ;(invalid stem)", reading, cand),
-				)
-			}
-		}
-
-		for _, result := range results {
-			_, err := writer.WriteString(result + "\n")
-			if err != nil {
-				fatal(err)
+				list = dict.AppendFatEntry(list, reading, cand, "(invalid stem)")
 			}
 		}
 	}
 
 	if err = scanner.Err(); err != nil {
+		fatal(err)
+	}
+
+	if err = tool.SortAndWrite(os.Stdout, list); err != nil {
 		fatal(err)
 	}
 }

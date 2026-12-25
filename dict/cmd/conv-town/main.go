@@ -6,49 +6,42 @@ import (
 	"fmt"
 	"os"
 	"regexp"
-	"sort"
 	"strings"
 
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/kana"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 const failure = 1
 
-func appendEntry(list []string, reading, cand string) []string {
-	if cand == reading {
-		return list
-	}
-	return append(list, fmt.Sprintf("%s /%s/", reading, cand))
-}
-
 func appendGeneral(list []string, reading, cand string) []string {
-	list = appendEntry(list, reading, cand)
+	list = dict.AppendEntry(list, reading, cand)
 	if strings.HasSuffix(cand, "市") {
-		list = appendEntry(list,
+		list = dict.AppendEntry(list,
 			reading[:len(reading)-len("し")],
 			cand[:len(cand)-len("市")],
 		)
 	} else if strings.HasSuffix(cand, "町") {
 		if strings.HasSuffix(reading, "ちょう") {
-			list = appendEntry(list,
+			list = dict.AppendEntry(list,
 				reading[:len(reading)-len("ちょう")],
 				cand[:len(cand)-len("町")],
 			)
 		} else if strings.HasSuffix(reading, "まち") {
-			list = appendEntry(list,
+			list = dict.AppendEntry(list,
 				reading[:len(reading)-len("まち")],
 				cand[:len(cand)-len("町")],
 			)
 		}
 	} else if strings.HasSuffix(cand, "村") {
 		if len(reading)-len("むら") >= 0 {
-			list = appendEntry(list,
+			list = dict.AppendEntry(list,
 				reading[:len(reading)-len("むら")],
 				cand[:len(cand)-len("村")],
 			)
 		} else {
-			list = appendEntry(list,
+			list = dict.AppendEntry(list,
 				reading,
 				cand[:len(cand)-len("村")],
 			)
@@ -110,27 +103,8 @@ func realMain() (totalErr error) {
 		return err
 	}
 
-	uniq := map[string]struct{}{}
-	for _, item := range list {
-		uniq[item] = struct{}{}
-	}
-	results := []string{}
-	for item := range uniq {
-		results = append(results, item)
-	}
-	sort.Strings(results)
-
-	writer := bufio.NewWriter(os.Stdout)
-	defer func() {
-		if err := writer.Flush(); err != nil {
-			totalErr = errors.Join(totalErr, err)
-		}
-	}()
-	for _, result := range results {
-		_, err := writer.WriteString(result + "\n")
-		if err != nil {
-			return err
-		}
+	if err = tool.SortAndWrite(os.Stdout, list); err != nil {
+		return err
 	}
 
 	return totalErr

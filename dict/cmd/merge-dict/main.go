@@ -43,9 +43,19 @@ func realMain() (totalErr error) {
 	}
 
 	if sorting {
-		dict.SaveSorted(os.Stdout, table)
+		if err := dict.Sort(table); err != nil {
+			return err
+		}
+		if err := dict.Save(os.Stdout, table); err != nil {
+			return err
+		}
 	} else {
-		dict.Save(os.Stdout, table)
+		if err := dict.Uniq(table); err != nil {
+			return err
+		}
+		if err := dict.Save(os.Stdout, table); err != nil {
+			return err
+		}
 	}
 
 	return totalErr
