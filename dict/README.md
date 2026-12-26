@@ -8,7 +8,7 @@
 
 [SKK-JISYO.kakiko-base](SKK-JISYO.kakiko-base) :
 「kakiko特別辞書」「写経辞書」および「常用漢字表」「送り仮名の付け方」「外来語の表記」「教育基本語彙データベース」「幼児絵本作文漢字語彙」「日本語教育のための基本語彙調査」から起こしたSKK辞書たちをマージしたもの。
-さらに県名と市名を追加している。
+さらに県名と市名と姓名を追加している。
 CC BY 4.0ライセンス。
 教育基本語彙データベースなどのCC BY 4.0ライセンスのものが含まれるので、マージしたこの辞書もそれに倣っている。
 詳細は含まれるそれぞれの辞書の説明を参照。
@@ -25,7 +25,7 @@ CC BY 4.0ライセンス。
 
 [SKK-JISYO.kakiko-extended](SKK-JISYO.kakiko-extended) :
 kakiko用の拡張辞書。
-今のところ町名辞書のみ含んでいる。
+今のところ町名辞書と姓名辞書を含んでいる。
 パブリックドメインまたはMITライセンス。
 なお、将来別の辞書を含めた場合、ライセンスを変更する可能性はある。
 
@@ -73,6 +73,16 @@ CC BY 4.0ライセンス。
 * [SKK-JISYO.post-pref-coarse](SKK-JISYO.post-pref) : 県名
 * [SKK-JISYO.post-city-coarse](SKK-JISYO.post-city) : 市名
 * [SKK-JISYO.post-town-coarse](SKK-JISYO.post-town) : 町名
+
+## Wikidataに由来する辞書たち
+
+[Wikidata](https://wikidata.org/)
+から起こしたSKK辞書たち。
+パブリックドメインまたはMITライセンス。
+作業ディレクトリは [wikidata/](wikidata/) にある。
+
+* [SKK-JISYO.wikidata-seimei](SKK-JISYO.wikidata-seimei) : 姓と名
+* [SKK-JISYO.wikidata-seimei-large](SKK-JISYO.wikidata-seimei-large) : 姓と名、沢山
 
 ## 生成AIによる文書の「写経」によって作られた辞書たち
 
