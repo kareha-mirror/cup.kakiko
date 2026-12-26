@@ -147,9 +147,17 @@ tasks:
   SKK-JISYO.kakiko-extended:
     cmds:
       - >
+        cat SKK-JISYO.wikidata-seimei-large
+        | go run ./cmd/exclude-dict
+        SKK-JISYO.wikidata-seimei
+        > SKK-JISYO.wikidata-seimei-additional
+      - >
         go run ./cmd/merge-dict
         SKK-JISYO.post-town
         | go run ./cmd/sort-dict rune-freq.txt
+        | go run ./cmd/merge-dict
+        -
+        SKK-JISYO.wikidata-seimei-additional
         > SKK-JISYO.kakiko-extended
   default:
     deps:

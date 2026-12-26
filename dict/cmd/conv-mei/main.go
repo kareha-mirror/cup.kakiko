@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"errors"
+	"flag"
 	"fmt"
 	"os"
 	"sort"
@@ -39,7 +40,12 @@ func (o Order) Less(i, j int) bool {
 }
 
 func realMain() (totalErr error) {
-	in, err := os.Open(os.Args[1])
+	var limit int
+
+	flag.IntVar(&limit, "limit", 0, "limit count of cands")
+	flag.Parse()
+
+	in, err := os.Open(flag.Args()[0])
 	if err != nil {
 		return err
 	}
@@ -104,7 +110,7 @@ func realMain() (totalErr error) {
 		sort.Sort(Order(names))
 		i := 0
 		for _, item := range names {
-			if i > 8 {
+			if limit > 0 && i > limit {
 				break
 			}
 			list = tool.AppendEntry(list, reading, item.Cand)
