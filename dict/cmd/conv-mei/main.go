@@ -1,0 +1,119 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"sort"
+	"strconv"
+	"strings"
+
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
+	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/internal/skk/dict"
+)
+
+type Name struct {
+	Cand  string
+	Count int
+}
+
+type Order []Name
+
+func (o Order) Len() int {
+	return len(o)
+}
+
+func (o Order) Swap(i, j int) {
+	o[i], o[j] = o[j], o[i]
+}
+
+func (o Order) Less(i, j int) bool {
+	if o[i].Count == o[j].Count {
+		return o[i].Cand < o[j].Cand
+	}
+	return o[i].Count > o[j].Count
+}
+
+func main() {
+	in, err := os.Open(os.Args[1])
+	if err != nil {
+		fatal(err)
+	}
+
+	scanner := bufio.NewScanner(in)
+
+	if !scanner.Scan() {
+		fatal(fmt.Errorf("no headings"))
+	}
+	_ = scanner.Text()
+
+	var list []string
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		cols := strings.Split(line, ",")
+		if len(cols) <= 3 {
+			continue
+		}
+		reading := cols[1]
+		cands := cols[3]
+		if reading == "" || cands == "" {
+			continue
+		}
+
+		reading = kana.KataToHira(reading)
+
+		if !dict.IsValidReading(reading) {
+			continue
+		}
+
+		candList := strings.Split(cands, "/")
+		names := []Name{}
+
+		for _, cand := range candList {
+			if cand == reading {
+				continue
+			}
+
+			parts := strings.Split(cand, ":")
+			if len(parts) < 2 {
+				continue
+			}
+
+			count, err := strconv.ParseUint(parts[1], 10, 32)
+			if err != nil {
+				fatal(err)
+			}
+
+			name := Name{
+				Cand:  parts[0],
+				Count: int(count),
+			}
+			names = append(names, name)
+		}
+
+		sort.Sort(Order(names))
+		i := 0
+		for _, item := range names {
+			if i > 8 {
+				break
+			}
+			list = tool.AppendEntry(list, reading, item.Cand)
+			i++
+		}
+	}
+
+	if err = scanner.Err(); err != nil {
+		fatal(err)
+	}
+
+	if err = tool.Write(os.Stdout, list); err != nil {
+		fatal(err)
+	}
+}
+
+func fatal(err error) {
+	fmt.Fprintln(os.Stderr, "error:", err)
+	os.Exit(1)
+}

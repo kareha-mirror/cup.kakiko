@@ -7,6 +7,23 @@ import (
 	"sort"
 )
 
+func Write(out *os.File, list []string) (totalErr error) {
+	writer := bufio.NewWriter(out)
+	defer func() {
+		if err := writer.Flush(); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
+	}()
+	for _, item := range list {
+		_, err := writer.WriteString(item + "\n")
+		if err != nil {
+			return err
+		}
+	}
+
+	return totalErr
+}
+
 func SortAndWrite(out *os.File, list []string) (totalErr error) {
 	uniq := map[string]struct{}{}
 	for _, item := range list {
@@ -18,18 +35,5 @@ func SortAndWrite(out *os.File, list []string) (totalErr error) {
 	}
 	sort.Strings(sorted)
 
-	writer := bufio.NewWriter(out)
-	defer func() {
-		if err := writer.Flush(); err != nil {
-			totalErr = errors.Join(totalErr, err)
-		}
-	}()
-	for _, item := range sorted {
-		_, err := writer.WriteString(item + "\n")
-		if err != nil {
-			return err
-		}
-	}
-
-	return totalErr
+	return Write(out, sorted)
 }

@@ -42,6 +42,12 @@ tasks:
   conv-town:
     cmds:
       - go build ./cmd/conv-town
+  conv-sei:
+    cmds:
+      - go build ./cmd/conv-sei
+  conv-mei:
+    cmds:
+      - go build ./cmd/conv-mei
   tools:
     deps:
       - stat-dict
@@ -58,6 +64,8 @@ tasks:
       - conv-pref
       - conv-city
       - conv-town
+      - conv-sei
+      - conv-mei
   SKK-JISYO.kakiko-special:
     cmds:
       - >
@@ -128,7 +136,7 @@ tasks:
         | go run ./cmd/sort-dict rune-freq.txt
         | go run ./cmd/merge-dict
         -
-        SKK-JISYO.wikidata-seimei-coarse
+        SKK-JISYO.wikidata-seimei
         > SKK-JISYO.kakiko-base
       - >
         cat SKK-JISYO.kakiko-handcopy
@@ -163,6 +171,8 @@ tasks:
       - rm -f conv-pref conv-pref.exe
       - rm -f conv-city conv-city.exe
       - rm -f conv-town conv-town.exe
+      - rm -f conv-sei conv-sei.exe
+      - rm -f conv-mei conv-mei.exe
   test:
     cmds:
       - go test ./...
