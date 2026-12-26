@@ -86,7 +86,7 @@ See kakiko -license for details.
 	}
 
 	if download {
-		err := downloadDictionary(cfgDir, dictURL)
+		err := downloadDictionary(cfgDir, modernDictURL)
 		if err != nil {
 			return err
 		}
@@ -132,7 +132,10 @@ See kakiko -license for details.
 			dicts = append(dicts, dict.Extended)
 		}
 	}
-	en := skk.NewEngine(dicts)
+	en, err := skk.NewEngine(dicts)
+	if err != nil {
+		return err
+	}
 
 	f, err := fep.Init(cfgDir, en, command, arguments...)
 	if err != nil {

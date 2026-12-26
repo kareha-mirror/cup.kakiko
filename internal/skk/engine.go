@@ -51,13 +51,17 @@ type Engine struct {
 	out strings.Builder
 }
 
-func NewEngine(dicts []string) *Engine {
+func NewEngine(dicts []string) (*Engine, error) {
 	d := dict.Dicts{}
 	for _, di := range dicts {
 		if di == "" {
 			continue
 		}
-		d.AddDict(dict.NewStrDict(di))
+		sd, err := dict.StaticFromString(di)
+		if err != nil {
+			return nil, err
+		}
+		d.AddDict(sd)
 	}
 
 	return &Engine{
@@ -84,7 +88,7 @@ func NewEngine(dicts []string) *Engine {
 		message: "",
 
 		out: strings.Builder{},
-	}
+	}, nil
 }
 
 func (en *Engine) AddDict(d dict.Dict) {
@@ -119,16 +123,16 @@ func (en *Engine) Init(dir string) error {
 			return err
 		}
 	} else {
-		mainDict := dict.NewCDBDict(dictPath)
+		mainDict := dict.CDBFromPath(dictPath)
 		en.AddDict(mainDict)
 	}
 
 	userDictPath := getSKKUserDictPath(dir)
-	userDict := dict.NewMemDict(userDictPath)
+	userDict := dict.DynamicFromPath(userDictPath)
 	en.SetUserDict(userDict)
 
 	diffDictPath := getSKKDiffDictPath(dir)
-	diffDict := dict.NewMemDict(diffDictPath)
+	diffDict := dict.DynamicFromPath(diffDictPath)
 	en.SetDiffDict(diffDict)
 
 	return nil

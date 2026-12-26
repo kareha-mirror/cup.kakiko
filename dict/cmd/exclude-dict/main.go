@@ -12,7 +12,7 @@ import (
 const failure = 1
 
 func realMain() (totalErr error) {
-	d, err := tool.NewToolDict(os.Stdin)
+	d, err := tool.DynamicDictFromReader(os.Stdin)
 	if err != nil {
 		return err
 	}

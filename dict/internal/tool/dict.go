@@ -12,7 +12,7 @@ type ToolDict struct {
 	table map[string]string
 }
 
-func NewToolDict(r io.Reader) (*ToolDict, error) {
+func DynamicDictFromReader(r io.Reader) (*ToolDict, error) {
 	table := map[string]string{}
 	err := dict.Load(r, table)
 	if err != nil {
@@ -87,7 +87,7 @@ func (d *ToolDict) Remove(reading, word string) error {
 }
 
 func (d *ToolDict) Sort() error {
-	return dict.Sort(d.table)
+	return Sort(d.table)
 }
 
 func (d *ToolDict) Save(w io.Writer) error {

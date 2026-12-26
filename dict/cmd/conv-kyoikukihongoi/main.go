@@ -114,12 +114,12 @@ func main() {
 					"上二自他", "上二他", "下二自", "下二自他", "下二他", "形",
 					"形ク", "形動", "副", "連体", "格助", "間助", "係助", "終助",
 					"副助", "接助", "助動", "連語":
-					stem, okuri := kana.SplitOkuri(cand)
+					stem, okuri := tool.SplitOkuri(cand)
 					if okuri == "" {
 						list = tool.AppendFatEntry(list, reading, cand, kind)
 					} else {
 						r, _ := utf8.DecodeRuneInString(okuri)
-						consonant := kana.Consonant(r)
+						consonant := tool.Consonant(r)
 						stemLen := len(reading) - len(okuri)
 						if stemLen >= 0 {
 							fixedReading := reading[:stemLen]

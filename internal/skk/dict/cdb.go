@@ -7,7 +7,7 @@ type CDBDict struct {
 	db   *cdb.CDB
 }
 
-func NewCDBDict(path string) *CDBDict {
+func CDBFromPath(path string) *CDBDict {
 	return &CDBDict{
 		path: path,
 		db:   nil,

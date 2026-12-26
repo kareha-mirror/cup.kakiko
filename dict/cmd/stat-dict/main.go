@@ -5,23 +5,11 @@ import (
 	"fmt"
 	"os"
 
-	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
 const failure = 1
-
-func isKanaString(s string) bool {
-	if s == "" {
-		return false
-	}
-	for _, r := range s {
-		if !kana.IsKana(r) {
-			return false
-		}
-	}
-	return true
-}
 
 func realMain() (totalErr error) {
 	first := true
@@ -64,7 +52,7 @@ func realMain() (totalErr error) {
 				continue
 			}
 			c := reading[len(reading)-1]
-			if (c >= 'a' && c <= 'z') && isKanaString(reading[:len(reading)-1]) {
+			if (c >= 'a' && c <= 'z') && tool.IsKana(reading[:len(reading)-1]) {
 				ariReadings++
 				ariCands += len(candList)
 			} else {

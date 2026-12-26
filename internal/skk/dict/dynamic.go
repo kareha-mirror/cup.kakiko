@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-type MemDict struct {
+type DynamicDict struct {
 	path    string
 	date    time.Time
 	table   map[string]string
@@ -17,8 +17,8 @@ type MemDict struct {
 	removed map[string]bool
 }
 
-func NewMemDict(path string) *MemDict {
-	return &MemDict{
+func DynamicFromPath(path string) *DynamicDict {
+	return &DynamicDict{
 		path:    path,
 		table:   map[string]string{},
 		loaded:  false,
@@ -26,7 +26,7 @@ func NewMemDict(path string) *MemDict {
 	}
 }
 
-func (d *MemDict) ensureLoaded() error {
+func (d *DynamicDict) ensureLoaded() error {
 	if d.loaded {
 		return nil
 	}
@@ -51,7 +51,7 @@ func (d *MemDict) ensureLoaded() error {
 	return nil
 }
 
-func (d *MemDict) loadOld() (map[string]string, error) {
+func (d *DynamicDict) loadOld() (map[string]string, error) {
 	info, err := os.Stat(d.path)
 	if errors.Is(err, fs.ErrNotExist) {
 		// does not exist
@@ -80,7 +80,7 @@ func (d *MemDict) loadOld() (map[string]string, error) {
 	return table, nil
 }
 
-func (d *MemDict) Finish(save bool) error {
+func (d *DynamicDict) Finish(save bool) error {
 	if !d.loaded {
 		return nil
 	}
@@ -137,7 +137,7 @@ func (d *MemDict) Finish(save bool) error {
 	return os.Rename(temp, d.path)
 }
 
-func (d *MemDict) Lookup(reading string) ([]string, error) {
+func (d *DynamicDict) Lookup(reading string) ([]string, error) {
 	err := d.ensureLoaded()
 	if err != nil {
 		return []string{}, err
@@ -150,7 +150,7 @@ func (d *MemDict) Lookup(reading string) ([]string, error) {
 	return ParseSeq(string(seq))
 }
 
-func (d *MemDict) Add(reading, word string) error {
+func (d *DynamicDict) Add(reading, word string) error {
 	if reading == "" || word == "" {
 		return fmt.Errorf("reading or word is empty")
 	}
@@ -182,7 +182,7 @@ func (d *MemDict) Add(reading, word string) error {
 	return nil
 }
 
-func (d *MemDict) Remove(reading, word string) error {
+func (d *DynamicDict) Remove(reading, word string) error {
 	err := d.ensureLoaded()
 	if err != nil {
 		return err
@@ -216,7 +216,7 @@ func (d *MemDict) Remove(reading, word string) error {
 	return nil
 }
 
-func (d *MemDict) Sync() error {
+func (d *DynamicDict) Sync() error {
 	err := d.Finish(true)
 	if err != nil {
 		return err

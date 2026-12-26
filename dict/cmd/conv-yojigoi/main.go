@@ -105,12 +105,12 @@ func main() {
 		case "代", "名", "感", "接", "数":
 			list = tool.AppendFatEntry(list, reading, cand, kind)
 		case "副", "動", "形", "形動", "連体", "連":
-			stem, okuri := kana.SplitOkuri(cand)
+			stem, okuri := tool.SplitOkuri(cand)
 			if okuri == "" {
 				list = tool.AppendFatEntry(list, reading, cand, kind)
 			} else {
 				r, _ := utf8.DecodeRuneInString(okuri)
-				consonant := kana.Consonant(r)
+				consonant := tool.Consonant(r)
 				stemLen := len(reading) - len(okuri)
 				if stemLen >= 0 {
 					fixedReading := reading[:stemLen]

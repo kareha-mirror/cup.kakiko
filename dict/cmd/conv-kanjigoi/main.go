@@ -69,12 +69,12 @@ func main() {
 			continue
 		}
 
-		stem, okuri := kana.SplitOkuri(cand)
+		stem, okuri := tool.SplitOkuri(cand)
 		if okuri == "" {
 			list = tool.AppendEntry(list, reading, cand)
 		} else {
 			r, _ := utf8.DecodeRuneInString(okuri)
-			consonant := kana.Consonant(r)
+			consonant := tool.Consonant(r)
 			stemLen := len(reading) - len(okuri)
 			if stemLen >= 0 {
 				fixedReading := reading[:stemLen]

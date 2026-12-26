@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"tea.kareha.org/cup/kakiko/internal/kana"
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
@@ -34,14 +34,14 @@ func (c Cands) Swap(i, j int) {
 func (c Cands) Less(i, j int) bool {
 	iRunes := []rune{}
 	for _, r := range c[i] {
-		if !kana.IsKana(r) {
+		if !tool.IsKanaRune(r) {
 			iRunes = append(iRunes, r)
 		}
 	}
 
 	jRunes := []rune{}
 	for _, r := range c[j] {
-		if !kana.IsKana(r) {
+		if !tool.IsKanaRune(r) {
 			jRunes = append(jRunes, r)
 		}
 	}

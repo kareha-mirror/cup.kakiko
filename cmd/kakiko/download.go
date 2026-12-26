@@ -11,7 +11,7 @@ import (
 	"tea.kareha.org/cup/kakiko/internal/skk"
 )
 
-const dictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-modern-large.cdb"
+const modernDictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-modern-large.cdb"
 const legacyDictURL = "https://tea.kareha.org/cup/nonkakiko/raw/branch/main/dict/nonkakiko-dict-legacy-large.cdb"
 
 func getHTTP(u *url.URL) ([]byte, error) {
@@ -25,22 +25,17 @@ func getHTTP(u *url.URL) ([]byte, error) {
 		return []byte{}, fmt.Errorf("not ok")
 	}
 
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return []byte{}, err
-	}
-
-	return body, nil
+	return io.ReadAll(resp.Body)
 }
 
-func downloadDictionary(dir string, durl string) error {
+func downloadDictionary(dir string, dictURL string) error {
 	path := filepath.Join(dir, skk.DownloadedDictName)
 	err := os.MkdirAll(filepath.Dir(path), 0777)
 	if err != nil {
 		return err
 	}
 
-	u, err := url.Parse(durl)
+	u, err := url.Parse(dictURL)
 	if err != nil {
 		return err
 	}

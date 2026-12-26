@@ -84,7 +84,7 @@ func main() {
 
 		candList := strings.Split(cands, "・")
 		if len(candList) > 1 {
-			_, body := kana.SplitHead(candList[len(candList)-1])
+			_, body := tool.SplitHead(candList[len(candList)-1])
 			for i := 0; i < len(candList)-1; i++ {
 				candList[i] = candList[i] + body
 			}
@@ -100,12 +100,12 @@ func main() {
 			case "", "ダ", "感", "接":
 				list = tool.AppendFatEntry(list, reading, cand, kind)
 			case "副", "形", "動", "連":
-				stem, okuri := kana.SplitOkuri(cand)
+				stem, okuri := tool.SplitOkuri(cand)
 				if okuri == "" {
 					list = tool.AppendFatEntry(list, reading, cand, kind)
 				} else {
 					r, _ := utf8.DecodeRuneInString(okuri)
-					consonant := kana.Consonant(r)
+					consonant := tool.Consonant(r)
 					stemLen := len(reading) - len(okuri)
 					if stemLen >= 0 {
 						fixedReading := reading[:stemLen]

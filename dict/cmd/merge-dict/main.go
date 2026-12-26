@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 
+	"tea.kareha.org/cup/kakiko/dict/internal/tool"
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
@@ -43,14 +44,14 @@ func realMain() (totalErr error) {
 	}
 
 	if sorting {
-		if err := dict.Sort(table); err != nil {
+		if err := tool.Sort(table); err != nil {
 			return err
 		}
 		if err := dict.Save(os.Stdout, table); err != nil {
 			return err
 		}
 	} else {
-		if err := dict.Uniq(table); err != nil {
+		if err := tool.Uniq(table); err != nil {
 			return err
 		}
 		if err := dict.Save(os.Stdout, table); err != nil {
