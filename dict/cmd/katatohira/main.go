@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -9,16 +10,26 @@ import (
 	"tea.kareha.org/cup/kakiko/internal/kana"
 )
 
-func main() {
+const failure = 1
+
+func realMain() (totalErr error) {
 	in, err := os.Open(os.Args[1])
 	if err != nil {
-		fatal(err)
+		return err
 	}
-	defer in.Close()
+	defer func() {
+		if err := in.Close(); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
+	}()
 
 	scanner := bufio.NewScanner(in)
 	writer := bufio.NewWriter(os.Stdout)
-	defer writer.Flush()
+	defer func() {
+		if err := writer.Flush(); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
+	}()
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -29,15 +40,19 @@ func main() {
 
 		_, err := writer.WriteString(strings.Join(cols, " ") + "\n")
 		if err != nil {
-			fatal(err)
+			return err
 		}
 	}
 	if err = scanner.Err(); err != nil {
-		fatal(err)
+		return err
 	}
+
+	return totalErr
 }
 
-func fatal(err error) {
-	fmt.Fprintln(os.Stderr, "error:", err)
-	os.Exit(1)
+func main() {
+	if err := realMain(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(failure)
+	}
 }

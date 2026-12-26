@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"regexp"
@@ -13,12 +14,18 @@ import (
 	"tea.kareha.org/cup/kakiko/internal/skk/dict"
 )
 
-func main() {
+const failure = 1
+
+func realMain() (totalErr error) {
 	in, err := os.Open(os.Args[1])
 	if err != nil {
-		fatal(err)
+		return err
 	}
-	defer in.Close()
+	defer func() {
+		if err := in.Close(); err != nil {
+			totalErr = errors.Join(totalErr, err)
+		}
+	}()
 
 	readingIdx := 0
 	candIdx := 1
@@ -28,19 +35,19 @@ func main() {
 
 	exclude, err := regexp.Compile("（.*名）")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	remove, err := regexp.Compile("[（）]")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	comma, err := regexp.Compile("，")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 	alpha, err := regexp.Compile("^[-a-zA-Z ()]+$")
 	if err != nil {
-		fatal(err)
+		return err
 	}
 
 	var list []string
@@ -185,15 +192,19 @@ func main() {
 	}
 
 	if err = scanner.Err(); err != nil {
-		fatal(err)
+		return err
 	}
 
 	if err = tool.SortAndWrite(os.Stdout, list); err != nil {
-		fatal(err)
+		return err
 	}
+
+	return totalErr
 }
 
-func fatal(err error) {
-	fmt.Fprintln(os.Stderr, "error:", err)
-	os.Exit(1)
+func main() {
+	if err := realMain(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(failure)
+	}
 }
