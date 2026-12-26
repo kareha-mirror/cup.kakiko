@@ -30,6 +30,7 @@ func realMain() (totalErr error) {
 	var download bool
 	var downloadLegacy bool
 	var noDict bool
+	var pureExtended bool
 
 	// parse options
 	flag.StringVar(&cfgDir, "d", "", "config directory")
@@ -45,6 +46,12 @@ func realMain() (totalErr error) {
 		"download legacy large dictionary",
 	)
 	flag.BoolVar(&noDict, "no-dict", false, "load none of built-in dictionaries")
+	flag.BoolVar(
+		&pureExtended,
+		"pure-extended",
+		false,
+		"use extended dictionary exclusively",
+	)
 	flag.Parse()
 
 	if cfgDir == "" {
@@ -127,8 +134,10 @@ See kakiko -license for details.
 
 	dicts := []string{}
 	if !noDict {
-		dicts = append(dicts, dict.Base)
-		if extended {
+		if !pureExtended {
+			dicts = append(dicts, dict.Base)
+		}
+		if extended || pureExtended {
 			dicts = append(dicts, dict.Extended)
 		}
 	}

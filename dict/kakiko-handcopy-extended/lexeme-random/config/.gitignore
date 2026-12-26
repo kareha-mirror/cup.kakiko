@@ -1,0 +1,3 @@
+*.yaml
+*.backup
+/kakiko-dict-user.txt
