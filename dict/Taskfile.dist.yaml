@@ -48,6 +48,9 @@ tasks:
   conv-mei:
     cmds:
       - go build ./cmd/conv-mei
+  conv-lexeme:
+    cmds:
+      - go build ./cmd/conv-lexeme
   tools:
     deps:
       - stat-dict
@@ -66,6 +69,7 @@ tasks:
       - conv-town
       - conv-sei
       - conv-mei
+      - conv-lexeme
   SKK-JISYO.kakiko-special:
     cmds:
       - >
@@ -153,7 +157,7 @@ tasks:
         > SKK-JISYO.wikidata-seimei-additional
       - >
         go run ./cmd/merge-dict
-        SKK-JISYO.post-town
+        SKK-JISYO.post-town SKK-JISYO.wikidata-lexeme
         | go run ./cmd/sort-dict rune-freq.txt
         | go run ./cmd/merge-dict
         -
