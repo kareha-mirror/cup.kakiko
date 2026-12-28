@@ -126,6 +126,7 @@ tasks:
         SKK-JISYO.yojigoi
         SKK-JISYO.post-pref
         SKK-JISYO.post-city
+        SKK-JISYO.wikidata-lexeme
         | go run ./cmd/sort-dict rune-freq.txt
         > SKK-JISYO.kakiko-base-pure
   SKK-JISYO.kakiko-base:
@@ -157,10 +158,7 @@ tasks:
         > SKK-JISYO.wikidata-seimei-additional
       - >
         go run ./cmd/merge-dict
-        SKK-JISYO.post-town SKK-JISYO.wikidata-lexeme
-        | go run ./cmd/sort-dict rune-freq.txt
-        | go run ./cmd/merge-dict
-        -
+        SKK-JISYO.post-town
         SKK-JISYO.wikidata-seimei-additional
         > SKK-JISYO.kakiko-extended
   default:
